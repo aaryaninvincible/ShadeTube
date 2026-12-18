@@ -78,7 +78,7 @@ void LoginWindow::open(void*, std::wstring, LoginSpec spec, std::function<void(s
 
 } // namespace st::app
 
-extern "C" JNIEXPORT void JNICALL Java_io_github_shadesofdeath_shadetube_MainActivity_nativeLoginResult(JNIEnv* env, jclass,
+extern "C" JNIEXPORT void JNICALL Java_com_aaryaninvincible_aaryantube_MainActivity_nativeLoginResult(JNIEnv* env, jclass,
                                                                                                       jstring header) {
     std::optional<std::string> h;
     if (header) h = st::android::toUtf8(env, header);

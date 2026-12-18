@@ -49,7 +49,7 @@ private:
 };
 
 // ---------------------------------------------------------------------------------------------------
-// The playing indicator: four bars that move while a song plays (ShadeTube-Design animations/equalizer, drawn in code)
+// The playing indicator: four bars that move while a song plays (AaryanTube-Design animations/equalizer, drawn in code)
 // and freeze where they are when it pauses.
 namespace equalizer {
 // Repaint interval while the bars move: the seek wave's (kWaveFrameMs), so a playing list adds no frames of its own to

@@ -14,7 +14,7 @@
 namespace st::app {
 
 namespace {
-constexpr wchar_t kClassName[] = L"ShadeTube.Tray";
+constexpr wchar_t kClassName[] = L"AaryanTube.Tray";
 constexpr UINT kCallback = WM_APP + 0x54;   // Shell_NotifyIcon callback message
 constexpr UINT kIconId = 1;
 enum : UINT { kCmdPlay = 1, kCmdNext, kCmdPrev, kCmdShow, kCmdQuit, kCmdPrivate, kCmdSupport };
@@ -48,7 +48,7 @@ Tray::Tray(bool darkMenus) : accent_(winshell::kLogoAccent) {
         RegisterClassExW(&wc);
     }
     // Hidden top-level window (never shown). WS_EX_TOOLWINDOW keeps it out of Alt+Tab even if something shows it.
-    hwnd_ = CreateWindowExW(WS_EX_TOOLWINDOW, kClassName, L"ShadeTube.Tray", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, inst, this);
+    hwnd_ = CreateWindowExW(WS_EX_TOOLWINDOW, kClassName, L"AaryanTube.Tray", WS_POPUP, 0, 0, 0, 0, nullptr, nullptr, inst, this);
     if (!hwnd_) {
         ST_LOG_ERROR("tray", "tray window creation failed (error {})", GetLastError());
         return;
@@ -56,7 +56,7 @@ Tray::Tray(bool darkMenus) : accent_(winshell::kLogoAccent) {
     taskbarCreated_ = RegisterWindowMessageW(L"TaskbarCreated");
     // An elevated instance would otherwise never see Explorer's broadcast.
     ChangeWindowMessageFilterEx(hwnd_, taskbarCreated_, MSGFLT_ALLOW, nullptr);
-    tip_ = L"ShadeTube";
+    tip_ = L"AaryanTube";
     mono_ = Settings::get().trayIconMono;
     loadIcon();
     add();   // may fail while Explorer is still starting (autostart): TaskbarCreated retries
@@ -197,9 +197,9 @@ void Tray::showMenu(POINT anchor) {
     AppendMenuW(menu, transport, kCmdPrev, tr(L"Önceki"));
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING | (st.privateSession ? MF_CHECKED : MF_UNCHECKED), kCmdPrivate, tr(L"Gizli oturum"));
-    AppendMenuW(menu, MF_STRING, kCmdSupport, tr(L"ShadeTube'a destek ol"));
+    AppendMenuW(menu, MF_STRING, kCmdSupport, tr(L"AaryanTube'a destek ol"));
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, kCmdShow, tr(L"ShadeTube'u göster"));
+    AppendMenuW(menu, MF_STRING, kCmdShow, tr(L"AaryanTube'u göster"));
     AppendMenuW(menu, MF_STRING, kCmdQuit, tr(L"Çıkış"));
     SetMenuDefaultItem(menu, kCmdShow, FALSE);
     // The owner must be foreground or the menu won't close when the user clicks elsewhere (KB135788), and the

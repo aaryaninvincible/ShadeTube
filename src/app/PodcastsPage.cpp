@@ -1679,7 +1679,7 @@ void devPlayEpisode(const std::string& spec) {
 
 void initPodcasts() {
     auto& client = podcast::Client::shared();
-    client.setUserAgent("ShadeTube/" + updater::currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)");
+    client.setUserAgent("AaryanTube/" + updater::currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)");
     client.setCacheDir(paths::cacheDir() / L"podcasts");
     podcast::store().load(paths::appData() / L"podcasts.json");
     refreshState().startedMs = steadyMs();

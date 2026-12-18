@@ -94,7 +94,7 @@ private:
 // Paints the card into `r` (its full rect; the painter derives its unit from r's size).
 using Painter = std::function<void(Canvas& c, const Rect& r, CardContext& ctx)>;
 
-// The ShadeTube mark: the logo (its accent swapped for `accent`) and the "ShadeTube" wordmark, `height` units tall,
+// The AaryanTube mark: the logo (its accent swapped for `accent`) and the "AaryanTube" wordmark, `height` units tall,
 // `at` = left edge / vertical center. Returns its width. `alignRight`: `at` is the right edge.
 float drawMark(Canvas& c, CardContext& ctx, Point at, float height, Color text, Color accent, bool alignRight = false);
 // A linear gradient through three stops (0, mid, 1) over r.

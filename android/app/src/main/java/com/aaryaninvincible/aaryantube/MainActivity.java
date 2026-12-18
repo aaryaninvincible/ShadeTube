@@ -1,4 +1,4 @@
-package io.github.shadesofdeath.shadetube;
+package com.aaryaninvincible.aaryantube;
 
 // The Android shell around libshadetube.so (src/app/main_android.cpp): one activity whose SurfaceView shows the app's
 // frames, inside the system bars and above the soft keyboard. It forwards the surface, touches, keys, typed text, the

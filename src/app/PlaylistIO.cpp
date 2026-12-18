@@ -296,7 +296,7 @@ int findColumn(const std::vector<std::string>& header, std::initializer_list<std
     return -1;
 }
 
-// A cell as written: ShadeTube's formula guard ("'=...") comes off.
+// A cell as written: AaryanTube's formula guard ("'=...") comes off.
 std::string cellText(const std::vector<std::string>& row, int col) {
     if (col < 0 || col >= static_cast<int>(row.size())) return {};
     std::string v = trim(row[static_cast<size_t>(col)]);
@@ -712,7 +712,7 @@ std::string writeCsv(const std::vector<Row>& rows) {
 std::string writeXspf(const std::string& name, const std::vector<Row>& rows) {
     std::string out = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<playlist version=\"1\" xmlns=\"http://xspf.org/ns/0/\">\n";
     if (!name.empty()) out += "  <title>" + xmlEscape(name) + "</title>\n";
-    out += "  <creator>ShadeTube</creator>\n  <trackList>\n";
+    out += "  <creator>AaryanTube</creator>\n  <trackList>\n";
     for (const auto& r : rows) {
         const Track& t = r.track;
         out += "    <track>\n";

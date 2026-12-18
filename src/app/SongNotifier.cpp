@@ -1,4 +1,4 @@
-// Song-change notification, the app part (see app/SongNotification.h): the player hook, whether a ShadeTube window is
+// Song-change notification, the app part (see app/SongNotification.h): the player hook, whether a AaryanTube window is
 // in view, the cover PNG and the WinRT toast with its "Sonraki" / "Beğen" buttons.
 #include "app/SongNotification.h"
 
@@ -65,7 +65,7 @@ State& state() {
 
 std::string keyOf(const catalog::Track& t) { return t.id.empty() ? "name:" + t.name : t.id; }
 
-// ---- Is a ShadeTube window in view? ---------------------------------------------------------------------------------
+// ---- Is a AaryanTube window in view? ---------------------------------------------------------------------------------
 
 RECT frameOf(HWND h) {
     RECT r{};
@@ -134,7 +134,7 @@ void onActivated(const std::wstring& args, const catalog::Track& t) {
         auto& lib = ctx().library;
         if (lib.canLike(t.id) && !lib.isLiked(t.id)) lib.setLiked(t, true);
     } else {
-        commands::run("show-window");   // the body: back to ShadeTube
+        commands::run("show-window");   // the body: back to AaryanTube
     }
 }
 
@@ -167,7 +167,7 @@ void present(const catalog::Track& t, const fs::path& image) {
         if (!s.notifier) s.notifier = wun::ToastNotificationManager::CreateToastNotifier(installer::appUserModelId());
         const auto setting = s.notifier.Setting();
         if (setting != wun::NotificationSetting::Enabled) {
-            // Turned off for ShadeTube or by policy: respected. Not registered (DisabledByManifest): the balloon.
+            // Turned off for AaryanTube or by policy: respected. Not registered (DisabledByManifest): the balloon.
             ST_LOG_INFO(kTag, "Windows notifications are off for the app ({})", static_cast<int>(setting));
             if (setting == wun::NotificationSetting::DisabledByManifest) {
                 s.winrtUnavailable = true;
@@ -294,7 +294,7 @@ void initSongNotifications() {
 
 void buildSongNotificationRow(ui::Column* c, const std::function<void()>&) {
     settingsToggle(c, tr(L"Şarkı değişince bildirim göster"),
-                   tr(L"ShadeTube penceresi görünmüyorken yeni bir şarkı başlayınca kapağı, adı ve sanatçısıyla bir "
+                   tr(L"AaryanTube penceresi görünmüyorken yeni bir şarkı başlayınca kapağı, adı ve sanatçısıyla bir "
                       L"Windows bildirimi çıkar; Sonraki ve Beğen düğmeleriyle. Mini oynatıcı ekrandayken, medya "
                       L"tuşlarıyla geçişlerde (Windows şarkıyı kendisi gösterir) ve tam ekran uygulamalarda çıkmaz."),
                    Settings::get().songNotifications, [](bool v) { Settings::get().songNotifications = v; });

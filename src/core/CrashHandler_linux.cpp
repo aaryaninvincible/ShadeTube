@@ -1,6 +1,6 @@
 // Linux crash reports: a fatal signal (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT: abort / std::terminate) writes a text
 // report with the signal, the faulting address and a backtrace of the crashing thread to
-// <appData>/crashes/ShadeTube-<yyyymmdd-hhmmss>-<pid>.log (the newest kMaxDumps are kept), then the signal is raised
+// <appData>/crashes/AaryanTube-<yyyymmdd-hhmmss>-<pid>.log (the newest kMaxDumps are kept), then the signal is raised
 // again with its default action (a core dump when the system keeps them). The handler only uses async-signal-safe calls
 // (open / write / close, backtrace_symbols_fd; log::crashFlush writes the log's waiting lines first); everything else
 // is prepared by install(). It runs on an alternate signal stack, so a stack overflow on the thread that installed it
@@ -104,7 +104,7 @@ void writeReport(int sig, const siginfo_t* info) {
     unsigned mo, d;
     civil(now / 86400, y, mo, d);
     const long long sec = ((now % 86400) + 86400) % 86400;
-    char name[96] = "ShadeTube-";
+    char name[96] = "AaryanTube-";
     char buf[32];
     auto append = [&](const char* s) { std::strncat(name, s, sizeof name - std::strlen(name) - 1); };
     num(buf, static_cast<unsigned>(y), 10, 4), append(buf);
@@ -124,7 +124,7 @@ void writeReport(int sig, const siginfo_t* info) {
     std::strcat(path, name);
     const int fd = ::open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0600);
     if (fd < 0) return;
-    put(fd, "ShadeTube crash report\nsignal: ");
+    put(fd, "AaryanTube crash report\nsignal: ");
     put(fd, signalName(sig));
     if (info && (sig == SIGSEGV || sig == SIGBUS || sig == SIGILL || sig == SIGFPE)) {
         put(fd, "\naddress: 0x");
@@ -174,7 +174,7 @@ std::vector<fs::path> dumps() {
     std::vector<fs::path> out;
     std::error_code ec;
     for (const auto& e : fs::directory_iterator(dumpDir(), ec))
-        if (e.is_regular_file(ec) && e.path().extension() == kExtension && e.path().filename().string().starts_with("ShadeTube-"))
+        if (e.is_regular_file(ec) && e.path().extension() == kExtension && e.path().filename().string().starts_with("AaryanTube-"))
             out.push_back(e.path());
     return out;
 }

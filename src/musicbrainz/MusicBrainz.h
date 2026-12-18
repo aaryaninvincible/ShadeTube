@@ -4,7 +4,7 @@
 //
 // Etiquette (enforced here):
 //  - MusicBrainz: max 1 request/second per client (global rate limiter shared by all threads), a meaningful
-//    User-Agent "ShadeTube/<ver> ( <contact> )", 503 -> back off and retry.
+//    User-Agent "AaryanTube/<ver> ( <contact> )", 503 -> back off and retry.
 //  - Responses are cached on disk (cache/mb/<hash>.json) with TTLs (lookups 7 days, searches 1 day,
 //    ListenBrainz stats 12 hours) so the app feels instant and stays far below the limits.
 //

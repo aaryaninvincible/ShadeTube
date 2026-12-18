@@ -677,7 +677,7 @@ Progress progressOf(const std::vector<podcast::Episode>& sections, const podcast
 
 struct Client::Impl {
     mutable std::mutex mu;
-    std::string userAgent = "ShadeTube";
+    std::string userAgent = "AaryanTube";
     std::string librivox = "https://librivox.org", archive = "https://archive.org";
     fs::path cacheDir;
     struct Entry {

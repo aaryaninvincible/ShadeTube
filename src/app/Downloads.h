@@ -2,7 +2,7 @@
 // Download manager: a background queue that resolves each track to a YouTube stream and keeps its audio for offline
 // playback (audio::downloadTrack: the stream's own AAC bytes as .m4a, no re-encode) under
 // <appData>\downloads\<Artist>\<Album>\, recorded in downloads.json. The files are the app's own: they play inside
-// ShadeTube (Player::localFileFor). Users also group downloads into their own "collections" (virtual folders).
+// AaryanTube (Player::localFileFor). Users also group downloads into their own "collections" (virtual folders).
 // UI-thread facing; the actual work runs on the worker pool. One download at a time (gentle on YouTube).
 // With Settings::sponsorBlockEnabled the record keeps the video's SponsorBlock segments: playing the file skips them
 // as the stream does, also offline. A failed lookup never fails the download.

@@ -1,6 +1,6 @@
 #pragma once
 // Song-change notification (Ayarlar › Pencere ve sistem › "Şarkı değişince bildirim göster", off by default): when a
-// song starts and no ShadeTube window is in view, a Windows notification shows its cover, title and artist with
+// song starts and no AaryanTube window is in view, a Windows notification shows its cover, title and artist with
 // "Sonraki" and "Beğen" buttons. It replaces the previous one (one entry in the notification center, gone when the
 // song would have ended) and is silent.
 //
@@ -9,11 +9,11 @@
 // PNG and shows the toast through WinRT (the tray balloon when WinRT toasts are unavailable: no buttons, no cover).
 //
 // When not:
-//   - a ShadeTube window is in view: the foreground window is ours, or one of ours (the main window, the mini player,
+//   - a AaryanTube window is in view: the foreground window is ours, or one of ours (the main window, the mini player,
 //     the video window) is shown, not minimized, on the current virtual desktop and not covered by the foreground app
 //     (90 % of it under that window). The mini player on screen already shows the song (it also gets the app's toasts);
 //   - the change came from Windows' media controls (media keys, the flyout, the lock screen, the taskbar thumbnail
-//     buttons) within kMediaControlMs: Windows shows the new song in its own media overlay. Skips through ShadeTube's
+//     buttons) within kMediaControlMs: Windows shows the new song in its own media overlay. Skips through AaryanTube's
 //     global hotkeys do notify (nothing else shows the song then), after the debounce below;
 //   - listening together as a guest while the host's changes come in a burst (kStormChanges within kStormWindowMs:
 //     joining, catching up, the host skipping around);
@@ -40,7 +40,7 @@ struct Input {
     bool song = true;                   // a song (not a radio station or a podcast episode)
     bool playing = true;                // playing or on its way (not paused: e.g. the sleep timer's end of track)
     bool repeat = false;                // the same song as the change looked at before (repeat one, a re-resolve)
-    bool inView = false;                // a ShadeTube window is in view (see above)
+    bool inView = false;                // a AaryanTube window is in view (see above)
     double sinceMediaControlMs = 1e12;  // since a command from Windows' media controls
     bool guest = false;                 // a listen-together guest
     int recentChanges = 0;              // track changes in the last kStormWindowMs, this one included

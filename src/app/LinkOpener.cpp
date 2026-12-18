@@ -229,7 +229,7 @@ const char* linkIcon(const Link& link) {
     switch (link.service) {
     case Service::Spotify: return "spotify-link";
     case Service::YouTube: return "youtube-source";
-    case Service::ShadeTube: return "users";
+    case Service::AaryanTube: return "users";
     default: return "link";
     }
 }
@@ -252,8 +252,8 @@ bool openLink(const Link& link) {
         if (!blends::openInvite(link.id)) toast(tr(L"Bu Blend daveti bozuk ya da eksik kopyalanmış"), true);
         return true;
     }
-    if (link.kind == Kind::Unsupported && link.service == Service::ShadeTube) {
-        toast(tr(L"Bu ShadeTube bağlantısı açılamıyor"), true);
+    if (link.kind == Kind::Unsupported && link.service == Service::AaryanTube) {
+        toast(tr(L"Bu AaryanTube bağlantısı açılamıyor"), true);
         return true;
     }
     if (link.kind == Kind::Unsupported && !svc::serviceName(link.service).empty()) {   // Deezer / Apple Music / TIDAL

@@ -1,6 +1,6 @@
 #pragma once
 // Video mode's official video (DEVELOPMENT.md 3.42): a song that streams from an Art Track or an audio upload (one still
-// picture) gets the picture of the artist's music video of the same song, silent, against ShadeTube's own audio.
+// picture) gets the picture of the artist's music video of the same song, silent, against AaryanTube's own audio.
 //
 //   decide(): the cached decision (app/OfficialVideoCache), else on a worker: candidates (youtube/OfficialVideo:
 //   YouTube Music's OMV-labelled videos, then YouTube's search), the song's own soundtrack and each candidate's (the

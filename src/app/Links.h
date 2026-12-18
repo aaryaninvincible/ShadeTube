@@ -1,5 +1,5 @@
 #pragma once
-// Links pasted into ShadeTube: YouTube / YouTube Music videos and pages, MusicBrainz pages, other services' lists and
+// Links pasted into AaryanTube: YouTube / YouTube Music videos and pages, MusicBrainz pages, other services' lists and
 // songs, and Spotify (open.spotify.com URLs and spotify: URIs: recognized so that the app can name them and say they
 // can't be opened, and so that a playlist file's Spotify song links keep their ids, app/PlaylistIO). parse() only
 // recognizes the text; opening it (pages, playback) is app/LinkOpener.
@@ -13,8 +13,8 @@
 //   playlist: app/PlaylistTransfer; with YouTube Music as the catalog, opened as its playlist page);
 //   music.youtube.com/browse/MPREb_<id> (an album) and music.youtube.com/channel/UC<22> (an artist): YouTube Music's;
 //   musicbrainz.org/{release-group,release,artist,recording}/<mbid>[/...];
-//   shadetube://jam/<base64url token>[/] (a listen-together invite; app/JamInvite decodes the token) and
-//   shadetube://blend/<base64url token>[/] (a Blend invite). Any other shadetube: link is Unsupported.
+//   aaryantube://jam/<base64url token>[/] (a listen-together invite; app/JamInvite decodes the token) and
+//   aaryantube://blend/<base64url token>[/] (a Blend invite). Any other shadetube: link is Unsupported.
 //   Other services' lists and songs (app/ServiceImport reads them; Service* kinds):
 //     deezer.com/[<lang>/]{playlist,album,track}/<digits> (id = the digits); the short links link.deezer.com/s/<code>,
 //     deezer.page.link/<code> and dzr.page.link/<code> (ServiceShortLink, id = the https link; resolved before use);
@@ -22,7 +22,7 @@
 //     album link with ?i=<song> being the song (id = "<storefront>/<id>", storefront lower case, "us" when missing);
 //     tidal.com / listen.tidal.com /[browse/]{playlist/<uuid>,album/<digits>,track/<digits>}, .../album/<a>/track/<t>
 //     and embed.tidal.com/{playlists,albums,tracks}/<id> (id = the uuid, lower case, or the digits).
-// Links of those services to things ShadeTube can't open (podcast episodes, YouTube channels, spotify.link short
+// Links of those services to things AaryanTube can't open (podcast episodes, YouTube channels, spotify.link short
 // links...) parse as Kind::Unsupported, so the caller can say so instead of searching for a URL.
 //
 // Standalone (tests/links compiles it): the standard library only.
@@ -31,7 +31,7 @@
 
 namespace st::app::links {
 
-enum class Service { None, Spotify, YouTube, MusicBrainz, ShadeTube, Deezer, AppleMusic, Tidal };
+enum class Service { None, Spotify, YouTube, MusicBrainz, AaryanTube, Deezer, AppleMusic, Tidal };
 
 enum class Kind {
     None,               // not a link of a known service: search for the text as usual
@@ -43,13 +43,13 @@ enum class Kind {
     YouTubePlaylist,    // imported as a local playlist (YouTube Music catalog: its playlist page)
     YtmAlbum,           // music.youtube.com/browse/MPREb_...: YouTube Music's album page (id = the browse id)
     YtmArtist,          // music.youtube.com/channel/UC...: YouTube Music's artist page (id = the channel id)
-    MbReleaseGroup,     // what ShadeTube calls an album in MusicBrainz mode
+    MbReleaseGroup,     // what AaryanTube calls an album in MusicBrainz mode
     MbRelease,          // one edition: opened as its release group
     MbArtist,
     MbRecording,        // a song: played
-    Unsupported,        // a known service, but nothing ShadeTube opens
-    JamInvite,          // shadetube://jam/<token>: a "Birlikte dinle" invite (app/Together; id = the whole link)
-    BlendInvite,        // shadetube://blend/<token>: a Blend invite (app/Blends; id = the whole link)
+    Unsupported,        // a known service, but nothing AaryanTube opens
+    JamInvite,          // aaryantube://jam/<token>: a "Birlikte dinle" invite (app/Together; id = the whole link)
+    BlendInvite,        // aaryantube://blend/<token>: a Blend invite (app/Blends; id = the whole link)
     SpotifyShow,        // a podcast
     SpotifyUser,        // a profile (id = the username as the link has it, percent-encoding kept)
     // Deezer / Apple Music / TIDAL (Link::service says which; app/ServiceImport):

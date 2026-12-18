@@ -1,6 +1,6 @@
 #pragma once
 // Cast to device: the songs play on a Chromecast / Google or Nest speaker / Android TV (CASTV2), a DLNA media renderer
-// (smart TVs, AV receivers, network speakers) or a Sonos speaker (UPnP), while ShadeTube stays the controller: the
+// (smart TVs, AV receivers, network speakers) or a Sonos speaker (UPnP), while AaryanTube stays the controller: the
 // queue, next / previous, seeking, the volume (the device's own), likes, lyrics and Now Playing follow the device's
 // position. The standalone core is app/Cast* (discovery, protocols, the renderers, the media server); this is the app
 // side: the device list and the picker (player bar, Now Playing, the command palette), the connection, the

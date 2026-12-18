@@ -2,7 +2,7 @@
 // Crash reports: a minidump of the process when it dies of an unhandled SEH exception (access violation, stack
 // overflow...), std::terminate, a pure virtual call or an invalid CRT parameter.
 //
-// Dumps go to %LOCALAPPDATA%\ShadeTube\crashes\ShadeTube-<yyyymmdd-hhmmss>-<pid>.dmp (thread stacks + the memory they
+// Dumps go to %LOCALAPPDATA%\AaryanTube\crashes\AaryanTube-<yyyymmdd-hhmmss>-<pid>.dmp (thread stacks + the memory they
 // reference, a few MB; the newest kMaxDumps are kept). They are written by a dedicated thread created up front, so
 // a crash on a thread with no stack left (stack overflow) or holding a lock can still be reported. Nothing is ever
 // uploaded: the user can open the folder from Ayarlar and send a dump themselves.

@@ -117,7 +117,7 @@ bool WebSocketClient::connect(const std::string& host, uint16_t port, bool secur
                       "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: " + key +
                       "\r\nSec-WebSocket-Version: 13\r\n";
     if (!protocol.empty()) req += "Sec-WebSocket-Protocol: " + protocol + "\r\n";
-    req += "User-Agent: ShadeTube\r\n\r\n";
+    req += "User-Agent: AaryanTube\r\n\r\n";
     if (!s->writeAll(req.data(), req.size(), remaining())) {
         error = "upgrade request not sent";
         return false;

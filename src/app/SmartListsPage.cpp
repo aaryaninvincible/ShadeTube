@@ -1017,7 +1017,7 @@ protected:
                                        : toUpperTr(tr(L"Senin için")) + L" · " + toUpperTr(tr(L"Otomatik liste"));
         c.text(label, type::monoLabel, {tx, r.y + labelY_, tw, 14}, col.fgSecondary);
         if (!why_.empty()) c.text(why_, {tx, r.y + whyY_, whyW_, whyH_}, col.fgSecondary);
-        std::wstring meta = L"ShadeTube · " + i18n::plural(L"{} şarkı", static_cast<int64_t>(list_.tracks.size()));
+        std::wstring meta = L"AaryanTube · " + i18n::plural(L"{} şarkı", static_cast<int64_t>(list_.tracks.size()));
         if (totalMs_ > 0) meta += L" · " + totalDuration(totalMs_);
         c.text(meta, type::secondary, {tx, r.y + metaY_ + 2, tw, 20}, col.fgSecondary);
     }

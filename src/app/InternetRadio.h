@@ -1,13 +1,13 @@
 #pragma once
 // Internet radio: a radio-browser.info client (https://api.radio-browser.info) and the station store (favorites,
-// recently played and the stations of the playing list, %LOCALAPPDATA%\ShadeTube\radio.json). Standalone (core +
+// recently played and the stations of the playing list, %LOCALAPPDATA%\AaryanTube\radio.json). Standalone (core +
 // catalog only) so tests compile it directly; the Radyo page and the player wiring live in app/RadioPage.cpp, the
 // live displays in app/Shell.cpp, app/NowPlaying.cpp and app/MiniPlayer.cpp.
 //
 // radio-browser.info etiquette, as their API docs ask:
 // - servers: the list at all.api.radio-browser.info (json/servers, else a reverse DNS lookup of that name, else a
 //   built-in list), shuffled once; a failing server is skipped for a few minutes and the request goes to the next;
-// - a descriptive User-Agent ("ShadeTube/<version> (+repository)", see Client::setUserAgent);
+// - a descriptive User-Agent ("AaryanTube/<version> (+repository)", see Client::setUserAgent);
 // - json/url/<stationuuid> once when a station starts playing (their click counter).
 // Requests run on worker threads only: per-request deadlines, cancellation, capped bodies and a 10-minute cache.
 #include "catalog/Models.h"
@@ -135,7 +135,7 @@ public:
     Client(const Client&) = delete;
     Client& operator=(const Client&) = delete;
 
-    // "ShadeTube/0.4.0 (+https://github.com/shadesofdeath/ShadeTube)"; set once at startup (initInternetRadio).
+    // "AaryanTube/0.4.0 (+https://github.com/shadesofdeath/ShadeTube)"; set once at startup (initInternetRadio).
     void setUserAgent(std::string userAgent);
     // Tests: use these servers instead of the discovery (empty = discover again).
     void setServers(std::vector<std::string> hosts);

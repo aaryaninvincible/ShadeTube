@@ -418,7 +418,7 @@ float CardContext::fitSize(const std::wstring& s, gfx::TextStyle style, float w,
 
 float drawMark(Canvas& c, CardContext& ctx, Point at, float height, Color text, Color accent, bool alignRight) {
     const gfx::TextStyle word{height * 0.82f, 700, 1.0f, -0.02f};
-    const std::wstring name = L"ShadeTube";
+    const std::wstring name = L"AaryanTube";
     const float tw = std::ceil(ctx.measure(name, word, 10000).w);
     const float gap = height * 0.45f, total = height + gap + tw;
     const float x = alignRight ? at.x - total : at.x;
@@ -736,7 +736,7 @@ std::wstring safeFileName(const std::wstring& name) {
     for (auto& ch : w)
         if (ch < 32 || wcschr(L"<>:\"/\\|?*", ch)) ch = L'_';
     while (!w.empty() && (w.back() == L' ' || w.back() == L'.')) w.pop_back();
-    if (w.empty()) w = L"ShadeTube";
+    if (w.empty()) w = L"AaryanTube";
     if (w.size() > 100) w.resize(100);
     return w;
 }

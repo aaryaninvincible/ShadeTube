@@ -1,7 +1,7 @@
 #pragma once
 // The tempo (BPM) of songs known on this PC: what the files' own tags say (ID3 TBPM, MP4 tmpo, Vorbis BPM) and what
-// ShadeTube's analysis (audio/Tempo) measured on audio it already has (local files, downloads, the song cache). Kept in
-// %LOCALAPPDATA%\ShadeTube\bpm.json, per PC (a song's tempo is the same for every account). The app side (app/Bpm)
+// AaryanTube's analysis (audio/Tempo) measured on audio it already has (local files, downloads, the song cache). Kept in
+// %LOCALAPPDATA%\AaryanTube\bpm.json, per PC (a song's tempo is the same for every account). The app side (app/Bpm)
 // fills it on a background worker and answers the track tables, the rule lists and Now Playing.
 //
 // Keys, like the app's other per-track data: the track ids an entry belongs to (a local file's "local:<hash>", a

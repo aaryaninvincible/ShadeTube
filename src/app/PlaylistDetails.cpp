@@ -1,7 +1,7 @@
 // "Ayrıntıları düzenle": the name, description and cover of a local playlist. Opened from a playlist's cover /
 // title / "⋯" menu and the sidebar. A picked picture (JPEG / PNG / WebP...) is cropped to a centered square and
 // encoded as a JPEG of at most 256 KB on a worker (app/PlaylistEditing); the playlist keeps it in
-// %LOCALAPPDATA%\ShadeTube\playlist-covers.
+// %LOCALAPPDATA%\AaryanTube\playlist-covers.
 #include "app/AppContext.h"
 #include "app/Components.h"
 #include "app/LocalLibrary.h"
@@ -47,7 +47,7 @@ std::wstring trimmed(std::wstring s) {
 // Picture previews of the open dialog (deleted when it closes).
 std::filesystem::path previewDir() {
     std::error_code ec;
-    return std::filesystem::temp_directory_path(ec) / L"ShadeTube";
+    return std::filesystem::temp_directory_path(ec) / L"AaryanTube";
 }
 
 } // namespace

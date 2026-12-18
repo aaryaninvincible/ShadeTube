@@ -232,7 +232,7 @@ void run(const Step& s) {
                 catalog::Track x;
                 x.id = "overlay-demo-" + std::to_string(i);
                 x.name = "Demo " + std::to_string(i);
-                x.artists = {{"", "ShadeTube"}};
+                x.artists = {{"", "AaryanTube"}};
                 x.durationMs = 200000;
                 t.tracks.push_back(std::move(x));
             }

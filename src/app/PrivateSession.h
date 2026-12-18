@@ -3,7 +3,7 @@
 // asks records() before it records a play: the play history (Kitaplık › Geçmiş, Home's "Son çalınanlar"), the listening
 // stats (and so Senin için listeler, kurallı listeler, Blend profiles and the year in review, which are built from them),
 // the Library's recently played collections, the Radyo page's recent stations, Last.fm / ListenBrainz scrobbling and the
-// Discord presence. ShadeTube never reports plays to Spotify, so Spotify's own "recently played" is untouched either way.
+// Discord presence. AaryanTube never reports plays to Spotify, so Spotify's own "recently played" is untouched either way.
 // Listen together, the queue, the song cache and podcast progress work as usual.
 //
 // It ends by itself: after kHours (the end time survives a restart), or with the app (Settings::privateSessionEnds

@@ -259,7 +259,7 @@ private:
         const HttpResult r = httpRequest("POST", url,
                                          {{"Content-Type", "text/xml; charset=\"utf-8\""},
                                           {"SOAPACTION", "\"" + std::string(service) + "#" + action + "\""},
-                                          {"User-Agent", "ShadeTube UPnP/1.0 DLNADOC/1.50"}},
+                                          {"User-Agent", "AaryanTube UPnP/1.0 DLNADOC/1.50"}},
                                          body, timeoutMs, 256 * 1024);
         if (r.status == 0) {
             ++noAnswer_;
@@ -675,7 +675,7 @@ private:
             pcmMime_ = "audio/wav";
         }
         lastRx_ = lastPing_ = steadyMs();
-        send(kNsConnection, "receiver-0", {{"type", "CONNECT"}, {"userAgent", "ShadeTube"}});
+        send(kNsConnection, "receiver-0", {{"type", "CONNECT"}, {"userAgent", "AaryanTube"}});
         send(kNsReceiver, "receiver-0", {{"type", "GET_STATUS"}, {"requestId", nextRequest()}});
         log("connected (TLS)");
         return true;
@@ -704,7 +704,7 @@ private:
 
     void sendLoad(const Load& l) {
         const MediaItem& item = l.item;
-        json meta = {{"metadataType", 3}, {"type", 3}, {"title", item.meta.title.empty() ? "ShadeTube" : item.meta.title}};
+        json meta = {{"metadataType", 3}, {"type", 3}, {"title", item.meta.title.empty() ? "AaryanTube" : item.meta.title}};
         if (!item.meta.artist.empty()) meta["artist"] = item.meta.artist;
         if (!item.meta.album.empty()) meta["albumName"] = item.meta.album;
         if (!item.meta.coverUrl.empty()) meta["images"] = json::array({{{"url", item.meta.coverUrl}}});
@@ -918,7 +918,7 @@ private:
             sessionId_ = sid;
             transportId_ = tid;
             launchRequest_ = 0;
-            send(kNsConnection, transportId_, {{"type", "CONNECT"}, {"userAgent", "ShadeTube"}});
+            send(kNsConnection, transportId_, {{"type", "CONNECT"}, {"userAgent", "AaryanTube"}});
             const Load l = *waiting_;
             waiting_.reset();
             sendLoad(l);

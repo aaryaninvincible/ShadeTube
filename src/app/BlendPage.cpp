@@ -367,7 +367,7 @@ protected:
         const float tx = r.x + textX(), tw = std::max(0.f, r.right() - tx);
         c.text(toUpperTr(tr(L"Senin için")) + L" · " + bandLabel(*b_), type::monoLabel, {tx, r.y + labelY_, tw, 14}, col.fgSecondary);
         if (!why_.empty()) c.text(why_, {tx, r.y + whyY_, whyW_, whyH_}, col.fgSecondary);
-        std::wstring meta = L"ShadeTube";
+        std::wstring meta = L"AaryanTube";
         if (!b_->waiting && !b_->pending) {   // (waiting: only this PC's songs, not a blend yet)
             meta += L" · " + i18n::plural(L"{} şarkı", static_cast<int64_t>(b_->mix.rows.size()));
             if (totalMs_ > 0) meta += L" · " + totalDuration(totalMs_);
@@ -383,7 +383,7 @@ private:
         if (b.waiting) {
             std::wstring s;
             for (const auto& n : b.leftNames) s += i18n::format(tr(L"{} Blend'den ayrıldı."), {n}) + L" ";
-            return s + tr(L"Davet bağlantısını bir arkadaşına gönder. O da ShadeTube'da açınca ikinizin son aylarda en çok "
+            return s + tr(L"Davet bağlantısını bir arkadaşına gönder. O da AaryanTube'da açınca ikinizin son aylarda en çok "
                           L"dinlediklerinden ortak bir liste oluşur.");
         }
         std::wstring s = b.mix.shared > 0

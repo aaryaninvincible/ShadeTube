@@ -1,4 +1,4 @@
-// Tray on macOS (see Tray.h): an NSStatusItem in the menu bar, the ShadeTube mark as a template image (it follows the
+// Tray on macOS (see Tray.h): an NSStatusItem in the menu bar, the AaryanTube mark as a template image (it follows the
 // menu bar's light / dark look). A click opens its menu: play / pause, next, previous, private session, show, support,
 // quit, the same items as the Linux tray (app/StatusNotifier). balloon() is only logged for now (UserNotifications
 // needs a signed bundle).
@@ -71,7 +71,7 @@ struct Tray::Impl {
 };
 
 Tray::Tray(bool) : impl_(std::make_unique<Impl>()), accent_(0xDDFF47) {
-    tip_ = L"ShadeTube";
+    tip_ = L"AaryanTube";
     Impl& d = *impl_;
     d.item = [[NSStatusBar systemStatusBar] statusItemWithLength:NSSquareStatusItemLength];
     if (!d.item) {
@@ -79,7 +79,7 @@ Tray::Tray(bool) : impl_(std::make_unique<Impl>()), accent_(0xDDFF47) {
         return;
     }
     d.item.button.image = markImage();
-    d.item.button.toolTip = @"ShadeTube";
+    d.item.button.toolTip = @"AaryanTube";
     d.target = [STTrayTarget new];
     d.target.tray = this;
     d.target.onCommand = ^(NSInteger tag) {
@@ -87,7 +87,7 @@ Tray::Tray(bool) : impl_(std::make_unique<Impl>()), accent_(0xDDFF47) {
             if (onCommand) onCommand(static_cast<Command>(tag));
         });
     };
-    d.menu = [[NSMenu alloc] initWithTitle:@"ShadeTube"];
+    d.menu = [[NSMenu alloc] initWithTitle:@"AaryanTube"];
     d.menu.autoenablesItems = NO;
     d.menu.delegate = d.target;
     // The items are rebuilt right before the menu opens (menuState: playing, a track, the private session).
@@ -108,8 +108,8 @@ Tray::Tray(bool) : impl_(std::make_unique<Impl>()), accent_(0xDDFF47) {
         [m addItem:[NSMenuItem separatorItem]];
         add(tr(L"Gizli oturum"), Command::PrivateSession, true, nil).state = s.privateSession ? NSControlStateValueOn : NSControlStateValueOff;
         [m addItem:[NSMenuItem separatorItem]];
-        add(tr(L"ShadeTube'u göster"), Command::Show, true, nil);
-        add(tr(L"ShadeTube'a destek ol"), Command::Support, true, nil);
+        add(tr(L"AaryanTube'u göster"), Command::Show, true, nil);
+        add(tr(L"AaryanTube'a destek ol"), Command::Support, true, nil);
         [m addItem:[NSMenuItem separatorItem]];
         add(tr(L"Çıkış"), Command::Quit, true, @"q");
     };

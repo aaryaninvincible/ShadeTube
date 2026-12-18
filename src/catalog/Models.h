@@ -99,7 +99,7 @@ struct Playlist {                   // a local playlist (stored on this PC) or a
     bool owned = false;             // Spotify: owned by the logged-in user (rename / delete allowed)
 };
 
-// A podcast as Spotify lists it (search, the shows the user follows). ShadeTube never plays Spotify's audio: a show
+// A podcast as Spotify lists it (search, the shows the user follows). AaryanTube never plays Spotify's audio: a show
 // plays through its public RSS feed, found by name and publisher in Apple's directory (app/Podcasts, 3.17).
 struct PodcastShow {
     std::string id;                 // spotify:show:<id>

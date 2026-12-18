@@ -190,7 +190,7 @@ Rows readPlaylist(const std::string& base, const ytmh::Cookies& jar, const std::
 }
 
 // The rows of `videos` among `rows`: each video takes the first row of it not taken yet; one with no row gets "" (in the
-// list, but not ShadeTube's to remove).
+// list, but not AaryanTube's to remove).
 std::vector<ytms::Item> rowsFor(const std::vector<std::string>& videos, const std::vector<ytms::Item>& rows) {
     std::vector<ytms::Item> out;
     std::vector<char> taken(rows.size(), 0);
@@ -257,7 +257,7 @@ Outcome execute(const std::string& base, const ytmh::Cookies& jar, const ytms::O
             o.detail = "playlist/create: no playlistId";
             return o;
         }
-        // The answer names no rows: they are read back (all of them are ShadeTube's: the list is a second old). A read
+        // The answer names no rows: they are read back (all of them are AaryanTube's: the list is a second old). A read
         // that fails leaves them unknown (never removed); the playlist is recorded either way.
         pauseFor(paceMs, ct);
         Rows rows = readPlaylist(base, jar, "VL" + o.playlistId, now, paceMs, kMaxReadBackPages, ct);
@@ -349,7 +349,7 @@ Plan plan(const Desired& d, const Ledger& l, const std::unordered_set<std::strin
         size_t at = 0;
         if (!led) {
             if (fresh.empty()) continue;   // an empty list is created once it has a song
-            Op c{OpKind::Create, w.key, w.name.empty() ? std::string("ShadeTube") : w.name, {}, {}};
+            Op c{OpKind::Create, w.key, w.name.empty() ? std::string("AaryanTube") : w.name, {}, {}};
             for (; at < fresh.size() && c.videos.size() < kBatch; ++at) c.videos.push_back(fresh[at]);
             p.adds += static_cast<int>(c.videos.size());
             ++p.creates;
@@ -390,7 +390,7 @@ Plan plan(const Desired& d, const Ledger& l, const std::unordered_set<std::strin
                 if (!contains(e->sources, src)) p.claims.emplace_back(v, src);
                 continue;
             }
-            if (likedOnYtm.contains(v)) {   // the user's own like: left alone, never ShadeTube's
+            if (likedOnYtm.contains(v)) {   // the user's own like: left alone, never AaryanTube's
                 ++p.alreadyLiked;
                 continue;
             }
@@ -902,14 +902,14 @@ bool YtmSync::trim(ytms::Op& op) {
     using ytms::OpKind;
     switch (op.kind) {
     case OpKind::Like:
-        if (ytms::Like* e = ledger_.like(op.videos.at(0))) {   // liked by ShadeTube meanwhile: only the source joins
+        if (ytms::Like* e = ledger_.like(op.videos.at(0))) {   // liked by AaryanTube meanwhile: only the source joins
             if (!contains(e->sources, op.key)) e->sources.push_back(op.key);
             return false;
         }
         return true;
     case OpKind::Unlike: {
         ytms::Like* e = ledger_.like(op.videos.at(0));
-        if (!e || !contains(e->sources, op.key)) return false;   // not ShadeTube's (any more): never unliked
+        if (!e || !contains(e->sources, op.key)) return false;   // not AaryanTube's (any more): never unliked
         if (e->sources.size() > 1) {                             // another liked source still wants it
             std::erase(e->sources, op.key);
             return false;
@@ -931,7 +931,7 @@ bool YtmSync::trim(ytms::Op& op) {
     case OpKind::Remove: {
         const ytms::List* l = ledger_.list(op.key);
         if (!l) return false;
-        // Only rows the ledger has: ShadeTube's own.
+        // Only rows the ledger has: AaryanTube's own.
         std::erase_if(op.items, [l](const ytms::Item& x) {
             return x.setVideoId.empty() || std::none_of(l->items.begin(), l->items.end(), [&](const ytms::Item& it) {
                        return it.setVideoId == x.setVideoId && it.videoId == x.videoId;
@@ -969,7 +969,7 @@ void YtmSync::sendNext() {
     const uint64_t gen = gen_;
     async(
         Priority::Low, life_.ref(),
-        [b = base, jar = std::move(s->jar), op, playlistId, desc = std::string(toUtf8(tr(L"ShadeTube'daki listeyle senkronize edilir."))),
+        [b = base, jar = std::move(s->jar), op, playlistId, desc = std::string(toUtf8(tr(L"AaryanTube'daki listeyle senkronize edilir."))),
          t = now(), pace = paceMs, ct = cts_->token()]() mutable {
             Outcome o = execute(b, jar, op, playlistId, desc, t, pace, ct);
             ytmh::wipe(jar);
@@ -1051,7 +1051,7 @@ void YtmSync::finish() {
     lastSync_ = now();
     done_ = total_ = 0;
     retries_ = 0;
-    ST_LOG_INFO(kTag, "up to date: {} like(s), {} list(s) of ShadeTube's", ledger_.likes.size(), ledger_.lists.size());
+    ST_LOG_INFO(kTag, "up to date: {} like(s), {} list(s) of AaryanTube's", ledger_.likes.size(), ledger_.lists.size());
     save();
     setPhase(active() ? Phase::Idle : Phase::Off);
     if (again_) {

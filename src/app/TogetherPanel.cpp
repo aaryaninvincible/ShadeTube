@@ -287,7 +287,7 @@ void JamPanel::rebuild() {
         auto* fresh = row->button(ButtonKind::Ghost, tr(L"Yeni bağlantı"), "refresh", [] { together::rotateInvite(); });
         fresh->setTooltip(tr(L"Yeni davet bağlantısı: eski bağlantı çalışmaz olur, çevrimiçi misafirler yeni odaya taşınır"));
         c->add<Spacer>(8.f);
-        paragraph(c, tr(L"Bağlantıya sahip olan herkes katılabilir. Arkadaşın bağlantıya tıklayabilir ya da ShadeTube'da "
+        paragraph(c, tr(L"Bağlantıya sahip olan herkes katılabilir. Arkadaşın bağlantıya tıklayabilir ya da AaryanTube'da "
                         L"aramaya yapıştırabilir."),
                   ui::Tone::Tertiary, type::caption);
         sectionLabel(c, i18n::format(tr(L"Katılımcılar · {}/{}"), {std::to_wstring(v.members.size()), L"10"}));

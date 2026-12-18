@@ -73,7 +73,7 @@ Context& context() {
         else backends = {ma_backend_pulseaudio, ma_backend_alsa};
 #endif
         ma_context_config cfg = ma_context_config_init();
-        cfg.pulse.pApplicationName = "ShadeTube";
+        cfg.pulse.pApplicationName = "AaryanTube";
         cfg.alsa.useVerboseDeviceEnumeration = MA_FALSE;
         r->ok = ma_context_init(backends.data(), static_cast<ma_uint32>(backends.size()), &cfg, &r->ctx) == MA_SUCCESS;
         if (r->ok) ST_LOG_INFO("audio", "audio backend: {}", ma_get_backend_name(r->ctx.backend));
@@ -275,7 +275,7 @@ HRESULT MiniaudioOutput::open(uint32_t sampleRate, uint32_t channels) {
     cfg.dataCallback = &Impl::onData;
     cfg.notificationCallback = &Impl::onNotification;
     cfg.pUserData = impl.get();
-    cfg.pulse.pStreamNamePlayback = "ShadeTube";
+    cfg.pulse.pStreamNamePlayback = "AaryanTube";
     ma_result r;
     {
         std::lock_guard lock(c.mutex);

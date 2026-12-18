@@ -88,7 +88,7 @@ bool shown(const Widget* w) {
 }
 
 std::wstring& classNameStorage() {
-    static std::wstring name = L"ShadeTube.Window";
+    static std::wstring name = L"AaryanTube.Window";
     return name;
 }
 
@@ -651,7 +651,7 @@ struct WindowGtkAccess {
         static GSourceFuncs funcs = {pumpPrepare, pumpCheck, pumpDispatch, nullptr, nullptr, nullptr};
         pump = g_source_new(&funcs, sizeof(GSource));
         g_source_set_priority(pump, G_PRIORITY_DEFAULT_IDLE);
-        g_source_set_name(pump, "ShadeTube frame pump");
+        g_source_set_name(pump, "AaryanTube frame pump");
         g_source_attach(pump, nullptr);
     }
 

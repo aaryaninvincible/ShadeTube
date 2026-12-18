@@ -911,7 +911,7 @@ private:
     void exportCurrent(share::Action action) {
         const auto d = data_;
         const Card card = d->cards[static_cast<size_t>(cur_)];
-        const std::wstring name = i18n::format(tr(L"ShadeTube {} - {}"), {periodTitle(d->year), cardName(card)});
+        const std::wstring name = i18n::format(tr(L"AaryanTube {} - {}"), {periodTitle(d->year), cardName(card)});
         share::exportCard([d, card](Canvas& c, const Rect& r, CardContext& cx) { paintCard(c, r, cx, *d, card, Motion{0, true}); }, 360, 640,
                           action, name);
     }

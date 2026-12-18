@@ -266,17 +266,17 @@ Link parse(std::string_view text) {
     }
     if (s.empty() || s.find_first_of(kSpace) != std::string_view::npos) return {};
     if (startsWithNoCase(s, "spotify:")) return parseSpotifyUri(s);
-    if (startsWithNoCase(s, "shadetube:")) {
-        // shadetube://jam/<token> and shadetube://blend/<token>: the token is base64url (60..400 characters); browsers
+    if (startsWithNoCase(s, "aaryantube:")) {
+        // aaryantube://jam/<token> and aaryantube://blend/<token>: the token is base64url (60..400 characters); browsers
         // may add a trailing '/'.
-        constexpr std::string_view jam = "shadetube://jam/", blend = "shadetube://blend/";
+        constexpr std::string_view jam = "aaryantube://jam/", blend = "aaryantube://blend/";
         const bool isBlend = startsWithNoCase(s, blend);
         std::string_view token = startsWithNoCase(s, jam) ? s.substr(jam.size()) : isBlend ? s.substr(blend.size()) : std::string_view{};
         while (!token.empty() && token.back() == '/') token.remove_suffix(1);
         const bool ok = token.size() >= 60 && token.size() <= 400 && std::all_of(token.begin(), token.end(), [](char c) {
                             return isAlnum(c) || c == '-' || c == '_';
                         });
-        return ok ? make(isBlend ? Kind::BlendInvite : Kind::JamInvite, Service::ShadeTube, std::string(s)) : unsupported(Service::ShadeTube);
+        return ok ? make(isBlend ? Kind::BlendInvite : Kind::JamInvite, Service::AaryanTube, std::string(s)) : unsupported(Service::AaryanTube);
     }
 
     if (startsWithNoCase(s, "https://")) s.remove_prefix(8);

@@ -1,4 +1,4 @@
-package io.github.shadesofdeath.shadetube;
+package com.aaryaninvincible.aaryantube;
 
 // The package installer's answers to MainActivity.installApk (the in-app update). Not exported: only the installer,
 // through the explicit PendingIntent installApk hands it, reaches it, so the EXTRA_INTENT it starts is the system's own

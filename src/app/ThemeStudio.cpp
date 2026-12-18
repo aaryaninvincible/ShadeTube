@@ -381,7 +381,7 @@ bool setUiFont(const std::wstring& family) {
 
 std::wstring uiFontLabel() {
     const std::wstring& f = gfx::Fonts::uiFamily();
-    return f.empty() ? i18n::format(tr(L"{} (ShadeTube)"), {std::wstring(L"Bricolage Grotesque")}) : f;
+    return f.empty() ? i18n::format(tr(L"{} (AaryanTube)"), {std::wstring(L"Bricolage Grotesque")}) : f;
 }
 
 // ---- Custom themes -----------------------------------------------------------------------------------------------
@@ -445,7 +445,7 @@ void importTheme() {
 #ifndef _WIN32
         ui::filedialog::Options o;
         o.title = tr(L"Tema dosyası seç");
-        o.filters = {{tr(L"ShadeTube teması (JSON)"), {L"*.json"}}, {tr(L"Tüm dosyalar"), {L"*"}}};
+        o.filters = {{tr(L"AaryanTube teması (JSON)"), {L"*.json"}}, {tr(L"Tüm dosyalar"), {L"*"}}};
         const auto files = ui::filedialog::open(ctx().window, o);
         if (files.empty()) return;
         const std::wstring file = files[0].wstring();
@@ -455,7 +455,7 @@ void importTheme() {
         FILEOPENDIALOGOPTIONS opts = 0;
         dlg->GetOptions(&opts);
         dlg->SetOptions(opts | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST | FOS_PATHMUSTEXIST);
-        const std::wstring themes = tr(L"ShadeTube teması (JSON)"), all = tr(L"Tüm dosyalar");
+        const std::wstring themes = tr(L"AaryanTube teması (JSON)"), all = tr(L"Tüm dosyalar");
         const COMDLG_FILTERSPEC types[] = {{themes.c_str(), L"*.json"}, {all.c_str(), L"*.*"}};
         dlg->SetFileTypes(2, types);
         dlg->SetTitle(tr(L"Tema dosyası seç"));
@@ -481,7 +481,7 @@ void exportTheme(const std::string& id) {
         o.title = tr(L"Temayı dışa aktar");
         o.acceptLabel = tr(L"Dışa aktar");
         o.fileName = safeFileName(toWide(copy.name));
-        o.filters = {{tr(L"ShadeTube teması (JSON)"), {L"*.json"}}};
+        o.filters = {{tr(L"AaryanTube teması (JSON)"), {L"*.json"}}};
         o.defaultExtension = L"json";
         if (const char* docs = g_get_user_special_dir(G_USER_DIRECTORY_DOCUMENTS)) o.folder = docs;
         const std::filesystem::path file = ui::filedialog::save(ctx().window, o);
@@ -489,7 +489,7 @@ void exportTheme(const std::string& id) {
 #else
         ComPtr<IFileSaveDialog> dlg;
         if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) return;
-        const std::wstring themes = tr(L"ShadeTube teması (JSON)");
+        const std::wstring themes = tr(L"AaryanTube teması (JSON)");
         const COMDLG_FILTERSPEC types[] = {{themes.c_str(), L"*.json"}};
         dlg->SetFileTypes(1, types);
         dlg->SetDefaultExtension(L"json");

@@ -1,4 +1,4 @@
-/* ShadeTube phone remote. Colors, radii, shadows and motion come from /theme.css (assets/tokens); the type scale
+/* AaryanTube phone remote. Colors, radii, shadows and motion come from /theme.css (assets/tokens); the type scale
    follows tokens.typography. The accent follows the app's (state.accent, set as --accent-base / --accent-on-accent). */
 
 @font-face {

@@ -310,7 +310,7 @@ std::string ssdpSearch(std::string_view searchTarget, int mxSeconds) {
     r += std::to_string(std::clamp(mxSeconds, 1, 5));
     r += "\r\nST: ";
     r += searchTarget;
-    r += "\r\nUSER-AGENT: Windows/10.0 UPnP/1.1 ShadeTube/1.0\r\n\r\n";
+    r += "\r\nUSER-AGENT: Windows/10.0 UPnP/1.1 AaryanTube/1.0\r\n\r\n";
     return r;
 }
 
@@ -717,7 +717,7 @@ std::string didlLite(const TrackMeta& m) {
                     "xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:upnp=\"urn:schemas-upnp-org:metadata-1-0/upnp/\" "
                     "xmlns:dlna=\"urn:schemas-dlna-org:metadata-1-0/\">"
                     "<item id=\"1\" parentID=\"0\" restricted=\"1\">";
-    d += "<dc:title>" + xml::escape(m.title.empty() ? std::string("ShadeTube") : m.title) + "</dc:title>";
+    d += "<dc:title>" + xml::escape(m.title.empty() ? std::string("AaryanTube") : m.title) + "</dc:title>";
     if (!m.artist.empty()) {
         d += "<dc:creator>" + xml::escape(m.artist) + "</dc:creator>";
         d += "<upnp:artist>" + xml::escape(m.artist) + "</upnp:artist>";

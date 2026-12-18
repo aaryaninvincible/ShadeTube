@@ -3,7 +3,7 @@
 // header calls openLyricsShare(); everything else lives here. A dialog lets the user select 1..6 consecutive lines
 // (click a line, click its neighbours to extend, Shift+click for a range; the keyboard: Up / Down, Space / Enter,
 // Shift+Up / Down) next to a live preview of the card: the lines in large type (the translation under each when the
-// lyrics view shows one, switchable), the cover, title and artist and the ShadeTube mark, on a ground from the cover
+// lyrics view shows one, switchable), the cover, title and artist and the AaryanTube mark, on a ground from the cover
 // (its colors as a gradient, the cover blurred, or plain dark / light paper), square / story (9:16) / wide (16:9),
 // left-aligned or centered. "Görseli kopyala" puts it on the clipboard and "PNG olarak kaydet…" saves it, both at
 // 1080 px on the short edge (app/ShareCard), whatever the window size or interface scale. Synced and unsynced

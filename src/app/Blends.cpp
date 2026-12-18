@@ -114,7 +114,7 @@ std::string routeId(const jam::Bytes& blendId) { return jam::toHex(jam::sha256(b
 
 std::string myName() {
     std::string n = together::displayName();
-    return n.empty() ? std::string("ShadeTube") : n;
+    return n.empty() ? std::string("AaryanTube") : n;
 }
 
 Entry* entryFor(const std::string& id) {
@@ -197,7 +197,7 @@ void save() {
         std::lock_guard lk(writeLock);
         if (gen < written) return;   // a newer save already went
         written = gen;
-        const auto sealed = jam::protect(jam::asBytes(*text), L"ShadeTube blends");
+        const auto sealed = jam::protect(jam::asBytes(*text), L"AaryanTube blends");
         SecureZeroMemory(text->data(), text->size());
         if (!sealed) {
             ST_LOG_WARN(kTag, "could not seal blends.dat");
@@ -543,7 +543,7 @@ void showInvite(const std::string& id) {
     auto* e = entryFor(id);
     if (!e) return;
     auto* d = ui::Dialog::open(ctx().window, tr(L"Blend davet bağlantısı"),
-                               tr(L"Bu bağlantıyı arkadaşına gönder. Bağlantıyı ShadeTube'da açınca kendi zevkini paylaşır ve ikiniz "
+                               tr(L"Bu bağlantıyı arkadaşına gönder. Bağlantıyı AaryanTube'da açınca kendi zevkini paylaşır ve ikiniz "
                                   L"de aynı ortak listeyi görürsünüz. Aynı anda çevrimiçi olmanız gerekmez."),
                                560);
     if (!d) return;
@@ -636,7 +636,7 @@ void promptJoin() {
         auto* d = ui::Dialog::open(ctx().window, tr(L"Blend'e katıl"),
                                    tr(L"Arkadaşının gönderdiği Blend davet bağlantısını yapıştır."), 520);
         if (!d) return;
-        auto* box = d->body()->add<ui::TextBox>(ui::TextBox::Look::Field, L"shadetube://blend/…");
+        auto* box = d->body()->add<ui::TextBox>(ui::TextBox::Look::Field, L"aaryantube://blend/…");
         auto submit = [d, box] {
             const std::string text = toUtf8(box->text());
             if (!jam::parseBlendInvite(text)) {

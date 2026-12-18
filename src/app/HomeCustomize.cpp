@@ -666,8 +666,8 @@ namespace {
 class SupportCard : public ui::Widget {
 public:
     SupportCard()
-        : title_(tr(L"ShadeTube'a destek ol"), type::body.withSize(15)),
-          text_(tr(L"ShadeTube reklamsız, ücretsiz ve tek bir geliştiricinin emeği. Gelişmeye devam etmesi için bir kahve "
+        : title_(tr(L"AaryanTube'a destek ol"), type::body.withSize(15)),
+          text_(tr(L"AaryanTube reklamsız, ücretsiz ve tek bir geliştiricinin emeği. Gelişmeye devam etmesi için bir kahve "
                    L"ısmarlayabilirsin."),
                 type::secondary) {
         gfx::TextOptions wrap;

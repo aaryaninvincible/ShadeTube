@@ -1,4 +1,4 @@
-package io.github.shadesofdeath.shadetube;
+package com.aaryaninvincible.aaryantube;
 
 // The app's media session (src/app/Smtc_android.cpp): the media notification, the lock screen, headset / Bluetooth
 // buttons and Android's media controls. Process-wide (static): the music outlives the activity. While something plays,

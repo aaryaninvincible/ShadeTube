@@ -35,7 +35,7 @@ namespace {
 constexpr int64_t kChunk = 1 << 20;   // bytes per range request (as in ProgressiveBuffer.cpp)
 
 constexpr char kUserAgent[] =
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36 ShadeTube/0.1";
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36 AaryanTube/0.1";
 
 // googlevideo: `&range=a-b` query parameter (what YouTube's own players use).
 std::string withRangeParam(const std::string& url, int64_t first, int64_t last) {
@@ -131,7 +131,7 @@ bool ProgressiveBuffer::mapTemporary(int64_t length) {
     // An unnamed file in the temporary directory (gone with its last reference); else a named one, unlinked at once.
     int fd = open(dir.c_str(), O_TMPFILE | O_RDWR | O_CLOEXEC, 0600);
     if (fd < 0) {
-        std::string pattern = (dir / "ShadeTube-stream-XXXXXX").string();
+        std::string pattern = (dir / "AaryanTube-stream-XXXXXX").string();
         fd = mkostemp(pattern.data(), O_CLOEXEC);
         if (fd >= 0) unlink(pattern.c_str());
     }

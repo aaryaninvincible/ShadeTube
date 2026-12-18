@@ -73,7 +73,7 @@ constexpr size_t kProbeBytes = 16;
 
 constexpr wchar_t kUserAgent[] =
     L"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36 "
-    L"ShadeTube/0.1";
+    L"AaryanTube/0.1";
 
 // ---- transport ----------------------------------------------------------------------------------------------------
 // AltSource's own synchronous WinHTTP client (YoutubeExplode's IHttpClient buffers whole bodies and only knows

@@ -85,7 +85,7 @@ bool writePassword(const std::string& secret) {
         std::filesystem::remove(safefile::sibling(passwordFile(), L".tmp"), ec);
         return true;
     }
-    const auto blob = st::secret::protect(secret, L"ShadeTube proxy");
+    const auto blob = st::secret::protect(secret, L"AaryanTube proxy");
     if (!blob) return false;
     // Flushed before the rename (core/SafeFile). No .old copy: a removed password must not stay behind.
     const bool ok = safefile::write(passwordFile(), *blob, {.keepOld = false});

@@ -63,7 +63,7 @@ struct Item {
 
 // What is known about when an item was last played / added.
 struct Signals {
-    int64_t playedHere = 0;      // played in ShadeTube: its context (Recents) or, for albums / artists, the newest stream
+    int64_t playedHere = 0;      // played in AaryanTube: its context (Recents) or, for albums / artists, the newest stream
                                  // of one of their songs in the listening history (PlayRecency)
     int64_t playedSpotify = 0;   // Spotify's own (libraryV3 playedAt)
     int64_t added = 0;           // added to the library / created
@@ -123,7 +123,7 @@ private:
 // threshold). Exposed for tests.
 int filterScore(std::wstring_view foldedQuery, std::wstring_view foldedName, std::wstring_view foldedAll);
 
-// ---- When each collection was last played in ShadeTube ---------------------------------------------------------------
+// ---- When each collection was last played in AaryanTube ---------------------------------------------------------------
 // The player context of a library collection ("playlist:<id>", "album:<id>", "artist:<id>", "liked") -> the unix time a
 // song of it last started there. library-recents.json: {"v":1,"recent":[[context, time], ...]}, newest first, at most
 // kMax (the oldest are dropped).

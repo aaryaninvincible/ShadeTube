@@ -39,9 +39,9 @@ using Microsoft::WRL::ComPtr;
 
 namespace {
 
-constexpr wchar_t kUninstallKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ShadeTube";
-constexpr wchar_t kWindowClass[] = L"ShadeTube.Window";   // ui::Window (main window and mini player)
-constexpr wchar_t kMutexName[] = L"Local\\ShadeTube.SingleInstance";   // main.cpp's single-instance mutex
+constexpr wchar_t kUninstallKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\AaryanTube";
+constexpr wchar_t kWindowClass[] = L"AaryanTube.Window";   // ui::Window (main window and mini player)
+constexpr wchar_t kMutexName[] = L"Local\\AaryanTube.SingleInstance";   // main.cpp's single-instance mutex
 constexpr int kExitCancelled = 1602;   // ERROR_INSTALL_USEREXIT
 
 // User-facing failures: the text in the UI language, thrown as UTF-8 (AboutSettings / the --uninstall report show it as is).
@@ -112,7 +112,7 @@ HRESULT setLinkAppId(IShellLinkW* link, const std::wstring& appId, bool quiet) {
     return hr;
 }
 
-// `quiet`: a shortcut ShadeTube makes on its own (portable copy), see ensureStartShortcut(). Under a test AUMID with the
+// `quiet`: a shortcut AaryanTube makes on its own (portable copy), see ensureStartShortcut(). Under a test AUMID with the
 // real Start menu folder (leaveRealShortcut) the link gets no AUMID: the real app stamps its own on its next start.
 // `desktop`: the setup's desktop shortcut (only the error text differs).
 void createShortcut(const fs::path& lnk, const fs::path& exe, bool quiet = false, bool desktop = false) {
@@ -123,7 +123,7 @@ void createShortcut(const fs::path& lnk, const fs::path& exe, bool quiet = false
     HRESULT hr = CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&link));
     if (SUCCEEDED(hr)) hr = link->SetPath(exe.c_str());
     if (SUCCEEDED(hr)) hr = link->SetWorkingDirectory(exe.parent_path().c_str());
-    if (SUCCEEDED(hr)) hr = link->SetDescription(tr(L"ShadeTube müzik çalar"));
+    if (SUCCEEDED(hr)) hr = link->SetDescription(tr(L"AaryanTube müzik çalar"));
     if (SUCCEEDED(hr)) hr = link->SetIconLocation(exe.c_str(), 0);
     // The windows carry the same AppUserModelID: the taskbar pins / groups them with this shortcut, and the media
     // flyout takes the app's name and icon from it. Without it the shortcut still starts the app.
@@ -226,7 +226,7 @@ std::vector<fs::path> uninstallNow(bool removeUserData) {
     std::vector<fs::path> later;
     std::error_code ec;
     if (fs::is_directory(dir, ec)) {
-        // The folder goes when it only holds ShadeTube's own files; otherwise only those files (never other data).
+        // The folder goes when it only holds AaryanTube's own files; otherwise only those files (never other data).
         std::vector<fs::path> own;
         bool foreign = false;
         for (const auto& e : fs::directory_iterator(dir, ec)) {
@@ -262,7 +262,7 @@ public:
     Comctl6() {
         wchar_t tmp[MAX_PATH];
         if (!GetTempPathW(MAX_PATH, tmp)) return;
-        const fs::path manifest = fs::path(tmp) / std::format(L"ShadeTube-comctl6-{}.manifest", GetCurrentProcessId());
+        const fs::path manifest = fs::path(tmp) / std::format(L"AaryanTube-comctl6-{}.manifest", GetCurrentProcessId());
         std::ofstream(manifest) << "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
                                    "<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\"><dependency>"
                                    "<dependentAssembly><assemblyIdentity type=\"win32\" name=\"Microsoft.Windows.Common-Controls\" "
@@ -300,7 +300,7 @@ TASKDIALOGCONFIG dialogConfig(const wchar_t* instruction) {
     c.cbSize = sizeof c;
     c.dwFlags = TDF_ALLOW_DIALOG_CANCELLATION | TDF_SIZE_TO_CONTENT;
     c.hInstance = GetModuleHandleW(nullptr);
-    c.pszWindowTitle = L"ShadeTube";
+    c.pszWindowTitle = L"AaryanTube";
     // The app icon (resource 1); TaskDialogIndirect fails outright when the resource is missing.
     c.pszMainIcon = FindResourceW(c.hInstance, MAKEINTRESOURCEW(1), RT_GROUP_ICON) ? MAKEINTRESOURCEW(1) : TD_INFORMATION_ICON;
     c.pszMainInstruction = instruction;
@@ -320,7 +320,7 @@ void message(const std::wstring& text, bool error) {
     if (error) c.pszMainIcon = TD_ERROR_ICON;
     c.dwCommonButtons = TDCBF_OK_BUTTON;
     if (showTaskDialog(cc, c, nullptr, nullptr)) return;
-    MessageBoxW(nullptr, text.c_str(), L"ShadeTube", MB_OK | (error ? MB_ICONERROR : MB_ICONINFORMATION));
+    MessageBoxW(nullptr, text.c_str(), L"AaryanTube", MB_OK | (error ? MB_ICONERROR : MB_ICONINFORMATION));
 }
 
 struct Choice {
@@ -333,10 +333,10 @@ Choice confirmUninstall(const fs::path& dir, bool running, bool others) {
     std::wstring content = i18n::format(tr(L"Program dosyaları, Başlat menüsü kısayolu ve Yüklü uygulamalar kaydı silinir. İndirdiğin "
                                            L"şarkılar silinmez.\n\nKonum: {}"),
                                         {dir.wstring()});
-    if (running) content += std::wstring(L"\n\n") + tr(L"Açık olan ShadeTube kapatılacak.");
+    if (running) content += std::wstring(L"\n\n") + tr(L"Açık olan AaryanTube kapatılacak.");
     if (others)
-        content += std::wstring(L"\n\n") + tr(L"Ayarları da silmeyi seçersen başka bir klasörden açık olan ShadeTube da kapatılır.");
-    const std::wstring instruction = tr(L"ShadeTube kaldırılsın mı?");
+        content += std::wstring(L"\n\n") + tr(L"Ayarları da silmeyi seçersen başka bir klasörden açık olan AaryanTube da kapatılır.");
+    const std::wstring instruction = tr(L"AaryanTube kaldırılsın mı?");
     Comctl6 cc;
     constexpr int kRemove = 100, kKeep = 101;
     const TASKDIALOG_BUTTON buttons[] = {{kRemove, tr(L"Uygulamayı kaldır")}, {kKeep, tr(L"Vazgeç")}};
@@ -349,12 +349,12 @@ Choice confirmUninstall(const fs::path& dir, bool running, bool others) {
     int button = 0;
     BOOL verified = FALSE;
     if (showTaskDialog(cc, c, &button, &verified)) return {button == kRemove, verified != FALSE};
-    if (MessageBoxW(nullptr, (instruction + L"\n\n" + content).c_str(), L"ShadeTube", MB_OKCANCEL | MB_ICONQUESTION) != IDOK)
+    if (MessageBoxW(nullptr, (instruction + L"\n\n" + content).c_str(), L"AaryanTube", MB_OKCANCEL | MB_ICONQUESTION) != IDOK)
         return {};
     const bool data = MessageBoxW(nullptr,
                                   tr(L"Ayarların, kitaplığın, indirilen şarkılar ve önbellek de silinsin mi?\n\nHayır: bunlar "
                                      L"bu bilgisayarda kalır."),
-                                  L"ShadeTube", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES;
+                                  L"AaryanTube", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES;
     return {true, data};
 }
 
@@ -486,18 +486,18 @@ std::wstring applySandbox() {
     std::error_code ec;
     fs::create_directories(root, ec);
     const std::wstring id = sandboxId(root.wstring());
-    const std::wstring key = L"Software\\ShadeTubeSandbox\\" + id;
+    const std::wstring key = L"Software\\AaryanTubeSandbox\\" + id;
     const auto set = [](const wchar_t* name, const std::wstring& value) {
         if (env(name).empty()) SetEnvironmentVariableW(name, value.c_str());
     };
-    set(L"SHADETUBE_INSTALL_DIR", (root / L"Programs" / L"ShadeTube").wstring());
+    set(L"SHADETUBE_INSTALL_DIR", (root / L"Programs" / L"AaryanTube").wstring());
     set(L"SHADETUBE_SHORTCUT_DIR", (root / L"Start Menu" / L"Programs").wstring());
     set(L"SHADETUBE_DESKTOP_DIR", (root / L"Desktop").wstring());
-    set(L"SHADETUBE_UNINSTALL_KEY", key + L"\\Uninstall\\ShadeTube");
+    set(L"SHADETUBE_UNINSTALL_KEY", key + L"\\Uninstall\\AaryanTube");
     set(L"SHADETUBE_RUN_KEY", key + L"\\Run");
     set(L"SHADETUBE_DATA_DIR", (root / L"Data").wstring());
-    set(L"SHADETUBE_INSTANCE_CLASS", L"ShadeTube.Window.Sandbox." + id);
-    set(L"SHADETUBE_INSTANCE_MUTEX", L"Local\\ShadeTube.Sandbox." + id);
+    set(L"SHADETUBE_INSTANCE_CLASS", L"AaryanTube.Window.Sandbox." + id);
+    set(L"SHADETUBE_INSTANCE_MUTEX", L"Local\\AaryanTube.Sandbox." + id);
     return key;
 }
 
@@ -520,15 +520,15 @@ Locations locations() {
     } else {
         fs::path base = knownFolder(FOLDERID_UserProgramFiles);   // %LOCALAPPDATA%\Programs
         if (base.empty()) base = knownFolder(FOLDERID_LocalAppData) / L"Programs";
-        l.dir = base / L"ShadeTube";
+        l.dir = base / L"AaryanTube";
     }
     l.exe = l.dir / L"ShadeTube.exe";
     fs::path links = env(L"SHADETUBE_SHORTCUT_DIR");
     if (links.empty()) links = knownFolder(FOLDERID_Programs);
-    l.shortcut = links / L"ShadeTube.lnk";
+    l.shortcut = links / L"AaryanTube.lnk";
     fs::path desktop = env(L"SHADETUBE_DESKTOP_DIR");
     if (desktop.empty()) desktop = knownFolder(FOLDERID_Desktop);
-    l.desktopShortcut = desktop / L"ShadeTube.lnk";
+    l.desktopShortcut = desktop / L"AaryanTube.lnk";
     l.uninstallKey = kUninstallKey;
     if (std::wstring k = env(L"SHADETUBE_UNINSTALL_KEY"); !k.empty()) {
         // Always HKCU: a hive prefix is stripped ("HKCU\Software\X" and "Software\X" mean the same key). A malformed
@@ -537,7 +537,7 @@ Locations locations() {
         while (!k.empty() && k.back() == L'\\') k.pop_back();
         l.uninstallKey = k.find(L'\\') != std::wstring::npos && k.find(L"\\\\") == std::wstring::npos
                              ? k
-                             : L"Software\\ShadeTube\\InvalidUninstallKeyOverride";
+                             : L"Software\\AaryanTube\\InvalidUninstallKeyOverride";
     }
     return l;
 }
@@ -596,9 +596,9 @@ void writeRegistration(const fs::path& exe) {
         const LSTATUS s = RegSetValueExW(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&value), sizeof value);
         if (s != ERROR_SUCCESS) err = s;
     };
-    sz(L"DisplayName", L"ShadeTube");
+    sz(L"DisplayName", L"AaryanTube");
     sz(L"DisplayVersion", toWide(updater::normalizeVersion(updater::fileProductVersion(exe))));
-    sz(L"Publisher", L"ShadeTube");
+    sz(L"Publisher", L"AaryanTube");
     sz(L"DisplayIcon", exe.wstring() + L",0");
     sz(L"InstallLocation", exe.parent_path().wstring());
     sz(L"UninstallString", quoted + L" --uninstall");
@@ -659,10 +659,10 @@ void install(const fs::path& sourceExe, const InstallOptions& options) {
         // Copy next to the target first, then replace it in one rename: never a half-written ShadeTube.exe.
         const fs::path tmp = dir / L"ShadeTube.exe.tmp";
         if (!CopyFileW(sourceExe.c_str(), tmp.c_str(), FALSE))
-            fail(i18n::format(tr(L"ShadeTube kurulum klasörüne kopyalanamadı ({})."), {winError(GetLastError())}));
+            fail(i18n::format(tr(L"AaryanTube kurulum klasörüne kopyalanamadı ({})."), {winError(GetLastError())}));
         if (!MoveFileExW(tmp.c_str(), exe.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
             // An older installed exe that is still mapped (running in another session) cannot be overwritten, but it
-            // can be renamed away (its ShadeTube.old.exe is removed by the installed copy's next start).
+            // can be renamed away (its AaryanTube.old.exe is removed by the installed copy's next start).
             try {
                 updater::swapExe(exe, tmp);
             } catch (const std::exception&) {
@@ -737,11 +737,11 @@ void unregister() {
     else if (shortcutPointsAt(loc.desktopShortcut, loc.exe))
         removeShortcut(loc.desktopShortcut);
     removeShortcut(loc.shortcut);
-    // The identity (key, <data>\shell, jump list) is shared by every copy: another ShadeTube that keeps running (a
+    // The identity (key, <data>\shell, jump list) is shared by every copy: another AaryanTube that keeps running (a
     // portable copy while the installed one goes) still uses it, and registers it again at its next start anyway.
     if (!testLocationsWithoutTestAppId()) {
         if (runningInstances().empty()) unregisterAppIdentity();
-        else ST_LOG_INFO("install", "app identity kept: another ShadeTube is running");
+        else ST_LOG_INFO("install", "app identity kept: another AaryanTube is running");
     }
     // The shadetube: URL protocol ("Birlikte dinle" invites, app/JamInvite) when it starts the removed exe (a portable
     // copy that is still used registers itself again at its next start).
@@ -853,7 +853,7 @@ int runUninstallCommand() {
     const auto installed = installedExe();
     std::error_code ec;
     if (!installed && !readRegistration().exists && !fs::exists(loc.exe, ec) && !fs::exists(loc.shortcut, ec)) {
-        if (!quiet) message(tr(L"ShadeTube bu bilgisayarda kurulu değil."), false);
+        if (!quiet) message(tr(L"AaryanTube bu bilgisayarda kurulu değil."), false);
     } else {
         const fs::path dir = installed ? installed->parent_path() : loc.dir;
         // The copy running from the install folder keeps it in use and has to go; copies running from anywhere else
@@ -866,14 +866,14 @@ int runUninstallCommand() {
             code = kExitCancelled;
         } else if (!closeInstances(inDir)) {
             ST_LOG_WARN("install", "the running instance did not exit");
-            if (!quiet) message(tr(L"ShadeTube kapatılamadı. Uygulamayı kapatıp yeniden dene."), true);
+            if (!quiet) message(tr(L"AaryanTube kapatılamadı. Uygulamayı kapatıp yeniden dene."), true);
             code = 1;
         } else {
-            // Never delete the data folder under a running ShadeTube: close the other copies first; if one stays (or
+            // Never delete the data folder under a running AaryanTube: close the other copies first; if one stays (or
             // the single-instance mutex is still held by a copy without a window), keep the data.
             bool keptData = false;
             if (choice.removeData && (!closeInstances(others) || instanceMutexHeld())) {
-                ST_LOG_WARN("install", "another ShadeTube is still running: user data kept");
+                ST_LOG_WARN("install", "another AaryanTube is still running: user data kept");
                 choice.removeData = false;
                 keptData = true;
             }
@@ -881,13 +881,13 @@ int runUninstallCommand() {
                 const auto later = uninstallNow(choice.removeData);
                 // Reported before the files go: the helper's retry loop then starts right before this process exits.
                 if (!quiet)
-                    message(keptData ? tr(L"Program kaldırıldı; açık bir ShadeTube kapatılamadığı için ayarlar ve veriler silinmedi.")
-                                     : tr(L"ShadeTube kaldırıldı."),
+                    message(keptData ? tr(L"Program kaldırıldı; açık bir AaryanTube kapatılamadığı için ayarlar ve veriler silinmedi.")
+                                     : tr(L"AaryanTube kaldırıldı."),
                             false);
                 if (!later.empty()) deleteAfterExit(later);
             } catch (const std::exception& e) {
                 ST_LOG_ERROR("install", "uninstall failed: {}", e.what());
-                if (!quiet) message(i18n::format(tr(L"ShadeTube kaldırılamadı: {}"), {toWide(e.what())}), true);
+                if (!quiet) message(i18n::format(tr(L"AaryanTube kaldırılamadı: {}"), {toWide(e.what())}), true);
                 code = 1;
             }
         }
@@ -929,7 +929,7 @@ AppIdentity readAppIdentity() {
 bool registerAppIdentity(const fs::path& iconPng) {
     const AppIdentity now = readAppIdentity();
     const std::wstring icon = iconPng.wstring();
-    if (now.exists && now.displayName == L"ShadeTube" && now.iconUri == icon) return false;
+    if (now.exists && now.displayName == L"AaryanTube" && now.iconUri == icon) return false;
     HKEY key = nullptr;
     LSTATUS st = RegCreateKeyExW(HKEY_CURRENT_USER, appIdKey().c_str(), 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr,
                                  &key, nullptr);
@@ -942,7 +942,7 @@ bool registerAppIdentity(const fs::path& iconPng) {
                                          static_cast<DWORD>((value.size() + 1) * sizeof(wchar_t)));
         if (s != ERROR_SUCCESS) st = s;
     };
-    sz(L"DisplayName", L"ShadeTube");   // brand name, never translated
+    sz(L"DisplayName", L"AaryanTube");   // brand name, never translated
     sz(L"IconUri", icon);
     RegCloseKey(key);
     if (st != ERROR_SUCCESS) ST_LOG_WARN("identity", "AppUserModelId values not written: {}", toUtf8(winError(static_cast<DWORD>(st))));

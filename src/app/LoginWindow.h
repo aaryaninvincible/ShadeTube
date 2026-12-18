@@ -2,7 +2,7 @@
 // A sign-in window that hands back cookies. A LoginSpec says what it shows: the start page, the URL whose cookies are
 // read, the cookies that end the sign-in once they are all set, and whether the answer is the first one's value or
 // every cookie of that URL as one Cookie header. The user signs in on the site itself: no credentials pass through
-// ShadeTube. Its user: the YouTube Music history (app/YtmHistory), a Google sign-in whose youtube.com cookies are
+// AaryanTube. Its user: the YouTube Music history (app/YtmHistory), a Google sign-in whose youtube.com cookies are
 // handed back as one Cookie header.
 #include <functional>
 #include <string>

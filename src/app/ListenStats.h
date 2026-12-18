@@ -1,6 +1,6 @@
 #pragma once
 // Listening statistics (İstatistikler): what the user REALLY listened to, from every source (Spotify, MusicBrainz,
-// downloads, local files), stored on this PC in %LOCALAPPDATA%\ShadeTube\listening.json.
+// downloads, local files), stored on this PC in %LOCALAPPDATA%\AaryanTube\listening.json.
 //
 // A play = one track from its start until the track changes / playback stops / it restarts from the top, with the
 // actual playback time: time is accumulated from player position deltas, never more than the wall clock ran (audio
@@ -294,7 +294,7 @@ public:
         std::string error;           // why not (I/O)
     };
 
-    // file: where the history lives; empty = %LOCALAPPDATA%\ShadeTube\listening.json.
+    // file: where the history lives; empty = %LOCALAPPDATA%\AaryanTube\listening.json.
     explicit ListenStats(std::filesystem::path file = {});
     const std::filesystem::path& file() const { return file_; }
     // A source's imported file next to `file`: <stem>-imported<ext> (Spotify), <stem>-lastfm<ext>,
@@ -469,7 +469,7 @@ private:
     Lifetime life_;                  // guards saveAsync's continuation
 };
 
-// The app's store (%LOCALAPPDATA%\ShadeTube\listening.json), defined and wired to the player in app/StatsPage.cpp
+// The app's store (%LOCALAPPDATA%\AaryanTube\listening.json), defined and wired to the player in app/StatsPage.cpp
 // (initListenStats). Not part of the standalone build: tests make their own ListenStats.
 ListenStats& listenStats();
 

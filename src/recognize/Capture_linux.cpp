@@ -1,6 +1,6 @@
 // Song recognition capture on Linux (see Capture.h): PulseAudio (PipeWire's pulse server too) through libpulse-simple.
 //
-// System sound: the default sink's monitor ("@DEFAULT_MONITOR@"): everything the output plays, ShadeTube's own
+// System sound: the default sink's monitor ("@DEFAULT_MONITOR@"): everything the output plays, AaryanTube's own
 // playback included (ownSoundIncluded(): PulseAudio has no "everything but this process" capture). Microphone: the
 // default source. The server converts to what the signature wants (16 kHz mono float), so the samples go straight to
 // deliver(). Reads are 20 ms; a read that fails (the device went away, the server restarted) reopens on the current
@@ -52,7 +52,7 @@ struct Capture::Device {
         attr.maxlength = static_cast<uint32_t>(-1);
         attr.tlength = attr.prebuf = attr.minreq = static_cast<uint32_t>(-1);
         attr.fragsize = kReadFrames * sizeof(float);
-        stream = pa_simple_new(nullptr, "ShadeTube", PA_STREAM_RECORD, source == Source::System ? "@DEFAULT_MONITOR@" : nullptr,
+        stream = pa_simple_new(nullptr, "AaryanTube", PA_STREAM_RECORD, source == Source::System ? "@DEFAULT_MONITOR@" : nullptr,
                                source == Source::System ? "Song recognition (system sound)" : "Song recognition (microphone)", &spec,
                                nullptr, &attr, err);
         return stream != nullptr;

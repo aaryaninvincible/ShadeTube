@@ -161,7 +161,7 @@ bool Smtc::init(void* window) {
                                                    winrt::put_abi(controls)));
         if (!controls) throw winrt::hresult_error(E_NOINTERFACE);
 
-        // Hidden until the first track: an empty "ShadeTube" card in the flyout helps nobody.
+        // Hidden until the first track: an empty "AaryanTube" card in the flyout helps nobody.
         controls.IsEnabled(false);
         controls.IsPlayEnabled(true);
         controls.IsPauseEnabled(true);

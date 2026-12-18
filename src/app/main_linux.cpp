@@ -1,4 +1,4 @@
-// ShadeTube entry point on Linux: the same startup and shutdown order as main.cpp (Windows), with a GtkApplication as
+// AaryanTube entry point on Linux: the same startup and shutdown order as main.cpp (Windows), with a GtkApplication as
 // the single instance (app/Instance.h): a second launch hands over what it was started for and exits; a launch while
 // the instance is exiting becomes the next instance once the old process has finished (the instance lock).
 #include "app/App.h"
@@ -130,7 +130,7 @@ void releaseInstanceLock(int fd) {
 }
 
 #ifdef __APPLE__
-// A self-contained ShadeTube.app (packaging/macos/bundle-app.sh) carries GTK's runtime data in Contents/Resources:
+// A self-contained AaryanTube.app (packaging/macos/bundle-app.sh) carries GTK's runtime data in Contents/Resources:
 // point GLib, GTK, gdk-pixbuf and fontconfig at it before anything reads them, so nothing comes from a Homebrew that
 // may or may not be there. A build that links Homebrew (the build folder, make-app.sh) has no loaders.cache there
 // and keeps the defaults.
@@ -150,7 +150,7 @@ void useBundledRuntime() {
     for (size_t p = 0; (p = cache.find(from, p)) != std::string::npos; p += to.size())
         cache.replace(p, from.size(), to);
     const std::string file =
-        (std::filesystem::path(g_get_tmp_dir()) / ("ShadeTube-loaders-" + std::to_string(getpid()) + ".cache")).string();
+        (std::filesystem::path(g_get_tmp_dir()) / ("AaryanTube-loaders-" + std::to_string(getpid()) + ".cache")).string();
     std::ofstream out(file, std::ios::binary | std::ios::trunc);
     out << cache;
     out.close();
@@ -172,7 +172,7 @@ void useBundledRuntime() {
 
 // A fatal error before / outside the app's own UI: a GTK alert (its own little loop), and stderr.
 void showFatal(const std::string& text) {
-    std::fprintf(stderr, "ShadeTube: %s\n", text.c_str());
+    std::fprintf(stderr, "AaryanTube: %s\n", text.c_str());
     if (!gdk_display_get_default()) return;
     GtkAlertDialog* d = gtk_alert_dialog_new("%s", text.c_str());
     gtk_alert_dialog_set_modal(d, TRUE);
@@ -211,9 +211,9 @@ int main(int argc, char** argv) {
     // desktop shows.
     const std::string appId = st::app::instance::appId();
     g_set_prgname(appId.c_str());
-    g_set_application_name("ShadeTube");
+    g_set_application_name("AaryanTube");
 
-    // Single instance (dev flags excepted, as on Windows): a running ShadeTube gets this launch.
+    // Single instance (dev flags excepted, as on Windows): a running AaryanTube gets this launch.
     const bool unique = !options.preview && options.screenshotAfterMs == 0;
     GtkApplication* gapp = gtk_application_new(appId.c_str(), unique ? G_APPLICATION_DEFAULT_FLAGS : G_APPLICATION_NON_UNIQUE);
     GApplication* app = G_APPLICATION(gapp);
@@ -231,18 +231,18 @@ int main(int argc, char** argv) {
     const bool registered = g_application_register(app, nullptr, &err);
     if (!registered) {
         // No session bus (a bare X / console session): no single-instance check, no D-Bus features; still the app.
-        std::fprintf(stderr, "ShadeTube: no application registration (%s)\n", err ? err->message : "?");
+        std::fprintf(stderr, "AaryanTube: no application registration (%s)\n", err ? err->message : "?");
         if (err) g_clear_error(&err);
         gtk_init();
     }
     if (registered && g_application_get_is_remote(app)) {
-        // A ShadeTube runs: hand over what this launch is for and exit (no UI of our own).
+        // A AaryanTube runs: hand over what this launch is for and exit (no UI of our own).
         if (options.command != st::app::winshell::Command::None) {
             const std::string name = st::toUtf8(st::app::winshell::commandName(options.command));
             g_action_group_activate_action(G_ACTION_GROUP(app), "command", g_variant_new_string(name.c_str()));
         } else if (!options.openLink.empty()) {
             g_action_group_activate_action(G_ACTION_GROUP(app), "open-link", g_variant_new_string(st::toUtf8(options.openLink).c_str()));
-        } else if (!options.autostart) {   // a sign-in start while ShadeTube already runs: nothing to do
+        } else if (!options.autostart) {   // a sign-in start while AaryanTube already runs: nothing to do
             g_application_activate(app);
         }
         if (GDBusConnection* bus = g_application_get_dbus_connection(app)) g_dbus_connection_flush_sync(bus, nullptr, nullptr);
@@ -253,7 +253,7 @@ int main(int argc, char** argv) {
     int lock = takeInstanceLock(unique ? 20000 : 0);
     if (lock == -2) {
         if (unique) {
-            std::fprintf(stderr, "ShadeTube: the previous instance has not finished exiting\n");
+            std::fprintf(stderr, "AaryanTube: the previous instance has not finished exiting\n");
             g_object_unref(gapp);
             return 0;
         }
@@ -262,7 +262,7 @@ int main(int argc, char** argv) {
     if (unique) settings.load();   // what an exited instance saved on its way out
 
     st::log::init();
-    ST_LOG_INFO("app", "ShadeTube starting (application id {}{})", appId, registered ? "" : ", not registered");
+    ST_LOG_INFO("app", "AaryanTube starting (application id {}{})", appId, registered ? "" : ", not registered");
     if (options.crashTest) st::crash::crashForTest();
     st::ui::motion::setReduced(settings.reduceMotion);
     st::ui::setFlatSeek(!settings.seekWave);
@@ -306,7 +306,7 @@ int main(int argc, char** argv) {
     } catch (const std::exception& e) {
         ST_LOG_ERROR("app", "fatal: {}", e.what());
         const std::wstring text =
-            st::i18n::format(st::tr(L"ShadeTube beklenmedik bir hata nedeniyle kapanıyor.\n\n{}"), {st::toWide(e.what())});
+            st::i18n::format(st::tr(L"AaryanTube beklenmedik bir hata nedeniyle kapanıyor.\n\n{}"), {st::toWide(e.what())});
         showFatal(st::toUtf8(text));
         code = 1;
     }

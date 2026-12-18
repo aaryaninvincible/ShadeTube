@@ -128,7 +128,7 @@ inline const Accent& accent() { return Theme::get().accent(); }
 inline bool isLightTheme() { return Theme::get().isLight(); }
 inline const Radii& radii() { return detail::g_radii; }
 
-// ---- Metrics (DIPs) from ShadeTube-Design/components/spec.md & tokens.sizes ------------------------
+// ---- Metrics (DIPs) from AaryanTube-Design/components/spec.md & tokens.sizes ------------------------
 namespace metrics {
 inline constexpr float titleBarH = 40, captionW = 40, sidebarW = 240, playerBarH = 88;
 inline constexpr float sectionGap = 32, cardGap = 16, gridGap = 12;

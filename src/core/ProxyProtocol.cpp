@@ -362,8 +362,8 @@ std::string errorResponse(int status, std::string_view reason, std::string_view 
     std::string line(detail);
     std::replace(line.begin(), line.end(), '\r', ' ');
     std::replace(line.begin(), line.end(), '\n', ' ');
-    const std::string body = "ShadeTube proxy: " + line + "\n";
-    return std::format("HTTP/1.1 {} {}\r\nX-ShadeTube-Proxy: {}\r\nContent-Type: text/plain; charset=utf-8\r\n"
+    const std::string body = "AaryanTube proxy: " + line + "\n";
+    return std::format("HTTP/1.1 {} {}\r\nX-AaryanTube-Proxy: {}\r\nContent-Type: text/plain; charset=utf-8\r\n"
                        "Content-Length: {}\r\nConnection: close\r\n\r\n{}",
                        status, reason, line, body.size(), body);
 }

@@ -181,7 +181,7 @@ using Ranges = std::vector<std::pair<int64_t, int64_t>>;
 int64_t songTime(int64_t mediaMs, const Ranges& extra);
 int64_t mediaTime(int64_t songMs, const Ranges& extra);
 
-// Per-track lyrics settings, %LOCALAPPDATA%\ShadeTube\lyrics-offsets.json: the timing correction (+ = lyrics later)
+// Per-track lyrics settings, %LOCALAPPDATA%\AaryanTube\lyrics-offsets.json: the timing correction (+ = lyrics later)
 // and the user's choice of lyrics ("Yanlış sözler mi?"), whose picked files are kept in fileDir() (lyrics\ next to
 // it). {"v":1, "offsets":{"<id>":[ms, at]}, "choices":{"<id>":{"k":"lrclib"|"file"|"none"|"source", "id":n, "f":
 // "<name>", "s":"<source>", "at":n}}}; an older "k":"spotify" (Spotify's own lyrics, no longer a source) reads as no

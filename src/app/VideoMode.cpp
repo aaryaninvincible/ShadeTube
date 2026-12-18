@@ -764,7 +764,7 @@ void buildVideoRows(ui::Column* c, const std::function<void()>&) {
                        Settings::get().markDirty();
                        videomode::sync();
                    });
-    settingsToggle(c, tr(L"Video modunu hatırla"), tr(L"Video modu açıkken kapattıysan ShadeTube bir sonraki açılışta da onunla başlar."),
+    settingsToggle(c, tr(L"Video modunu hatırla"), tr(L"Video modu açıkken kapattıysan AaryanTube bir sonraki açılışta da onunla başlar."),
                    st.rememberVideoMode, [](bool v) {
                        Settings::get().rememberVideoMode = v;
                        Settings::get().videoMode = videomode::on();

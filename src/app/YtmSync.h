@@ -1,16 +1,16 @@
 #pragma once
-// The YouTube Music sync (issue #21): ShadeTube's library kept in step with the user's YouTube Music account, one way,
+// The YouTube Music sync (issue #21): AaryanTube's library kept in step with the user's YouTube Music account, one way,
 // with the sign-in of the listening history (app/YtmHistory). Off by default; what syncs is picked in Ayarlar ›
 // Bağlantılar › YouTube Music (app/YtmSyncUi.cpp):
 //   - Beğenilen Şarkılar -> the account's likes (Liked music);
-//   - picked playlists -> private YouTube Music playlists that ShadeTube creates and keeps in step.
+//   - picked playlists -> private YouTube Music playlists that AaryanTube creates and keeps in step.
 // Every song goes as its current YouTube match (youtube/MatchService); songs without one are skipped and counted.
 //
 // Safety, as this writes to the user's account:
-//   - Additive: a local ledger records exactly what ShadeTube added (the video of each like, the playlist and the row
+//   - Additive: a local ledger records exactly what AaryanTube added (the video of each like, the playlist and the row
 //     (setVideoId) of each playlist item). Only those are ever removed or swapped; a like or a row the user made on
-//     YouTube Music is never touched. Videos the account had liked already when ShadeTube looked (its Liked music list)
-//     are left alone and never become ShadeTube's.
+//     YouTube Music is never touched. Videos the account had liked already when AaryanTube looked (its Liked music list)
+//     are left alone and never become AaryanTube's.
 //   - Before the first write, and before any pass that would change more than kConfirmAbove songs, the plan waits for a
 //     confirmation (pending(): "142 şarkı beğenilecek, 3 liste oluşturulacak, 7 şarkının eşleşmesi yok").
 //   - Removals need a complete picture: a collection whose listing failed, came back empty, or has songs whose match
@@ -67,7 +67,7 @@ inline constexpr int kConfirmAbove = 20;      // song changes a pass may make wi
 // carry that account ("spotify:user:<id>"): no pass lists it any more, so they are never undone.
 inline constexpr const char* kLocalLiked = "local";
 
-// One collection as ShadeTube has it now, its songs matched to YouTube videos (app side: `collect`).
+// One collection as AaryanTube has it now, its songs matched to YouTube videos (app side: `collect`).
 struct Wanted {
     std::string key;          // Liked Songs: the liked source (kLocalLiked); a list: its id
     std::string name;         // a list's name (the created playlist's title)
@@ -83,7 +83,7 @@ struct Desired {
     int unsettled = 0;             // songs whose match could not be looked up now: tried again with the next pass
 };
 
-// What ShadeTube added to the account. Only these are ever removed or swapped.
+// What AaryanTube added to the account. Only these are ever removed or swapped.
 struct Like {
     std::string videoId;
     std::vector<std::string> sources;   // the liked sources that want it (a like is undone when none does any more)
@@ -91,11 +91,11 @@ struct Like {
 };
 struct Item {
     std::string videoId;
-    std::string setVideoId;   // the playlist row; "" = the video is in the list but the row is not ShadeTube's to remove
+    std::string setVideoId;   // the playlist row; "" = the video is in the list but the row is not AaryanTube's to remove
 };
 struct List {
-    std::string key;          // the ShadeTube collection (a local playlist id)
-    std::string playlistId;   // the YouTube Music playlist ShadeTube created for it
+    std::string key;          // the AaryanTube collection (a local playlist id)
+    std::string playlistId;   // the YouTube Music playlist AaryanTube created for it
     std::string name;
     std::vector<Item> items;
     int64_t createdAt = 0;
@@ -121,8 +121,8 @@ struct Op {
 
 struct Plan {
     std::vector<Op> ops;               // additions first (creates, adds, likes), then the removals
-    // Ledger-only changes (no request): a liked source joins / leaves a like ShadeTube made already; a row that was not
-    // ShadeTube's to remove leaves the ledger together with its song.
+    // Ledger-only changes (no request): a liked source joins / leaves a like AaryanTube made already; a row that was not
+    // AaryanTube's to remove leaves the ledger together with its song.
     std::vector<std::pair<std::string, std::string>> claims;     // (videoId, source)
     std::vector<std::pair<std::string, std::string>> releases;   // (videoId, source)
     std::vector<std::pair<std::string, std::string>> forgets;    // (list key, videoId)
@@ -133,7 +133,7 @@ struct Plan {
 };
 
 // The requests and ledger changes that bring the account to `d`. `likedOnYtm`: the videos the account had liked when
-// ShadeTube last looked (its Liked music list).
+// AaryanTube last looked (its Liked music list).
 Plan plan(const Desired& d, const Ledger& l, const std::unordered_set<std::string>& likedOnYtm);
 // The plan's ledger-only changes.
 void applyLocal(Ledger& l, const Plan& p);

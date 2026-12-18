@@ -20,7 +20,7 @@
 
 namespace st::app::instance {
 
-inline constexpr const char* kDefaultAppId = "io.github.shadesofdeath.ShadeTube";
+inline constexpr const char* kDefaultAppId = "com.aaryaninvincible.aaryantube";
 std::string appId();   // SHADETUBE_APP_ID (a valid D-Bus name) or kDefaultAppId
 
 struct Handlers {

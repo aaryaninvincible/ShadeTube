@@ -1,6 +1,6 @@
 #pragma once
 // Download sync ("Çevrimdışı kullanılabilir"): the collections the user keeps downloaded, and the pure planning logic
-// behind it. The rules live in %LOCALAPPDATA%\ShadeTube\sync.json (their own file; downloads.json only marks a
+// behind it. The rules live in %LOCALAPPDATA%\AaryanTube\sync.json (their own file; downloads.json only marks a
 // download that sync queued with "sy"). Standalone (core + catalog only) so tests compile it directly; the engine
 // that lists the collections, feeds the download queue and draws the UI is app/DownloadSync.
 //

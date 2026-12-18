@@ -44,7 +44,7 @@ void writeDump() {
     SYSTEMTIME t;
     GetLocalTime(&t);
     wchar_t name[80];
-    swprintf(name, 80, L"ShadeTube-%04u%02u%02u-%02u%02u%02u-%lu.dmp", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute,
+    swprintf(name, 80, L"AaryanTube-%04u%02u%02u-%02u%02u%02u-%lu.dmp", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute,
              t.wSecond, GetCurrentProcessId());
     wchar_t path[MAX_PATH + 96];
     swprintf(path, MAX_PATH + 96, L"%s\\%s", g.dir, name);

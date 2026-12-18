@@ -1,5 +1,5 @@
 #pragma once
-// Kara liste: tracks and artists the user never wants to hear. Stored in %LOCALAPPDATA%\ShadeTube\blacklist.json
+// Kara liste: tracks and artists the user never wants to hear. Stored in %LOCALAPPDATA%\AaryanTube\blacklist.json
 // (loaded at startup by initPlaybackFeatures(), rewritten on every change; a damaged file is kept as
 // blacklist.json.bad and never stops the app). UI thread only. Standalone (core + catalog only) so tests can compile
 // it directly.

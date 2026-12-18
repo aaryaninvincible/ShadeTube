@@ -239,9 +239,9 @@ float downloadFraction() {
 // A release without this platform's package.
 std::wstring noPackage(const std::wstring& version) {
 #ifdef __ANDROID__
-    return i18n::format(tr(L"ShadeTube {} yayımlandı; Android paketi henüz yok"), {version});
+    return i18n::format(tr(L"AaryanTube {} yayımlandı; Android paketi henüz yok"), {version});
 #else
-    return i18n::format(tr(L"ShadeTube {} yayımlandı; Windows paketi henüz yok"), {version});
+    return i18n::format(tr(L"AaryanTube {} yayımlandı; Windows paketi henüz yok"), {version});
 #endif
 }
 
@@ -253,7 +253,7 @@ std::wstring downloadText() {
 #ifdef __ANDROID__
             tr(L"%{} · {} / {}. Bitince Android güncellemeyi onaylamanı ister."),
 #else
-            tr(L"%{} · {} / {}. Bitince ShadeTube kapanıp yeni sürümle açılır; çalma sırası korunur."),
+            tr(L"%{} · {} / {}. Bitince AaryanTube kapanıp yeni sürümle açılır; çalma sırası korunur."),
 #endif
             {std::to_wstring(s.done * 100 / s.total), megabytes(s.done, false), megabytes(s.total)});
     return i18n::format(tr(L"{} indirildi…"), {megabytes(s.done)});
@@ -270,9 +270,9 @@ void announce(bool manual) {
 #if !defined(_WIN32) && !defined(__ANDROID__)
     // Linux: the release page (its notes and packages); updating is the package manager's / Flathub's job.
     if (auto* w = ctx().window; w && w->isShown() && !state().release.htmlUrl.empty())
-        ui::Toasts::show(w, i18n::format(tr(L"ShadeTube {} yayımlandı"), {version}), ui::ToastKind::Info, tr(L"Sürüm sayfası"),
+        ui::Toasts::show(w, i18n::format(tr(L"AaryanTube {} yayımlandı"), {version}), ui::ToastKind::Info, tr(L"Sürüm sayfası"),
                          [url = toWide(state().release.htmlUrl)] { openPath(url); });
-    else if (manual) toast(i18n::format(tr(L"ShadeTube {} yayımlandı"), {version}));
+    else if (manual) toast(i18n::format(tr(L"AaryanTube {} yayımlandı"), {version}));
     return;
 #endif
     if (!installable(state().release)) {
@@ -280,9 +280,9 @@ void announce(bool manual) {
         return;
     }
     if (auto* w = ctx().window; w && w->isShown())
-        ui::Toasts::show(w, i18n::format(tr(L"ShadeTube {} yayımlandı"), {version}), ui::ToastKind::Info, tr(L"İndir ve kur"),
+        ui::Toasts::show(w, i18n::format(tr(L"AaryanTube {} yayımlandı"), {version}), ui::ToastKind::Info, tr(L"İndir ve kur"),
                          [] { startUpdate(); });
-    else toast(i18n::format(tr(L"ShadeTube {} yayımlandı. Ayarlar › Hakkında'dan kurabilirsin."), {version}), false, true);
+    else toast(i18n::format(tr(L"AaryanTube {} yayımlandı. Ayarlar › Hakkında'dan kurabilirsin."), {version}), false, true);
 }
 
 void startCheck(bool manual) {
@@ -312,7 +312,7 @@ void startCheck(bool manual) {
               case updater::CheckStatus::UpToDate:
                   s.phase = Phase::UpToDate;
                   s.release = std::move(r->release);
-                  if (manual) toast(i18n::format(tr(L"ShadeTube güncel ({})"), {toWide(updater::currentVersion())}));
+                  if (manual) toast(i18n::format(tr(L"AaryanTube güncel ({})"), {toWide(updater::currentVersion())}));
                   break;
               case updater::CheckStatus::Available:
                   s.phase = Phase::Available;
@@ -350,7 +350,7 @@ void startUpdate() {
     s.total = asset->size > 0 ? asset->size : -1;
     s.cancel = std::make_shared<YoutubeExplode::CancellationTokenSource>();
     refreshUpdateRow();
-    toast(i18n::format(tr(L"ShadeTube {} indiriliyor…"), {toWide(release.version)}));
+    toast(i18n::format(tr(L"AaryanTube {} indiriliyor…"), {toWide(release.version)}));
     const fs::path target = updater::currentExe();
     async(
         Priority::Normal, life().ref(),
@@ -400,7 +400,7 @@ void skipVersion() {
     st.skippedVersion = state().release.version;
     st.markDirty();
     state().phase = Phase::Idle;
-    toast(i18n::format(tr(L"ShadeTube {} atlandı. Daha yeni bir sürüm çıkınca yine haber verilir."), {toWide(st.skippedVersion)}));
+    toast(i18n::format(tr(L"AaryanTube {} atlandı. Daha yeni bir sürüm çıkınca yine haber verilir."), {toWide(st.skippedVersion)}));
     refreshUpdateRow();
 }
 
@@ -409,7 +409,7 @@ void skipVersion() {
 void runUninstall(bool removeData, bool self) {
     async(Priority::Normal, life().ref(),
           [removeData] {
-              // The data folder is shared by every copy: never delete it under another running ShadeTube.
+              // The data folder is shared by every copy: never delete it under another running AaryanTube.
               const bool keepData = removeData && installer::otherInstanceRunning();
               installer::uninstall(removeData && !keepData);
               return keepData;
@@ -421,7 +421,7 @@ void runUninstall(bool removeData, bool self) {
                   return;
               }
               const bool keptData = *r;
-              if (keptData) toast(tr(L"Başka bir ShadeTube açık olduğu için ayarlar ve veriler silinmedi"), true, true);
+              if (keptData) toast(tr(L"Başka bir AaryanTube açık olduğu için ayarlar ve veriler silinmedi"), true, true);
               // This copy is the installed one, or its data is going: the files go once this process has exited.
               if (self || (removeData && !keptData)) {
                   quitApp();
@@ -441,20 +441,20 @@ void confirmUninstall() {
     const bool self = installer::runningInstalled();
     const bool others = installer::otherInstanceRunning();   // e.g. a portable / dev copy: it uses the same data
     const std::wstring body =
-        self ? i18n::format(tr(L"Program dosyaları, Başlat menüsü kısayolu ve Yüklü uygulamalar kaydı silinir; ShadeTube kapanır. "
+        self ? i18n::format(tr(L"Program dosyaları, Başlat menüsü kısayolu ve Yüklü uygulamalar kaydı silinir; AaryanTube kapanır. "
                                L"Konum: {}"),
                             {dir.wstring()})
              : i18n::format(tr(L"Program dosyaları, Başlat menüsü kısayolu ve Yüklü uygulamalar kaydı silinir. Konum: {}"),
                             {dir.wstring()});
-    auto* d = ui::Dialog::open(ctx().window, tr(L"ShadeTube kaldırılsın mı?"), body, 520);
+    auto* d = ui::Dialog::open(ctx().window, tr(L"AaryanTube kaldırılsın mı?"), body, 520);
     if (!d) return;
     auto removeData = std::make_shared<bool>(false);
-    // One whole text per case (the "ShadeTube closes" note is never appended to a translated sentence).
+    // One whole text per case (the "AaryanTube closes" note is never appended to a translated sentence).
     const wchar_t* dataDesc =
-        others ? tr(L"Başka bir ShadeTube açık: ayarları ve verileri silmek için önce onu kapat.")
+        others ? tr(L"Başka bir AaryanTube açık: ayarları ve verileri silmek için önce onu kapat.")
         : self ? tr(L"Kitaplık, indirilen şarkılar, ayarlar, oturumlar ve önbellek bu bilgisayardan silinir.")
                : tr(L"Kitaplık, indirilen şarkılar, ayarlar, oturumlar ve önbellek bu bilgisayardan silinir. Bu seçenekle "
-                    L"ShadeTube kapanır.");
+                    L"AaryanTube kapanır.");
     auto* row = d->body()->add<SettingRow>(tr(L"Ayarları ve önbelleği de sil"), dataDesc);
     auto* toggle = row->control<ui::Toggle>(40.f);
     toggle->setEnabled(!others);
@@ -481,7 +481,7 @@ void buildUpdateRow(ui::Column* c) {
         if (const std::wstring date = releaseDate(s.release.publishedAt); !date.empty()) desc += (desc.empty() ? L"" : L" · ") + date;
         if (!desc.empty()) desc += L". ";
 #ifdef _WIN32
-        desc += asset ? tr(L"İndirilen dosya doğrulanır; ShadeTube kapanıp yeni sürümle açılır, çalma sırası korunur.")
+        desc += asset ? tr(L"İndirilen dosya doğrulanır; AaryanTube kapanıp yeni sürümle açılır, çalma sırası korunur.")
                       : tr(L"Bu sürümde Windows paketi yok.");
 #elif defined(__ANDROID__)
         desc += asset ? tr(L"İndirilen dosya doğrulanır; ardından Android güncellemeyi onaylamanı ister.")
@@ -497,7 +497,7 @@ void buildUpdateRow(ui::Column* c) {
         return;
     }
     case Phase::Downloading: {
-        auto* row = c->add<AboutRow>(i18n::format(tr(L"ShadeTube {} indiriliyor"), {version}), downloadText());
+        auto* row = c->add<AboutRow>(i18n::format(tr(L"AaryanTube {} indiriliyor"), {version}), downloadText());
         row->button(ButtonKind::Ghost, tr(L"Vazgeç"), {}, [] {
             if (const auto& cancel = state().cancel) cancel->cancel();
         });
@@ -513,10 +513,10 @@ void buildUpdateRow(ui::Column* c) {
     case Phase::UpToDate: {
         // The running version (a dev build may be newer than the latest release).
         const std::string current = updater::currentVersion();
-        title = tr(L"ShadeTube güncel");
+        title = tr(L"AaryanTube güncel");
         desc = updater::compareVersions(s.release.version, current) < 0
-                   ? i18n::format(tr(L"ShadeTube {} kullanılıyor (GitHub'daki son sürüm {}). {}"), {toWide(current), version, last})
-                   : i18n::format(tr(L"ShadeTube {} kullanılıyor. {}"), {toWide(current), last});
+                   ? i18n::format(tr(L"AaryanTube {} kullanılıyor (GitHub'daki son sürüm {}). {}"), {toWide(current), version, last})
+                   : i18n::format(tr(L"AaryanTube {} kullanılıyor. {}"), {toWide(current), last});
         break;
     }
     case Phase::NoReleases: desc = i18n::format(tr(L"GitHub'da henüz yayımlanmış bir sürüm yok. {}"), {last}); break;
@@ -574,8 +574,8 @@ void initUpdater() {
         installer::refreshRegistration();
     });
     if (installer::hasArg(L"--updated"))
-        Dispatcher::post([] { toast(i18n::format(tr(L"ShadeTube {} sürümüne güncellendi"), {toWide(updater::currentVersion())})); });
-    if (installer::hasArg(L"--installed")) Dispatcher::post([] { toast(tr(L"ShadeTube kuruldu. Başlat menüsünden açabilirsin.")); });
+        Dispatcher::post([] { toast(i18n::format(tr(L"AaryanTube {} sürümüne güncellendi"), {toWide(updater::currentVersion())})); });
+    if (installer::hasArg(L"--installed")) Dispatcher::post([] { toast(tr(L"AaryanTube kuruldu. Başlat menüsünden açabilirsin.")); });
     // Quitting (or the session ending) cancels a running update download: a process whose windows are gone must never
     // swap the exe behind the user's back. The worker stops at its next read and removes its temp files.
     ctx().persistHooks.push_back([] {
@@ -597,21 +597,21 @@ void buildAboutSection(ui::Column* c, const std::function<void()>& rebuild) {
     pageRebuild() = rebuild;
     const std::string version = updater::currentVersion();
 #ifdef _WIN32
-    c->add<SettingRow>(L"ShadeTube " + toWide(version),
+    c->add<SettingRow>(L"AaryanTube " + toWide(version),
                        tr(L"Direct2D + DirectWrite ile yazılmış yerel Windows uygulaması. Katalog: MusicBrainz, Cover Art Archive, "
                           L"ListenBrainz ve Wikimedia Commons (açık veri). Ses: YouTube (YoutubeExplode C++). Sözler: LRCLIB."));
 #elif defined(__ANDROID__)
-    c->add<SettingRow>(L"ShadeTube " + toWide(version),
+    c->add<SettingRow>(L"AaryanTube " + toWide(version),
                        tr(L"C++ ile yazılmış yerel Android uygulaması. Katalog: MusicBrainz, Cover Art Archive, ListenBrainz ve "
                           L"Wikimedia Commons (açık veri). Ses: YouTube (YoutubeExplode C++). Sözler: LRCLIB."));
 #else
-    c->add<SettingRow>(L"ShadeTube " + toWide(version),
+    c->add<SettingRow>(L"AaryanTube " + toWide(version),
                        tr(L"C++ ile yazılmış yerel Linux uygulaması. Katalog: MusicBrainz, Cover Art Archive, ListenBrainz ve "
                           L"Wikimedia Commons (açık veri). Ses: YouTube (YoutubeExplode C++). Sözler: LRCLIB."));
 #endif
     // Destek ol: the developer's Buy Me a Coffee page (the Home card's permanent twin; app/HomeCustomize).
-    c->add<AboutRow>(tr(L"ShadeTube'a destek ol"),
-                     tr(L"ShadeTube reklamsız, ücretsiz ve tek bir geliştiricinin emeği. Gelişmeye devam etmesi için bir kahve "
+    c->add<AboutRow>(tr(L"AaryanTube'a destek ol"),
+                     tr(L"AaryanTube reklamsız, ücretsiz ve tek bir geliştiricinin emeği. Gelişmeye devam etmesi için bir kahve "
                         L"ısmarlayabilirsin."))
         ->button(ButtonKind::Secondary, tr(L"Destek ol"), "coffee", [] { home::openSupportPage(); });
     settingsToggle(c, tr(L"Güncellemeleri otomatik denetle"),

@@ -166,7 +166,7 @@ std::string roomTag(const Bytes& roomId) { return toHex(sha256(roomId)).substr(0
 
 bool forwardOpenLink(const wchar_t* windowClass, std::wstring_view link) {
     if (link.empty() || link.size() > 4096) return false;
-    HWND target = FindWindowW(windowClass, L"ShadeTube");
+    HWND target = FindWindowW(windowClass, L"AaryanTube");
     if (!target) target = FindWindowW(windowClass, nullptr);
     if (!target) return false;
     DWORD pid = 0;
@@ -199,7 +199,7 @@ std::wstring protocolKeyPath() {
     // Always HKCU: a hive prefix is stripped; a malformed override never falls back to the real key.
     if (const auto slash = k.find(L'\\'); slash != std::wstring::npos && k.rfind(L"HK", 0) == 0) k.erase(0, slash + 1);
     while (!k.empty() && k.back() == L'\\') k.pop_back();
-    return k.empty() ? L"Software\\ShadeTubeTest\\InvalidProtocolKey" : k;
+    return k.empty() ? L"Software\\AaryanTubeTest\\InvalidProtocolKey" : k;
 }
 
 std::wstring protocolCommand(const std::filesystem::path& exe) { return L"\"" + exe.wstring() + L"\" --open-link \"%1\""; }
@@ -212,7 +212,7 @@ bool registerUrlProtocol(const std::filesystem::path& exe, const std::wstring& k
     const std::wstring command = protocolCommand(exe);
     const std::wstring icon = L"\"" + exe.wstring() + L"\",0";
     if (registeredCommand(keyPath) == command && regString(HKEY_CURRENT_USER, keyPath, L"URL Protocol").empty() &&
-        regString(HKEY_CURRENT_USER, keyPath, nullptr) == L"URL:ShadeTube Protocol" &&
+        regString(HKEY_CURRENT_USER, keyPath, nullptr) == L"URL:AaryanTube Protocol" &&
         regString(HKEY_CURRENT_USER, keyPath + L"\\DefaultIcon", nullptr) == icon) {
         // "URL Protocol" must exist (empty value): RegGetValue of an empty REG_SZ gives "", like a missing one.
         HKEY k = nullptr;
@@ -223,7 +223,7 @@ bool registerUrlProtocol(const std::filesystem::path& exe, const std::wstring& k
         }
         if (has) return false;
     }
-    bool ok = regSet(keyPath, nullptr, L"URL:ShadeTube Protocol");
+    bool ok = regSet(keyPath, nullptr, L"URL:AaryanTube Protocol");
     ok = regSet(keyPath, L"URL Protocol", L"") && ok;
     ok = regSet(keyPath + L"\\DefaultIcon", nullptr, icon) && ok;
     ok = regSet(keyPath + L"\\shell\\open\\command", nullptr, command) && ok;

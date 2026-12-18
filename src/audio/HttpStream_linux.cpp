@@ -28,7 +28,7 @@ namespace {
 
 // Radio servers are picky about user agents in the other direction: Shoutcast serves its HTML status page to
 // browsers ("Mozilla"), so live streams identify as a player.
-constexpr char kUserAgent[] = "ShadeTube (Linux; internet radio)";
+constexpr char kUserAgent[] = "AaryanTube (Linux; internet radio)";
 constexpr long kTimeoutSeconds = 12;          // connect / a stalled body
 constexpr uint64_t kTimeoutMs = 12000;
 constexpr int kMaxRedirects = 5;              // followed here for public-only requests

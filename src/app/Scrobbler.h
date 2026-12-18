@@ -10,7 +10,7 @@
 // while playing, from position deltas; seeks are ignored) reaches min(50% of the duration, 4 minutes). Each
 // play is scrobbled once, stamped with the unix time the track started playing.
 //
-// Credentials persist DPAPI-encrypted (CurrentUser) as JSON in %LOCALAPPDATA%\ShadeTube\scrobble.dat. They
+// Credentials persist DPAPI-encrypted (CurrentUser) as JSON in %LOCALAPPDATA%\AaryanTube\scrobble.dat. They
 // are never logged. All network runs on the worker pool; every callback runs on the UI thread and nothing
 // throws out of this class. Failed scrobbles stay in an in-memory retry queue per service and are re-sent on
 // the next scrobble / after the next successful submission.
@@ -88,7 +88,7 @@ private:
 
 class Scrobbler {
 public:
-    // storeFile: where the encrypted credentials live; empty = %LOCALAPPDATA%\ShadeTube\scrobble.dat.
+    // storeFile: where the encrypted credentials live; empty = %LOCALAPPDATA%\AaryanTube\scrobble.dat.
     explicit Scrobbler(std::filesystem::path storeFile = {});
     ~Scrobbler();
     Scrobbler(const Scrobbler&) = delete;

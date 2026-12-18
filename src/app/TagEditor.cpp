@@ -55,7 +55,7 @@ struct ComScope {
 // The picture shown in the open dialog (a temporary file gfx::ImageCache can load).
 fs::path previewDir() {
     std::error_code ec;
-    return fs::temp_directory_path(ec) / L"ShadeTube";
+    return fs::temp_directory_path(ec) / L"AaryanTube";
 }
 
 struct Target {

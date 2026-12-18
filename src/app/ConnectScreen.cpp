@@ -52,7 +52,7 @@ void explore(const char* catalog) {
 } // namespace
 
 ConnectScreen::ConnectScreen()
-    : brand_(L"ShadeTube", type::body.withSize(20).withWeight(700)),
+    : brand_(L"AaryanTube", type::body.withSize(20).withWeight(700)),
 #ifdef _WIN32
       tag_(toUpperTr(tr(L"NATIVE · DIRECT2D")), type::monoLabel),
 #else

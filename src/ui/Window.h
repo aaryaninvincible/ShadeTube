@@ -23,7 +23,7 @@
 namespace st::ui {
 
 struct WindowOptions {
-    std::wstring title = L"ShadeTube";
+    std::wstring title = L"AaryanTube";
     int x = CW_USEDEFAULT, y = CW_USEDEFAULT, width = 1440, height = 900;   // DIPs
     int minWidth = 960, minHeight = 600;
     bool customChrome = true;
@@ -319,7 +319,7 @@ public:
     static Window* fromHwnd(HWND hwnd);
     LRESULT handleMessageThunk(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp);
 #endif
-    // Window class of every Window ("ShadeTube.Window"; single-instance lookups find the app by it). setClassName only
+    // Window class of every Window ("AaryanTube.Window"; single-instance lookups find the app by it). setClassName only
     // before the first Window exists: a test instance gets a class of its own (main.cpp, SHADETUBE_INSTANCE_CLASS).
     // Linux: the GtkWindow's name (CSS / tests).
     static void setClassName(std::wstring name);

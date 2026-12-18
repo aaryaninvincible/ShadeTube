@@ -101,13 +101,13 @@ std::optional<Key> keyringKey(bool create) {
         const bool ok = unhex(stored, key);
         secret_password_free(stored);
         if (ok) return cached = key;
-        ST_LOG_WARN(kTag, "the keyring's ShadeTube key is malformed");
+        ST_LOG_WARN(kTag, "the keyring's AaryanTube key is malformed");
         return std::nullopt;
     }
     if (!create) return std::nullopt;
     if (RAND_bytes(key.data(), static_cast<int>(key.size())) != 1) return std::nullopt;
     const std::string value = hex(key.data(), key.size());
-    const gboolean ok = secret_password_store_sync(schema(), SECRET_COLLECTION_DEFAULT, "ShadeTube secrets key", value.c_str(),
+    const gboolean ok = secret_password_store_sync(schema(), SECRET_COLLECTION_DEFAULT, "AaryanTube secrets key", value.c_str(),
                                                    nullptr, &error, "profile", profile.c_str(), nullptr);
     if (!ok || error) {
         ST_LOG_WARN(kTag, "could not store a key in the keyring ({}): secrets use the derived key",
@@ -147,7 +147,7 @@ std::optional<Key> derivedKey() {
     bool ok = false;
     if (ctx) {
         char digest[] = "SHA256";
-        char info[] = "ShadeTube secrets v1";
+        char info[] = "AaryanTube secrets v1";
         OSSL_PARAM params[] = {
             OSSL_PARAM_construct_utf8_string(OSSL_KDF_PARAM_DIGEST, digest, 0),
             OSSL_PARAM_construct_octet_string(OSSL_KDF_PARAM_KEY, ikm.data(), ikm.size()),
@@ -225,7 +225,7 @@ std::optional<std::string> protect(std::string_view plain, std::wstring_view) {
 
 std::optional<std::string> unprotect(std::string_view blob) {
     if (blob.size() < kMagicLen + 1 + kNonce + kTagLen || blob.substr(0, kMagicLen) != std::string_view(kMagic, kMagicLen)) {
-        ST_LOG_WARN(kTag, "not a ShadeTube secret ({} bytes)", blob.size());
+        ST_LOG_WARN(kTag, "not a AaryanTube secret ({} bytes)", blob.size());
         return std::nullopt;
     }
     const auto kind = static_cast<uint8_t>(blob[kMagicLen]);

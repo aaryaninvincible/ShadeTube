@@ -188,7 +188,7 @@ HttpResponse getLimited(const std::string& firstUrl, const Limits& limits, const
             return host.size() >= s.size() && _wcsicmp(host.c_str() + host.size() - s.size(), s.data()) == 0;
         };
         if (endsWith(L"wikimedia.org") || endsWith(L"wikipedia.org") || endsWith(L"wikidata.org"))
-            WinHttpAddRequestHeaders(req, L"User-Agent: ShadeTube/0.11 ( https://github.com/shadesofdeath/ShadeTube )", static_cast<DWORD>(-1),
+            WinHttpAddRequestHeaders(req, L"User-Agent: AaryanTube/0.11 ( https://github.com/shadesofdeath/ShadeTube )", static_cast<DWORD>(-1),
                                      WINHTTP_ADDREQ_FLAG_REPLACE | WINHTTP_ADDREQ_FLAG_ADD);
         if (quitting()) throw OperationCanceledException();
         if (!WinHttpSendRequest(req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0)) throw failed("send");

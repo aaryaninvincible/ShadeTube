@@ -512,7 +512,7 @@ HttpResponse getLimited(const std::string& firstUrl, const Limits& limits, const
             return startsWithNoCase(std::string_view(host).substr(host.size() - s.size()), s);
         };
         const bool wiki = endsWith("wikimedia.org") || endsWith("wikipedia.org") || endsWith("wikidata.org");
-        curl_easy_setopt(h, CURLOPT_USERAGENT, wiki ? "ShadeTube/0.11 ( https://github.com/shadesofdeath/ShadeTube )" : kUserAgent);
+        curl_easy_setopt(h, CURLOPT_USERAGENT, wiki ? "AaryanTube/0.11 ( https://github.com/shadesofdeath/ShadeTube )" : kUserAgent);
         e.headers = curl_slist_append(e.headers, "Accept-Encoding: gzip, deflate");   // the cap counts decoded bytes
         curl_easy_setopt(h, CURLOPT_HTTPHEADER, e.headers);
         curl_easy_setopt(h, CURLOPT_HEADERFUNCTION, &limitedHeader);

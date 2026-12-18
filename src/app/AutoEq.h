@@ -8,7 +8,7 @@
 // used when GitHub can't be reached) when the search dialog opens, and one "<model> ParametricEQ.txt" when a profile is
 // picked. Both are cached under paths::cacheDir()/autoeq. Nothing is sent but the file requests themselves.
 //
-// The profiles live in %LOCALAPPDATA%\ShadeTube\autoeq.json (UI thread; a damaged file is kept as autoeq.json.bad).
+// The profiles live in %LOCALAPPDATA%\AaryanTube\autoeq.json (UI thread; a damaged file is kept as autoeq.json.bad).
 // Standalone (core + audio only) so tests compile it directly.
 #include "audio/ParametricEq.h"
 

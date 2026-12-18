@@ -248,7 +248,7 @@ App::App(LaunchOptions options) : options_(std::move(options)) {
 
     const auto& s = Settings::get();
     ui::WindowOptions wo;
-    wo.title = L"ShadeTube";
+    wo.title = L"AaryanTube";
     wo.width = s.window.width;
     wo.height = s.window.height;
     // -1, -1 = never saved (first start: centered). A monitor left of / above the primary one has negative
@@ -489,7 +489,7 @@ App::App(LaunchOptions options) : options_(std::move(options)) {
                              if (ctx().window) ctx().window->invalidate();
                          }),
                          nullptr);
-    // The desktop's light / dark switch while ShadeTube runs (Windows: WM_SETTINGCHANGE "ImmersiveColorSet").
+    // The desktop's light / dark switch while AaryanTube runs (Windows: WM_SETTINGCHANGE "ImmersiveColorSet").
     if (GSettings* s = interfaceSettings())
         g_signal_connect(s, "changed::color-scheme", G_CALLBACK(+[](GSettings*, gchar*, gpointer self) {
                              if (themeMode() == ThemeMode::System) static_cast<App*>(self)->applyTheme();
@@ -855,7 +855,7 @@ void App::showShell() {
             if (ctx().toggleLyricsFullscreen) ctx().toggleLyricsFullscreen();
         });
     if (options_.palette) Dispatcher::post([q = *options_.palette] { openCommandPalette(q); });
-    // A jump-list task started this instance (no ShadeTube was running): carry it out on the restored queue. (The mini
+    // A jump-list task started this instance (no AaryanTube was running): carry it out on the restored queue. (The mini
     // player command opens it from the constructor, like --mini.)
     if (options_.command != winshell::Command::None && options_.command != winshell::Command::Mini)
         postCommand(options_.command);
@@ -864,7 +864,7 @@ void App::showShell() {
         if (auto dump = crash::takeUnreportedCrash()) {
             ST_LOG_WARN("app", "previous run crashed, dump {}", toUtf8(dump->filename().wstring()));
             Dispatcher::post([] {
-                toast(tr(L"ShadeTube geçen sefer beklenmedik şekilde kapandı. Çökme raporu kaydedildi (Ayarlar › "
+                toast(tr(L"AaryanTube geçen sefer beklenmedik şekilde kapandı. Çökme raporu kaydedildi (Ayarlar › "
                          L"Kitaplık ve depolama)."),
                       true, true);
             });
@@ -1371,7 +1371,7 @@ void App::hideMainToTray() {
     std::error_code ec;
     const auto marker = paths::appData() / L"tray-hint.flag";
     if (!std::filesystem::exists(marker, ec)) {
-        tray_->balloon(tr(L"ShadeTube arka planda çalışıyor"),
+        tray_->balloon(tr(L"AaryanTube arka planda çalışıyor"),
                        tr(L"Müzik çalmaya devam ediyor. Geri dönmek için tepsi simgesine tıkla; tamamen kapatmak "
                           L"için sağ tıklayıp Çıkış'ı seç."));
         std::ofstream(marker) << "1";
@@ -1427,7 +1427,7 @@ void App::quit() {
     saveMainPlacement();
     running_ = false;
 #ifndef _WIN32
-    instance::beginExit();   // a launch from now on starts a new ShadeTube (after this one) instead of forwarding to it
+    instance::beginExit();   // a launch from now on starts a new AaryanTube (after this one) instead of forwarding to it
 #endif
 }
 
@@ -1437,7 +1437,7 @@ void App::restart() {
     // AppImage restarts from its own file (commands::autostartExe), not from the mount that goes away with us.
     const std::filesystem::path exe = commands::autostartExe();
     if (exe.empty() || !installer::launch(exe, L"--restart-after " + std::to_wstring(static_cast<long>(getpid())))) {
-        toast(tr(L"ShadeTube yeniden başlatılamadı"), true);
+        toast(tr(L"AaryanTube yeniden başlatılamadı"), true);
         return;
     }
     quit();
@@ -1449,7 +1449,7 @@ void App::restart() {
     STARTUPINFOW si{sizeof si};
     PROCESS_INFORMATION pi{};
     if (!CreateProcessW(exe, cmd.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &si, &pi)) {
-        toast(tr(L"ShadeTube yeniden başlatılamadı"), true);
+        toast(tr(L"AaryanTube yeniden başlatılamadı"), true);
         return;
     }
     AllowSetForegroundWindow(pi.dwProcessId);
@@ -1579,7 +1579,7 @@ double App::syncAccentIcons() {
 
 void App::syncTray() {
     if (!tray_) return;
-    std::wstring tip = L"ShadeTube";
+    std::wstring tip = L"AaryanTube";
     if (const auto* t = player_ ? player_->current() : nullptr) {
         tip += L"\n" + toWide(t->name);
         if (const std::string artists = t->artistLine(); !artists.empty()) tip += L" · " + toWide(artists);

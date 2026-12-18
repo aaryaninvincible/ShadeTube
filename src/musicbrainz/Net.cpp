@@ -30,7 +30,7 @@ using CT = YoutubeExplode::CancellationToken;
 
 namespace {
 
-constexpr const char* kUserAgent = "ShadeTube/0.1 ( https://github.com/shadesofdeath/ShadeTube )";
+constexpr const char* kUserAgent = "AaryanTube/0.1 ( https://github.com/shadesofdeath/ShadeTube )";
 // Raw response bodies kept in memory in front of the disk cache. A hit saves only the read of a small file the OS has
 // cached anyway (the JSON is parsed again either way), so the bound is small: a few pages' worth, never a big body
 // (ListenBrainz's fresh releases are ~2 MB and Home asks for them once).

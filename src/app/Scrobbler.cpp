@@ -42,9 +42,9 @@ constexpr const char* kLastfmApi = "https://ws.audioscrobbler.com/2.0/";
 constexpr const char* kLastfmAuthPage = "https://www.last.fm/api/auth/";
 constexpr const char* kLbApi = "https://api.listenbrainz.org/1/";
 #ifdef _WIN32
-constexpr const char* kUserAgent = "ShadeTube/0.2 (Windows; scrobbler)";
+constexpr const char* kUserAgent = "AaryanTube/0.2 (Windows; scrobbler)";
 #else
-constexpr const char* kUserAgent = "ShadeTube/0.2 (Linux; scrobbler)";
+constexpr const char* kUserAgent = "AaryanTube/0.2 (Linux; scrobbler)";
 #endif
 constexpr size_t kMaxQueue = 500;       // per service; oldest dropped beyond this
 constexpr size_t kLastfmBatch = 50;     // track.scrobble accepts up to 50 per call
@@ -94,7 +94,7 @@ void postGuarded(Lifetime::Ref ref, std::function<void()> fn) {
 std::string protect(const std::string& plain) {
     DATA_BLOB in{static_cast<DWORD>(plain.size()), reinterpret_cast<BYTE*>(const_cast<char*>(plain.data()))};
     DATA_BLOB out{};
-    if (!CryptProtectData(&in, L"ShadeTube scrobble", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) {
+    if (!CryptProtectData(&in, L"AaryanTube scrobble", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) {
         ST_LOG_WARN(kTag, "CryptProtectData failed: {}", GetLastError());
         return {};
     }
@@ -117,7 +117,7 @@ std::string unprotect(std::string enc) {
 }
 #else
 std::string protect(const std::string& plain) {
-    auto sealed = secret::protect(plain, L"ShadeTube scrobble");
+    auto sealed = secret::protect(plain, L"AaryanTube scrobble");
     if (!sealed) {
         ST_LOG_WARN(kTag, "{}", "protecting the scrobbler keys failed");
         return {};
@@ -249,7 +249,7 @@ LbReply lbSubmit(const std::string& token, std::string body) {
 }
 
 json lbListen(const ScrobbleTrack& t, int64_t listenedAt /* 0 = playing_now */) {
-    json info = {{"submission_client", "ShadeTube"}, {"submission_client_version", "0.2"}, {"media_player", "ShadeTube"}};
+    json info = {{"submission_client", "AaryanTube"}, {"submission_client_version", "0.2"}, {"media_player", "AaryanTube"}};
     if (t.durationMs > 0) info["duration_ms"] = t.durationMs;
     json meta = {{"artist_name", t.artistCredit.empty() ? t.artist : t.artistCredit},
                  {"track_name", t.title},

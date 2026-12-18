@@ -45,7 +45,7 @@ struct Event {
     int status = 0;             // HTTP status of a Service / RateLimited failure
     double heardSec = 0;        // audio captured so far
     int requests = 0;           // requests sent so far
-    bool ownSoundIncluded = false;   // the system sound includes ShadeTube's own (no process loopback)
+    bool ownSoundIncluded = false;   // the system sound includes AaryanTube's own (no process loopback)
     bool confirming = false;    // an answer came and the session listens on to confirm it
     bool final() const { return phase != Phase::Listening && phase != Phase::Identifying; }
 };

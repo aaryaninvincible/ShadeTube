@@ -1,5 +1,5 @@
 #pragma once
-// The YouTube Music listening history (issue #3): the songs really listened to in ShadeTube are added to the history of
+// The YouTube Music listening history (issue #3): the songs really listened to in AaryanTube are added to the history of
 // the user's Google account, the way music.youtube.com's own player reports a play. Optional, off by default
 // (Settings::ytmHistoryEnabled) and only with a session the user signed in with.
 //

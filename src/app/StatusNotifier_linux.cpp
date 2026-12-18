@@ -172,7 +172,7 @@ struct Item::Impl {
     guint itemId = 0, menuId = 0, ownId = 0, watchId = 0;
     std::string service;            // what we register with the watcher
     bool registered = false;
-    std::string tooltip = "ShadeTube";
+    std::string tooltip = "AaryanTube";
     uint32_t accent = kLogoAccent;
     std::vector<Pixmap> icons;
     uint32_t revision = 1;
@@ -235,8 +235,8 @@ struct Item::Impl {
             g_variant_builder_add(&b, "{sv}", "toggle-type", g_variant_new_string("checkmark"));
             g_variant_builder_add(&b, "{sv}", "toggle-state", g_variant_new_int32(shown.privateSession ? 1 : 0));
             break;
-        case kSupport: label(tr(L"ShadeTube'a destek ol")); break;
-        case kShow: label(tr(L"ShadeTube'u göster")); break;
+        case kSupport: label(tr(L"AaryanTube'a destek ol")); break;
+        case kShow: label(tr(L"AaryanTube'u göster")); break;
         case kQuit: label(tr(L"Çıkış")); break;
         case kSep1:
         case kSep2: g_variant_builder_add(&b, "{sv}", "type", g_variant_new_string("separator")); break;
@@ -379,7 +379,7 @@ struct Item::Impl {
     GVariant* itemProperty(std::string_view n) const {
         if (n == "Category") return g_variant_new_string("ApplicationStatus");
         if (n == "Id") return g_variant_new_string("shadetube");
-        if (n == "Title") return g_variant_new_string("ShadeTube");
+        if (n == "Title") return g_variant_new_string("AaryanTube");
         if (n == "Status") return g_variant_new_string("Active");
         if (n == "IconThemePath" || n == "IconName" || n == "OverlayIconName" || n == "AttentionIconName" ||
             n == "AttentionMovieName")

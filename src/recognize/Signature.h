@@ -2,7 +2,7 @@
 // Audio signature in the format Shazam's recognition service reads ("data:audio/vnd.shazam.sig;base64,..."): the
 // spectral peaks of 16 kHz mono audio, grouped in four frequency bands. Pure (no I/O); worker threads.
 //
-// How it is made (the published description of the format: SongRec, ShazamIO; this is ShadeTube's own code):
+// How it is made (the published description of the format: SongRec, ShazamIO; this is AaryanTube's own code):
 //   - 128-sample hops (8 ms). Each hop, the last 2048 samples, Hann-windowed (a 2050-point Hann without its two zero
 //     ends), go through a 2048-point FFT; the power |X|^2 / 2^17 of bins 0..1024 (at least 1e-10) is kept for the last
 //     256 hops.

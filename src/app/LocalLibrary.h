@@ -8,7 +8,7 @@
 // WM/Picture) once into a cover folder; files without one use the folder's picture (pickFolderArt). Linux reads the
 // tags with audio/TagWriter's reader (MP3 / FLAC / MP4) and the Ogg reader, the duration and the other formats through
 // FFmpeg's demuxer. The index
-// (%LOCALAPPDATA%\ShadeTube\local-library.json: path, size, mtime + tags) lets a rescan skip unchanged files.
+// (%LOCALAPPDATA%\AaryanTube\local-library.json: path, size, mtime + tags) lets a rescan skip unchanged files.
 // The user's files are only read here; the tag editor (app/TagEditor, audio/TagWriter) writes them when the user
 // edits their tags, and hands the re-read entries back through LocalLibrary::updateEntries().
 //

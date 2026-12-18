@@ -2,8 +2,8 @@
 // /org/mpris/MediaPlayer2, GDBus). GNOME Shell shows it in the top bar's media card and on the lock screen,
 // gsd-media-keys sends the media keys to it, KDE / Cinnamon / waybar / playerctl see it too.
 //
-// The bus name is org.mpris.MediaPlayer2.ShadeTube; when it is taken (a sandboxed second ShadeTube: --preview), the
-// spec's per-instance name org.mpris.MediaPlayer2.ShadeTube.instance<pid>. Method calls and property writes arrive on
+// The bus name is org.mpris.MediaPlayer2.AaryanTube; when it is taken (a sandboxed second AaryanTube: --preview), the
+// spec's per-instance name org.mpris.MediaPlayer2.AaryanTube.instance<pid>. Method calls and property writes arrive on
 // the GLib main context of the UI thread; they are handed to the callbacks with Dispatcher::post (outside the D-Bus
 // handler, guarded by a Lifetime). Property changes are batched into one PropertiesChanged per main-loop turn.
 //
@@ -41,7 +41,7 @@ constexpr const char* kTag = "mpris";
 constexpr const char* kObjectPath = "/org/mpris/MediaPlayer2";
 constexpr const char* kRootIface = "org.mpris.MediaPlayer2";
 constexpr const char* kPlayerIface = "org.mpris.MediaPlayer2.Player";
-constexpr const char* kBusName = "org.mpris.MediaPlayer2.ShadeTube";
+constexpr const char* kBusName = "org.mpris.MediaPlayer2.AaryanTube";
 constexpr const char* kNoTrack = "/org/mpris/MediaPlayer2/TrackList/NoTrack";
 // The installed desktop file (packaging uses the same id as the GtkApplication): GNOME takes the app's name and icon
 // from it.
@@ -230,7 +230,7 @@ struct Smtc::Impl {
         if (name == "CanQuit") return g_variant_new_boolean(TRUE);
         if (name == "CanRaise") return g_variant_new_boolean(TRUE);
         if (name == "HasTrackList") return g_variant_new_boolean(FALSE);
-        if (name == "Identity") return g_variant_new_string("ShadeTube");
+        if (name == "Identity") return g_variant_new_string("AaryanTube");
         if (name == "DesktopEntry") return g_variant_new_string(kDesktopEntry);
         if (name == "SupportedUriSchemes") return stringArray({"shadetube", "spotify"});
         if (name == "SupportedMimeTypes") return stringArray({});
@@ -445,7 +445,7 @@ struct Smtc::Impl {
             [](GDBusConnection* c, const gchar* n, gpointer p) {
                 auto* self = static_cast<Impl*>(p);
                 if (c && !self->triedInstanceName) {
-                    // Another ShadeTube has the name: the spec's per-instance one (outside this callback).
+                    // Another AaryanTube has the name: the spec's per-instance one (outside this callback).
                     self->triedInstanceName = true;
                     self->switchSource = g_idle_add(
                         [](gpointer q) -> gboolean {

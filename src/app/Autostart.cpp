@@ -12,7 +12,7 @@ namespace st::app::autostart {
 
 namespace {
 
-constexpr wchar_t kValueName[] = L"ShadeTube";
+constexpr wchar_t kValueName[] = L"AaryanTube";
 constexpr wchar_t kRunKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 constexpr wchar_t kApprovedKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run";
 
@@ -27,7 +27,7 @@ std::wstring testKey() {
     std::wstring k = env(L"SHADETUBE_RUN_KEY");
     if (k.empty()) return {};
     if (k.find(L'\\') == std::wstring::npos || k.find(L"\\\\") != std::wstring::npos || k.front() == L'\\' || k.back() == L'\\')
-        return L"Software\\ShadeTube\\InvalidRunKeyOverride";
+        return L"Software\\AaryanTube\\InvalidRunKeyOverride";
     return k;
 }
 

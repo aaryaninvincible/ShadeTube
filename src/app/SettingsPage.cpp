@@ -163,7 +163,7 @@ public:
     }
 
 #ifndef _WIN32
-    // Linux: whether the desktop shows tray icons is known only once a StatusNotifierWatcher took ShadeTube's icon
+    // Linux: whether the desktop shows tray icons is known only once a StatusNotifierWatcher took AaryanTube's icon
     // (app/Tray, asynchronous over D-Bus): a page built before that (started straight into Ayarlar) is built again
     // with the tray rows when the answer comes, looked at every 0.5 s for the page's first 10 s.
     void watchTray(int tries) {
@@ -449,10 +449,10 @@ private:
                                             });
                 mica->setEnabled(avail != Avail::NeedsWindows11);
                 // Turned on in a window created without it: only a new start gets the composition swap chain. Closing
-                // the window may not end ShadeTube (tray, a quit still saving), so offer the restart right here.
+                // the window may not end AaryanTube (tray, a quit still saving), so offer the restart right here.
                 if (s.micaBackdrop && !live && avail != Avail::NeedsWindows11 && avail != Avail::HighContrast) {
                     auto* again = c->add<SettingRow>(tr(L"Yeniden başlatma gerekiyor"),
-                                                     tr(L"Mica arka plan ShadeTube yeniden başlatılınca uygulanır."));
+                                                     tr(L"Mica arka plan AaryanTube yeniden başlatılınca uygulanır."));
                     auto* restart = again->control<Button>(170.f, ButtonKind::Primary, tr(L"Yeniden başlat"), "refresh");
                     restart->onClick = [] {
                         Settings::get().save();
@@ -476,7 +476,7 @@ private:
         {
 #ifdef _WIN32
             toggle(c, tr(L"Kapatınca sistem tepsisine küçült"),
-                   tr(L"Pencereyi kapattığında ShadeTube bildirim alanında çalmaya devam eder. Tamamen çıkmak için "
+                   tr(L"Pencereyi kapattığında AaryanTube bildirim alanında çalmaya devam eder. Tamamen çıkmak için "
                       L"tepsi simgesine sağ tıklayıp Çıkış'ı seç."),
                    s.closeToTray, [](bool v) { Settings::get().closeToTray = v; });
             toggle(c, tr(L"Tek renk tepsi simgesi"),
@@ -490,7 +490,7 @@ private:
             // Only where the desktop shows tray icons (a StatusNotifierWatcher; stock GNOME has none).
             if (Tray::shownInDesktop())
                 toggle(c, tr(L"Kapatınca sistem tepsisine küçült"),
-                       tr(L"Pencereyi kapattığında ShadeTube sistem tepsisinde çalmaya devam eder. Tamamen çıkmak için "
+                       tr(L"Pencereyi kapattığında AaryanTube sistem tepsisinde çalmaya devam eder. Tamamen çıkmak için "
                           L"tepsi simgesinin menüsünden Çıkış'ı seç."),
                        s.closeToTray, [](bool v) { Settings::get().closeToTray = v; });
 #endif
@@ -571,11 +571,11 @@ private:
             auto* row3 = c->add<SettingRow>(
                 tr(L"Çökme raporları"),
 #ifdef _WIN32
-                i18n::format(tr(L"{} ShadeTube çökerse bir .dmp dosyası buraya kaydedilir; hiçbir yere gönderilmez. "
+                i18n::format(tr(L"{} AaryanTube çökerse bir .dmp dosyası buraya kaydedilir; hiçbir yere gönderilmez. "
                                 L"Bir sorunu bildirirken bu dosyayı paylaşabilirsin."),
 #else
                 // core/CrashHandler_linux.cpp writes a text report (.log): the signal, the stack, the threads.
-                i18n::format(tr(L"{} ShadeTube çökerse bir .log dosyası buraya kaydedilir; hiçbir yere gönderilmez. "
+                i18n::format(tr(L"{} AaryanTube çökerse bir .log dosyası buraya kaydedilir; hiçbir yere gönderilmez. "
                                 L"Bir sorunu bildirirken bu dosyayı paylaşabilirsin."),
 #endif
                              {dumps == 0 ? std::wstring(tr(L"Kayıtlı rapor yok."))
@@ -603,7 +603,7 @@ private:
         }
 
 #ifndef __ANDROID__   // the app is already on the phone
-        c = card("remote", "wifi", tr(L"Telefondan kumanda"), tr(L"Aynı ağdaki telefonundan ShadeTube'u yönet"));
+        c = card("remote", "wifi", tr(L"Telefondan kumanda"), tr(L"Aynı ağdaki telefonundan AaryanTube'u yönet"));
         buildRemoteSection(c, rebuilder());
 #endif
 
@@ -988,7 +988,7 @@ private:
         };
         if (std::string_view(target.code) != i18n::code()) {
             auto* again = c->add<SettingRow>(std::wstring(target.name),
-                                             tr(L"Yeni dil ShadeTube yeniden başlatılınca uygulanır."));
+                                             tr(L"Yeni dil AaryanTube yeniden başlatılınca uygulanır."));
             auto* restart = again->control<Button>(170.f, ButtonKind::Primary, tr(L"Yeniden başlat"), "refresh");
             restart->onClick = [] {
                 Settings::get().save();

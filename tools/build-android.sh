@@ -68,9 +68,9 @@ apk() {
     "$bt/d8" --min-api $API --lib "$jar" --output "$stage/root" $(find "$stage/classes" -name '*.class')
 
     # Manifest and the launcher icon (the Linux package's renderings).
-    cp "$ROOT/packaging/linux/icons/hicolor/256x256/apps/io.github.shadesofdeath.ShadeTube.png" \
+    cp "$ROOT/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" \
         "$stage/res/mipmap-xxxhdpi/ic_launcher.png"
-    cp "$ROOT/packaging/linux/icons/hicolor/128x128/apps/io.github.shadesofdeath.ShadeTube.png" \
+    cp "$ROOT/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png" \
         "$stage/res/mipmap-xxhdpi/ic_launcher.png"
     cp -r "$ROOT/android/app/src/main/res/." "$stage/res/"   # the app's own resources (xml/: the backup rules)
     "$bt/aapt2" compile --dir "$stage/res" -o "$stage/res.zip"
@@ -115,7 +115,7 @@ apk() {
         [ "${CONFIG,,}" = debug ] || echo "build-android: no ST_ANDROID_KEYSTORE: signed with the debug key (not for sharing)" >&2
         ks_args=(--ks "$keystore" --ks-pass pass:android --key-pass pass:android)
     fi
-    name="$OUT/ShadeTube-${CONFIG,,}.apk"
+    name="$OUT/AaryanTube-${CONFIG,,}.apk"
     "$bt/zipalign" -f -P 16 4 "$stage/base.apk" "$stage/aligned.apk"
     "$bt/apksigner" sign "${ks_args[@]}" --out "$name" "$stage/aligned.apk"
     echo "build-android: $name"

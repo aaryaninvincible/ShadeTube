@@ -572,8 +572,8 @@ public:
     explicit LinkHint(links::Link link) : link_(std::move(link)) {
         const bool opens = linkOpens(link_);
         title_ = gfx::Text(opens ? linkAction(link_) : std::wstring(tr(L"Bu bağlantı açılamıyor")), type::body);
-        const bool jam = !opens && link_.service == links::Service::ShadeTube;   // a shadetube: link that isn't one
-        sub_ = gfx::Text(jam ? std::wstring(tr(L"Birlikte dinleme davetleri shadetube://jam/ ile başlar.")) : linkLabel(link_),
+        const bool jam = !opens && link_.service == links::Service::AaryanTube;   // a shadetube: link that isn't one
+        sub_ = gfx::Text(jam ? std::wstring(tr(L"Birlikte dinleme davetleri aaryantube://jam/ ile başlar.")) : linkLabel(link_),
                          type::secondary);
         key_ = gfx::Text(L"ENTER", type::monoMeta);
         focusable = opens;

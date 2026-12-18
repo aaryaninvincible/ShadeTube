@@ -186,7 +186,7 @@ public:
     Client(const Client&) = delete;
     Client& operator=(const Client&) = delete;
 
-    void setUserAgent(std::string userAgent);   // the app's ("ShadeTube/<ver> (+https://github.com/...)")
+    void setUserAgent(std::string userAgent);   // the app's ("AaryanTube/<ver> (+https://github.com/...)")
     void setCacheDir(std::filesystem::path dir);   // books on disk; "" = none
     // Tests: where requests go instead of https://librivox.org and https://archive.org.
     void setBaseUrls(std::string librivox, std::string archive);

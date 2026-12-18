@@ -52,7 +52,7 @@ struct LaunchOptions {
 #else
     uint32_t restartAfterPid = 0;
 #endif
-    // --command <name> (jump-list task) when no ShadeTube was running: carried out once the app is up.
+    // --command <name> (jump-list task) when no AaryanTube was running: carried out once the app is up.
     winshell::Command command = winshell::Command::None;
     // --autostart: Windows started us at sign-in (the Run value of "Windows ile başlat"). With Settings::startInTray the
     // main window stays hidden (tray icon only); a second autostart launch while one runs just exits.
@@ -67,10 +67,10 @@ bool resolveLightTheme(ThemeMode mode);
 
 // Registered window message a second launch posts to the running instance (main.cpp): restore the app from the
 // tray / mini player. Both the main window and the mini player answer it.
-inline constexpr wchar_t kActivateMessage[] = L"ShadeTube.Activate";
+inline constexpr wchar_t kActivateMessage[] = L"AaryanTube.Activate";
 // Window property the main window gets when the app starts exiting: a second launch then waits for the mutex (and
 // starts once this instance has ended) instead of activating a window that is about to go.
-inline constexpr wchar_t kExitingProp[] = L"ShadeTube.Exiting";
+inline constexpr wchar_t kExitingProp[] = L"AaryanTube.Exiting";
 
 class App {
 public:
@@ -110,7 +110,7 @@ private:
     void trimMemory();           // nobody sees the main window: hand back rebuildable GPU / working-set memory
     void manageMemory();         // housekeeping: idle graphics release, low-memory response
     void logMemory();            // SHADETUBE_MEMLOG=1: where the memory is, every housekeeping tick
-    void syncTray();             // tooltip = "ShadeTube" + current track
+    void syncTray();             // tooltip = "AaryanTube" + current track
     void syncThumbBar();         // player state -> taskbar thumbnail buttons + progress
     // The window icons and the tray icon in the accent (Theme::requestedAccent; none = the logo's own color): when it
     // changed, at most every 400 ms (skipping songs fast). Every loop pass; returns when it wants to run again.

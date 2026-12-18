@@ -1,16 +1,16 @@
 #pragma once
 // Headphones, Bluetooth and calls (docs/DEVELOPMENT.md, "Headphones, Bluetooth and calls").
 //
-// - Output lost: when the device ShadeTube plays on goes away (unplugged, switched off, a Bluetooth headset out of
+// - Output lost: when the device AaryanTube plays on goes away (unplugged, switched off, a Bluetooth headset out of
 //   range) or Windows' default output moves away from headphones / a headset / a Bluetooth device while it is followed,
 //   playback pauses instead of going on through the speakers (Settings::pauseOnDeviceLoss, on by default). With
 //   Settings::resumeOnDeviceReturn (off by default) it plays again when that device is back within 30 minutes, as long
 //   as nothing else started or paused playback meanwhile. Plugging headphones in never pauses.
 // - Calls: Windows tells apps that registered for it when a communications stream starts and ends (Teams, Zoom, Discord
 //   calls; IAudioSessionManager2::RegisterDuckNotification). Settings::callAction "duck" lowers the volume during the
-//   call, "pause" pauses and plays again afterwards (only when it was ShadeTube that paused), "none" leaves it to
+//   call, "pause" pauses and plays again afterwards (only when it was AaryanTube that paused), "none" leaves it to
 //   Windows' own Communications setting. Windows only reports calls while that setting is not "Do nothing"; with duck /
-//   pause ShadeTube opts its session out of Windows' attenuation (IAudioSessionControl2::SetDuckingPreference) so the
+//   pause AaryanTube opts its session out of Windows' attenuation (IAudioSessionControl2::SetDuckingPreference) so the
 //   two don't stack.
 //
 // This is a hook of its own, separate from the audio engine's device handling (audio/WasapiOutput's notifier reopens
@@ -99,7 +99,7 @@ public:
         Device device;          // Init / DefaultChanged: the default device; StateChanged: that device
         bool active = false;    // StateChanged: the device is active now; Init: the preferred device is present
     };
-    // `preferred`: the device picked in Ayarlar ("" = the default). `optOut`: opt ShadeTube's sessions out of Windows'
+    // `preferred`: the device picked in Ayarlar ("" = the default). `optOut`: opt AaryanTube's sessions out of Windows'
     // own call attenuation (the call setting is duck / pause).
     Watcher(std::function<void(const Event&)> sink, std::wstring preferred, bool optOut);
     ~Watcher();

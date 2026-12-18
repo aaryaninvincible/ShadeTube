@@ -5,7 +5,7 @@
 // The item lives at /StatusNotifierItem on the session bus under org.kde.StatusNotifierItem-<pid>-1 (in a Flatpak the
 // unique name: the watcher takes the sender + path) and registers with org.kde.StatusNotifierWatcher whenever a watcher
 // appears (also after the shell restarts). The icon is assets/logo/app-icon.svg in the accent, rendered with librsvg as
-// IconPixmap (22..64 px); the tooltip is "ShadeTube" + the playing song. Left click = onActivate, the menu's items =
+// IconPixmap (22..64 px); the tooltip is "AaryanTube" + the playing song. Left click = onActivate, the menu's items =
 // onCommand (the same items as the Windows tray menu). UI thread (GLib main context) only.
 #include <cstdint>
 #include <functional>
@@ -29,7 +29,7 @@ public:
     Item& operator=(const Item&) = delete;
 
     void start();                          // exports the item and watches for a StatusNotifierWatcher
-    void setTooltip(const std::string& text);   // "ShadeTube\n<song>" (first line = title)
+    void setTooltip(const std::string& text);   // "AaryanTube\n<song>" (first line = title)
     void setAccent(uint32_t rgb);          // 0xRRGGBB, the logo mark's color
     bool registered() const;
 

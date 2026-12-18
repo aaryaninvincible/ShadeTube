@@ -50,7 +50,7 @@ struct Device {
 
 class DeviceStore {
 public:
-    explicit DeviceStore(std::filesystem::path file);   // %LOCALAPPDATA%\ShadeTube\remote.dat (tests: a temp file)
+    explicit DeviceStore(std::filesystem::path file);   // %LOCALAPPDATA%\AaryanTube\remote.dat (tests: a temp file)
 
     // Reads the file; without one (or unreadable) a new secret is made and saved.
     void load();

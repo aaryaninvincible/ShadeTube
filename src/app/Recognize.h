@@ -1,5 +1,5 @@
 #pragma once
-// "Şarkıyı tanı": ShadeTube listens to what this PC plays (another app's sound: a video in the browser, a game, a
+// "Şarkıyı tanı": AaryanTube listens to what this PC plays (another app's sound: a video in the browser, a game, a
 // stream) or to the microphone (music in the room), recognizes the song (src/recognize) and offers to play it, like it,
 // add it to a playlist or start its radio. A dialog of the overlay family (app/RecognizeUi.cpp): the source switch,
 // the listening view (a live level wave in the accent), the result card, the not-found / silent / failure states and

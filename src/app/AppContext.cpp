@@ -550,7 +550,7 @@ void trayNotify(const std::wstring& message, bool error) {
     if (g_balloon.swallowed > 0) text += L"\n" + i18n::plural(L"+{} bildirim daha", g_balloon.swallowed);
     ST_LOG_INFO("toast", "tray notification ({}{} swallowed)", error ? "error, " : "", g_balloon.swallowed);
     g_balloon = {now, message, 0};
-    c.trayBalloon(error ? tr(L"ShadeTube · bir sorun oluştu") : L"ShadeTube", text, error);
+    c.trayBalloon(error ? tr(L"AaryanTube · bir sorun oluştu") : L"AaryanTube", text, error);
 }
 } // namespace
 

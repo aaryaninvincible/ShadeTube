@@ -154,7 +154,7 @@ void TitleBar::paint(Canvas& c) {
     if (!nowPlaying_) {
         // The mark in the accent (it follows the playing song's cover, cross-fading with the rest of the UI).
         c.iconRecolored("logo/logo-mark", {r.x + lead + 16, r.y + 11, 18, 18}, Color::rgb(winshell::kLogoAccent), accent().base);
-        c.text(L"ShadeTube", type::body.withSize(13).withWeight(700), {r.x + lead + 42, r.y, 90, r.h}, col.fgPrimary,
+        c.text(L"AaryanTube", type::body.withSize(13).withWeight(700), {r.x + lead + 42, r.y, 90, r.h}, col.fgPrimary,
                gfx::TextAlign::Leading, gfx::VAlign::Center);
         // The catalog tag ("AÇIK KATALOG · <NAME>") is the catalog chip, a child (app/Accounts).
     } else {

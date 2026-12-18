@@ -31,7 +31,7 @@ namespace {
 constexpr const char* kTag = "stats";
 constexpr const char* kLastfmApi = "https://ws.audioscrobbler.com/2.0/";
 constexpr const char* kLbApi = "https://api.listenbrainz.org/1/";
-constexpr const char* kUserAgent = "ShadeTube (Windows; history import)";
+constexpr const char* kUserAgent = "AaryanTube (Windows; history import)";
 constexpr size_t kMaxHeldNodes = 200'000;   // JSON nodes kept outside records before a file counts as no history
 constexpr const char* kLastfmNoImage = "2a96cbd8b46e442fc41c2b86b821562f";   // Last.fm's grey star placeholder
 

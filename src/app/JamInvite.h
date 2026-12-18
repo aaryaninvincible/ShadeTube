@@ -2,14 +2,14 @@
 // Listen together ("Birlikte dinle", app/Together): the invite link, the room's topics and the `shadetube:` URL
 // protocol.
 //
-// Invite link: shadetube://jam/<base64url payload>, payload = version 1 | flags | room id (16) | key (32) | broker.
+// Invite link: aaryantube://jam/<base64url payload>, payload = version 1 | flags | room id (16) | key (32) | broker.
 // The broker is "host[:port][/path]" in UTF-8 (wss:// is implied; flag bit 0 = plain ws://, for a broker on the local
 // network). The room id names the topics (shadetube/jam/v1/<hex SHA-256(room id)>/...: the broker never sees the
 // room id itself) and the key seals every message (AES-256-GCM, app/JamCrypto). Whoever has the link is in the room;
 // it is never logged.
 //
-// URL protocol: HKCU\Software\Classes\shadetube (URL:ShadeTube Protocol), shell\open\command =
-// "<exe>" --open-link "%1": a clicked link starts ShadeTube, or main.cpp hands it to the running instance.
+// URL protocol: HKCU\Software\Classes\shadetube (URL:AaryanTube Protocol), shell\open\command =
+// "<exe>" --open-link "%1": a clicked link starts AaryanTube, or main.cpp hands it to the running instance.
 // Linux: the desktop file says MimeType=x-scheme-handler/shadetube (the package installs it) and the link reaches the
 // running instance through the GtkApplication (app/Instance.h); the forwarding / protocol functions below are Windows'.
 //
@@ -24,7 +24,7 @@
 
 namespace st::app::jam {
 
-inline constexpr std::string_view kInvitePrefix = "shadetube://jam/";
+inline constexpr std::string_view kInvitePrefix = "aaryantube://jam/";
 inline constexpr size_t kRoomIdBytes = 16;
 
 struct Invite {
@@ -54,10 +54,10 @@ bool looksLikeInvite(std::string_view text);
 std::string topicBase(const Bytes& roomId);
 
 // ---- Blend invites (app/Blends) -------------------------------------------------------------------------------------
-// shadetube://blend/<base64url payload>: the same payload as a session invite (version 1 | flags | blend id (16) |
+// aaryantube://blend/<base64url payload>: the same payload as a session invite (version 1 | flags | blend id (16) |
 // key (32) | broker), under its own prefix so neither kind of link opens as the other (a 0.10.0 app answers a blend
-// link with "can't open this ShadeTube link"). The blend's topics: "shadetube/blend/v1/<hex SHA-256(blend id)>/...".
-inline constexpr std::string_view kBlendPrefix = "shadetube://blend/";
+// link with "can't open this AaryanTube link"). The blend's topics: "shadetube/blend/v1/<hex SHA-256(blend id)>/...".
+inline constexpr std::string_view kBlendPrefix = "aaryantube://blend/";
 std::string formatBlendInvite(const Invite& invite);
 std::optional<Invite> parseBlendInvite(std::string_view text);
 bool looksLikeBlendInvite(std::string_view text);
@@ -68,9 +68,9 @@ std::string roomTag(const Bytes& roomId);
 #ifdef _WIN32
 // ---- A link for the running instance --------------------------------------------------------------------------------
 // A second launch (`ShadeTube.exe --open-link <link>`, e.g. a clicked shadetube: link) hands the link to the running
-// ShadeTube as WM_COPYDATA (dwData = kOpenLinkCopyData, UTF-16 text without the terminator) and exits.
+// AaryanTube as WM_COPYDATA (dwData = kOpenLinkCopyData, UTF-16 text without the terminator) and exits.
 inline constexpr unsigned long kOpenLinkCopyData = 0x4A414D31;   // 'JAM1'
-// Sends `link` to the main window ("ShadeTube") of `windowClass`, else any window of it. False: none answered.
+// Sends `link` to the main window ("AaryanTube") of `windowClass`, else any window of it. False: none answered.
 bool forwardOpenLink(const wchar_t* windowClass, std::wstring_view link);
 // The text of such a WM_COPYDATA (lParam), "" for anything else (or an oversized one).
 std::wstring openLinkFromCopyData(const void* copyDataStruct);

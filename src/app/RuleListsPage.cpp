@@ -919,7 +919,7 @@ void exportDefinition(const std::string& id) {
         o.title = tr(L"Kuralları dışa aktar");
         o.acceptLabel = tr(L"Dışa aktar");
         o.fileName = safeFileName(toWide(def.name));
-        o.filters = {{tr(L"ShadeTube kurallı liste (JSON)"), {L"*.json"}}};
+        o.filters = {{tr(L"AaryanTube kurallı liste (JSON)"), {L"*.json"}}};
         o.defaultExtension = L"json";
         if (const char* docs = g_get_user_special_dir(G_USER_DIRECTORY_DOCUMENTS)) o.folder = docs;
         const std::filesystem::path file = ui::filedialog::save(ctx().window, o);
@@ -927,7 +927,7 @@ void exportDefinition(const std::string& id) {
 #else
         ComPtr<IFileSaveDialog> dlg;
         if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) return;
-        const std::wstring kind = tr(L"ShadeTube kurallı liste (JSON)");
+        const std::wstring kind = tr(L"AaryanTube kurallı liste (JSON)");
         const COMDLG_FILTERSPEC types[] = {{kind.c_str(), L"*.json"}};
         dlg->SetFileTypes(1, types);
         dlg->SetDefaultExtension(L"json");
@@ -981,7 +981,7 @@ void importDefinition() {
 #ifndef _WIN32
         ui::filedialog::Options o;
         o.title = tr(L"Kurallı liste dosyası seç");
-        o.filters = {{tr(L"ShadeTube kurallı liste (JSON)"), {L"*.json"}}, {tr(L"Tüm dosyalar"), {L"*"}}};
+        o.filters = {{tr(L"AaryanTube kurallı liste (JSON)"), {L"*.json"}}, {tr(L"Tüm dosyalar"), {L"*"}}};
         const auto files = ui::filedialog::open(ctx().window, o);
         if (files.empty()) return;
         const std::filesystem::path file = files[0];
@@ -991,7 +991,7 @@ void importDefinition() {
         FILEOPENDIALOGOPTIONS opts = 0;
         dlg->GetOptions(&opts);
         dlg->SetOptions(opts | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST | FOS_PATHMUSTEXIST);
-        const std::wstring kind = tr(L"ShadeTube kurallı liste (JSON)"), all = tr(L"Tüm dosyalar");
+        const std::wstring kind = tr(L"AaryanTube kurallı liste (JSON)"), all = tr(L"Tüm dosyalar");
         const COMDLG_FILTERSPEC types[] = {{kind.c_str(), L"*.json"}, {all.c_str(), L"*.*"}};
         dlg->SetFileTypes(2, types);
         dlg->SetTitle(tr(L"Kurallı liste dosyası seç"));
@@ -1009,10 +1009,10 @@ void importDefinition() {
         int dropped = 0;
         auto d = ss.str().size() > (4 << 20) ? std::nullopt : fromJson(json::parse(ss.str(), nullptr, false), &error, &dropped);
         if (!d) {
-            toast(tr(L"Bu dosya bir ShadeTube kurallı listesi değil"), true);
+            toast(tr(L"Bu dosya bir AaryanTube kurallı listesi değil"), true);
             return;
         }
-        if (dropped > 0) toast(i18n::plural(L"Bu ShadeTube sürümünün tanımadığı {} kural atlandı", dropped));
+        if (dropped > 0) toast(i18n::plural(L"Bu AaryanTube sürümünün tanımadığı {} kural atlandı", dropped));
         if (d->name.empty()) d->name = toUtf8(file.stem().wstring());
         openEditorFor(std::move(*d));
     });
@@ -1219,7 +1219,7 @@ protected:
         c.text(toUpperTr(tr(L"Kurallı liste")) + L" · " + toUpperTr(i18n::plural(L"{} kural", static_cast<int64_t>(ruleCount(list_.def)))),
                type::monoLabel, {tx, r.y + labelY_, tw, 14}, col.fgSecondary);
         if (!why_.empty()) c.text(why_, {tx, r.y + whyY_, whyW_, whyH_}, col.fgSecondary);
-        std::wstring meta = L"ShadeTube · " + i18n::plural(L"{} şarkı", static_cast<int64_t>(count_));
+        std::wstring meta = L"AaryanTube · " + i18n::plural(L"{} şarkı", static_cast<int64_t>(count_));
         if (totalMs_ > 0) meta += L" · " + totalDuration(totalMs_);
         c.text(meta, type::secondary, {tx, r.y + metaY_ + 2, tw, 20}, col.fgSecondary);
     }

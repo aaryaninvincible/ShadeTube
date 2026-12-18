@@ -1362,7 +1362,7 @@ void showStationMenu(const catalog::Track& track, gfx::Point windowPos) {
 const std::vector<HeardTitle>& heardTitles() { return liveState().heard; }
 
 void initInternetRadio() {
-    radio::Client::shared().setUserAgent("ShadeTube/" + updater::currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)");
+    radio::Client::shared().setUserAgent("AaryanTube/" + updater::currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)");
     // Dev: SHADETUBE_RADIO_SERVERS=host[,host...] replaces the server discovery (an unreachable host shows the
     // offline states).
     if (wchar_t env[512]; GetEnvironmentVariableW(L"SHADETUBE_RADIO_SERVERS", env, 512) > 0) {

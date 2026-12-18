@@ -72,7 +72,7 @@ constexpr Action kActions[] = {
     {"lyrics-later", [] { return tr(L"Sözleri 0,25 sn geç göster"); },
      Category::View, "Ctrl+Shift+Right", kRepeat, "chevron-right"},
     {"mini-player", [] { return tr(L"Mini oynatıcı"); }, Category::View, "Ctrl+Shift+M", kGlobal | kMini, "mini-player"},
-    {"show-window", [] { return tr(L"ShadeTube'u göster / gizle"); },
+    {"show-window", [] { return tr(L"AaryanTube'u göster / gizle"); },
      Category::View, "", kGlobal | kGlobalOnly, "restore"},
     {"toggle-theme", [] { return tr(L"Koyu / açık tema"); }, Category::View, "", 0, "palette"},
     // "Arayüz ölçeği" (app/Display): also while typing, like a browser's zoom keys.

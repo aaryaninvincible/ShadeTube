@@ -1,4 +1,4 @@
-// ShadeTube entry point: process setup (DPI, COM, logging, services) then App::run().
+// AaryanTube entry point: process setup (DPI, COM, logging, services) then App::run().
 #include "app/App.h"
 #include "app/Autostart.h"
 #include "app/Installer.h"
@@ -76,7 +76,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     HeapSetInformation(nullptr, HeapEnableTerminationOnCorruption, nullptr, 0);
     // The app's AppUserModelID, before any window exists: taskbar grouping, jump list, media session attribution.
     const bool appIdSet = st::app::winshell::setProcessAppId();
-    st::crash::install();   // minidump on a crash (%LOCALAPPDATA%\ShadeTube\crashes)
+    st::crash::install();   // minidump on a crash (%LOCALAPPDATA%\AaryanTube\crashes)
     const auto options = parseArgs();
     // Restart (Ayarlar > Dil): let the old instance finish saving and release the single-instance mutex first.
     if (options.restartAfterPid) {
@@ -102,7 +102,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         mutex = CreateMutexW(nullptr, TRUE, mutexName.c_str());
         running = GetLastError() == ERROR_ALREADY_EXISTS;
         if (!mutex && GetLastError() == ERROR_ACCESS_DENIED) {
-            // Created by an elevated ShadeTube (its default DACL gives us no full access; Explorer starts jump-list
+            // Created by an elevated AaryanTube (its default DACL gives us no full access; Explorer starts jump-list
             // tasks at medium integrity): it is running. A wait-only handle still tells when it exits.
             running = true;
             mutex = OpenMutexW(SYNCHRONIZE, FALSE, mutexName.c_str());
@@ -131,7 +131,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         running = false;
         settings.load();   // what the exited instance saved on its way out
     }
-    if (running && options.autostart) {   // Windows' sign-in start while ShadeTube already runs: nothing to do
+    if (running && options.autostart) {   // Windows' sign-in start while AaryanTube already runs: nothing to do
         if (mutex) CloseHandle(mutex);
         return 0;
     }
@@ -143,7 +143,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     // The running instance's window to bring back; none while it is starting (no window yet) or exiting (it marks its
     // main window kExitingProp, then destroys it, saves and stops its work, and releases the mutex last).
     const auto liveWindow = [&windowClass]() -> HWND {
-        HWND main = FindWindowW(windowClass.c_str(), L"ShadeTube");
+        HWND main = FindWindowW(windowClass.c_str(), L"AaryanTube");
         if (main && GetPropW(main, st::app::kExitingProp)) return nullptr;
         return main ? main : FindWindowW(windowClass.c_str(), nullptr);
     };
@@ -164,7 +164,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         // The running instance may be hidden in the tray or replaced by the mini player, so a plain
         // ShowWindow/SetForegroundWindow from here would desync it: ask it to restore itself (App answers
         // kActivateMessage with the mini player if open, else the main window). FindWindow also finds hidden
-        // windows; the main window is titled exactly "ShadeTube" (the mini player is "ShadeTube Mini").
+        // windows; the main window is titled exactly "AaryanTube" (the mini player is "AaryanTube Mini").
         if (other) {
             DWORD pid = 0;
             GetWindowThreadProcessId(other, &pid);
@@ -181,7 +181,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
 
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
     st::log::init();
-    ST_LOG_INFO("app", "ShadeTube starting (AppUserModelID {})",
+    ST_LOG_INFO("app", "AaryanTube starting (AppUserModelID {})",
                 appIdSet                                    ? st::toUtf8(st::app::installer::appUserModelId())
                 : st::app::winshell::registrationAllowed() ? std::string("not set: SetCurrentProcessExplicitAppUserModelID failed")
                                                             : std::string("Windows default: sandbox profile"));
@@ -213,8 +213,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         ST_LOG_ERROR("app", "fatal: {}", e.what());
         // A translated lead line; the exception text itself is technical detail (English), shown as is.
         const std::wstring detail = st::toWide(e.what());
-        const std::wstring text = st::i18n::format(st::tr(L"ShadeTube beklenmedik bir hata nedeniyle kapanıyor.\n\n{}"), {detail});
-        MessageBoxW(nullptr, text.c_str(), L"ShadeTube", MB_ICONERROR);
+        const std::wstring text = st::i18n::format(st::tr(L"AaryanTube beklenmedik bir hata nedeniyle kapanıyor.\n\n{}"), {detail});
+        MessageBoxW(nullptr, text.c_str(), L"AaryanTube", MB_ICONERROR);
         code = 1;
     }
     // The single-instance mutex stays ours until the very end: a launch meanwhile waits for this process (see above)

@@ -1064,7 +1064,7 @@ MiniPlayer::MiniPlayer(HWND anchor) {
     const float zoom = static_cast<float>(display::zoom()) / 100.f;
     const auto size = mini::sizeFor(mode_, squareSide_);
     ui::WindowOptions wo;
-    wo.title = L"ShadeTube Mini";   // the main window keeps the exact title "ShadeTube" (single-instance lookup)
+    wo.title = L"AaryanTube Mini";   // the main window keeps the exact title "AaryanTube" (single-instance lookup)
     wo.width = static_cast<int>(std::lround(size.w * zoom));   // ui::Window scales them by the DPI
     wo.height = static_cast<int>(std::lround(size.h * zoom));
     wo.minWidth = 100;   // below every mode: SetWindowPos never meets the minimum track size
@@ -1532,7 +1532,7 @@ MiniPlayer::MiniPlayer(ui::Window* anchor) {
     const float zoom = static_cast<float>(display::zoom()) / 100.f;
     const auto size = mini::sizeFor(mode_, squareSide_);
     ui::WindowOptions wo;
-    wo.title = L"ShadeTube Mini";
+    wo.title = L"AaryanTube Mini";
     wo.width = static_cast<int>(std::lround(size.w * zoom));   // logical pixels: DIPs at the zoom
     wo.height = static_cast<int>(std::lround(size.h * zoom));
     wo.minWidth = 100;

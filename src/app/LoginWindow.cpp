@@ -23,7 +23,7 @@ namespace {
 using Microsoft::WRL::Callback;
 using Microsoft::WRL::ComPtr;
 
-constexpr wchar_t kClassName[] = L"ShadeTube.LoginWindow";
+constexpr wchar_t kClassName[] = L"AaryanTube.LoginWindow";
 
 std::string takeUtf8(LPWSTR s) {
     if (!s) return {};

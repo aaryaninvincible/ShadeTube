@@ -81,7 +81,7 @@ void Dispatcher::init() {
     WNDCLASSEXW wc{sizeof wc};
     wc.lpfnWndProc = &wndProc;
     wc.hInstance = GetModuleHandleW(nullptr);
-    wc.lpszClassName = L"ShadeTube.Dispatcher";
+    wc.lpszClassName = L"AaryanTube.Dispatcher";
     RegisterClassExW(&wc);
     g_hwnd = CreateWindowExW(0, wc.lpszClassName, L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, wc.hInstance, nullptr);
 }

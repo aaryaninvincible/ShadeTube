@@ -5,7 +5,7 @@
 // Export ("Dışa aktar…" in the collection header, the sidebar / Library / queue menus): the whole list is fetched
 // (YouTube Music lists and catalog albums on a worker; local lists and the queue as they are), each song gets its local file (a download
 // or a local file) and its matched YouTube video when known, then a save dialog picks the file and the format (M3U8,
-// CSV, XSPF, ShadeTube JSON) and the file is written; a toast offers to show it.
+// CSV, XSPF, AaryanTube JSON) and the file is written; a toast offers to show it.
 //
 // Import ("Çalma listesi içe aktar": the Library header, the sidebar "+" menu, the command palette, a pasted YouTube
 // playlist link, a playlist file dropped on the window): a playlist file (M3U / M3U8 / CSV / XSPF / JSON) or a YouTube / YouTube Music playlist becomes a

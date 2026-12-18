@@ -40,7 +40,7 @@ struct HistoryItem {
     int64_t playedAt = 0;
 };
 
-// The user's library, stored on this PC (%LOCALAPPDATA%\ShadeTube\library.json). No account needed.
+// The user's library, stored on this PC (%LOCALAPPDATA%\AaryanTube\library.json). No account needed.
 // UI thread only; saved by App's housekeeping when dirty (core/SafeFile: flushed, the previous copy kept as .old), the
 // file written on a worker (`now`: at once, the exit).
 class Library {
@@ -78,7 +78,7 @@ public:
     std::string createPlaylist(const std::wstring& name);          // returns id
     void renamePlaylist(const std::string& id, const std::wstring& name);
     void setPlaylistDescription(const std::string& id, const std::wstring& description);
-    // Custom cover (a square JPEG, kept in %LOCALAPPDATA%\ShadeTube\playlist-covers); nullptr = back to the songs'
+    // Custom cover (a square JPEG, kept in %LOCALAPPDATA%\AaryanTube\playlist-covers); nullptr = back to the songs'
     // artwork. False when the file could not be written.
     bool setPlaylistCover(const std::string& id, const std::vector<uint8_t>* jpeg);
     bool hasCustomCover(const std::string& id) const;

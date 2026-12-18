@@ -173,7 +173,7 @@ void requestBackground(bool enable, const std::filesystem::path& exe) {
     if (!bus) return;
     GVariantBuilder opts;
     g_variant_builder_init(&opts, G_VARIANT_TYPE("a{sv}"));
-    g_variant_builder_add(&opts, "{sv}", "reason", g_variant_new_string("ShadeTube starts when you sign in"));
+    g_variant_builder_add(&opts, "{sv}", "reason", g_variant_new_string("AaryanTube starts when you sign in"));
     g_variant_builder_add(&opts, "{sv}", "autostart", g_variant_new_boolean(enable));
     const std::string cmd = exe.string();
     const char* argv[] = {cmd.c_str(), "--autostart", nullptr};
@@ -269,7 +269,7 @@ bool write(const std::filesystem::path& exe) {
 #else
     o << "[Desktop Entry]\n"
       << "Type=Application\n"
-      << "Name=ShadeTube\n"
+      << "Name=AaryanTube\n"
       << "Comment=Music player\n"
       << "Exec=" << quoteExec(exe.string()) << " " << toUtf8(kFlag) << "\n"
       << "Icon=io.github.shadesofdeath.ShadeTube\n"

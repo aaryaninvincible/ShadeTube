@@ -1612,7 +1612,7 @@ std::string countryCode(const std::string& country) {
 
 struct Client::Impl {
     mutable std::mutex mu;
-    std::string userAgent = "ShadeTube";
+    std::string userAgent = "AaryanTube";
     fs::path cacheDir;
     struct Entry {
         std::string body;

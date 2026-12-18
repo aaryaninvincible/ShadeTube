@@ -260,20 +260,20 @@ void buildStartupRows(ui::Column* c, const std::function<void()>& rebuild) {
     auto& s = Settings::get();
     const bool blocked = s.startWithWindows && autostart::disabledByWindows();
 #ifdef _WIN32
-    std::wstring desc = tr(L"Windows'ta oturum açınca ShadeTube kendiliğinden açılır.");
+    std::wstring desc = tr(L"Windows'ta oturum açınca AaryanTube kendiliğinden açılır.");
     if (blocked)
         desc += L" " + std::wstring(tr(L"Şu an Windows'un Başlangıç uygulamaları ayarında kapalı; kapatıp açarsan yeniden "
                                       L"etkinleşir."));
     const wchar_t* title = tr(L"Windows ile başlat");
 #elif defined(__APPLE__)
     // macOS: a launchd agent (app/Autostart_linux); Login Items can turn it off, and only the user turns it back on there.
-    std::wstring desc = tr(L"Oturum açınca ShadeTube kendiliğinden açılır.");
+    std::wstring desc = tr(L"Oturum açınca AaryanTube kendiliğinden açılır.");
     if (blocked)
-        desc += L" " + std::wstring(tr(L"Şu an Sistem Ayarları › Genel › Giriş Öğeleri'nde kapalı; ShadeTube'a orada izin ver."));
+        desc += L" " + std::wstring(tr(L"Şu an Sistem Ayarları › Genel › Giriş Öğeleri'nde kapalı; AaryanTube'a orada izin ver."));
     const wchar_t* title = tr(L"Oturum açınca başlat");
 #else
     // Linux: an XDG autostart entry (app/Autostart_linux; the Background portal in a Flatpak).
-    std::wstring desc = tr(L"Oturum açınca ShadeTube kendiliğinden açılır.");
+    std::wstring desc = tr(L"Oturum açınca AaryanTube kendiliğinden açılır.");
     if (blocked)
         desc += L" " + std::wstring(tr(L"Şu an masaüstünün başlangıç uygulamaları ayarında kapalı; kapatıp açarsan yeniden "
                                       L"etkinleşir."));
@@ -290,13 +290,13 @@ void buildStartupRows(ui::Column* c, const std::function<void()>& rebuild) {
     });
 #ifdef _WIN32
     auto* tray = settingsToggle(c, tr(L"Tepside başlat"),
-                                tr(L"Windows ile açılırken pencere gösterilmez: ShadeTube bildirim alanında bekler, "
+                                tr(L"Windows ile açılırken pencere gösterilmez: AaryanTube bildirim alanında bekler, "
                                    L"kaldığın sıra yüklü ama duraklatılmış olur."),
                                 s.startInTray, [](bool v) { Settings::get().startInTray = v; });
 #else
     if (!Tray::shownInDesktop()) return;   // no tray on this desktop (stock GNOME): nothing to start into
     auto* tray = settingsToggle(c, tr(L"Tepside başlat"),
-                                tr(L"Oturum açılırken pencere gösterilmez: ShadeTube sistem tepsisinde bekler, kaldığın sıra "
+                                tr(L"Oturum açılırken pencere gösterilmez: AaryanTube sistem tepsisinde bekler, kaldığın sıra "
                                    L"yüklü ama duraklatılmış olur."),
                                 s.startInTray, [](bool v) { Settings::get().startInTray = v; });
 #endif
@@ -335,7 +335,7 @@ void buildShortcutRows(ui::Column* c, const std::function<void()>&) {
 #endif
     groupLabel(list, tr(L"Genel kısayollar"));
     list->add<SettingRow>(tr(L"Uygulama arka plandayken de çalışır"),
-                          tr(L"ShadeTube başka bir pencerenin arkasında ya da tepsideyken de bu birleşimlere cevap verir. "
+                          tr(L"AaryanTube başka bir pencerenin arkasında ya da tepsideyken de bu birleşimlere cevap verir. "
                              L"Ctrl, Alt ya da Win tuşlarından birini kullan; medya tuşları zaten her zaman çalışır."));
     for (const auto& a : shortcuts::actions())
         if (a.flags & shortcuts::kGlobal) list->add<ShortcutRow>(a, true, refreshAll);

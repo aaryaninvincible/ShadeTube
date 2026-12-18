@@ -29,7 +29,7 @@ using Kind = ProviderResult::Kind;
 
 namespace {
 
-constexpr const char* kUa = "ShadeTube/0.13";
+constexpr const char* kUa = "AaryanTube/0.13";
 
 std::string_view trim(std::string_view s) {
     const auto b = s.find_first_not_of(" \t\r\n\v\f");

@@ -214,7 +214,7 @@ void wipe(void* p, size_t n) {
 
 void writeSealed(const fs::path& p, const json& j) {
     std::string text = j.dump(-1, ' ', false, json::error_handler_t::replace);
-    const auto sealed = protect(asBytes(text), L"ShadeTube listen together");
+    const auto sealed = protect(asBytes(text), L"AaryanTube listen together");
     wipe(text.data(), text.size());
     if (!sealed) {
         ST_LOG_WARN(kTag, "could not seal {}", toUtf8(p.filename().wstring()));
@@ -292,7 +292,7 @@ std::string windowsFirstName() {
 
 std::string defaultName() {
     const std::string w = clip(windowsFirstName());
-    return w.empty() ? std::string("ShadeTube") : w;
+    return w.empty() ? std::string("AaryanTube") : w;
 }
 
 namespace {
@@ -1726,7 +1726,7 @@ std::wstring syncText() {
     case Decision::Hold::Unsupported:
         // A 0.10.0 host doesn't share them; a newer one didn't have what a guest needs (a private feed, say).
         return g.state->featureLevel < 2
-                   ? tr(L"Oturum sahibi bir podcast ya da radyo dinliyor. Bunları birlikte dinlemek için onun ShadeTube'u da güncel olmalı.")
+                   ? tr(L"Oturum sahibi bir podcast ya da radyo dinliyor. Bunları birlikte dinlemek için onun AaryanTube'u da güncel olmalı.")
                    : tr(L"Oturum sahibinin dinlediği yayın paylaşılmıyor.");
     case Decision::Hold::Failed: return tr(L"Bu şarkı burada çalınamadı; oturum sahibi sonrakine geçince devam edilir.");
     case Decision::Hold::Idle: return tr(L"Oturum sahibi şu an bir şey çalmıyor.");
@@ -1790,7 +1790,7 @@ void promptJoin() {
                                       L"saklanır ve oturumdan ayrılınca geri gelir."),
                                    520);
         if (!d) return;
-        auto* box = d->body()->add<ui::TextBox>(ui::TextBox::Look::Field, L"shadetube://jam/…");
+        auto* box = d->body()->add<ui::TextBox>(ui::TextBox::Look::Field, L"aaryantube://jam/…");
         auto submit = [d, box] {
             const std::string text = toUtf8(box->text());
             if (!parseInvite(text)) {
@@ -2055,7 +2055,7 @@ void initTogether() {
                         toast(catalog::isPodcastId(g.lastItemId) ? tr(L"Kendi eklediğin RSS akışlarının bölümleri birlikte dinlemede paylaşılmaz")
                                                                  : tr(L"Bu istasyon birlikte dinlemede paylaşılamıyor"));
                     else if (std::any_of(g.members.begin(), g.members.end(), [](const auto& m) { return m.online && m.level < 2; }))
-                        toast(tr(L"Bazı misafirlerin ShadeTube'u eski: podcast ve radyoyu onlar dinleyemez"));
+                        toast(tr(L"Bazı misafirlerin AaryanTube'u eski: podcast ve radyoyu onlar dinleyemez"));
                 }
             }
         } else if (g.role == Role::Guest) {

@@ -580,7 +580,7 @@ void buildAudioRows(ui::Column* c, const std::function<void()>& rebuild) {
 #ifdef _WIN32
     // WASAPI exclusive mode (Windows only: on Linux the output is always shared, through PulseAudio / PipeWire / ALSA).
     settingsToggle(c, tr(L"Özel mod (WASAPI)"),
-                   tr(L"Çıkış aygıtını yalnızca ShadeTube kullanır: şarkılar Windows'un ses karıştırıcısına uğramadan "
+                   tr(L"Çıkış aygıtını yalnızca AaryanTube kullanır: şarkılar Windows'un ses karıştırıcısına uğramadan "
                       L"kendi örnekleme hızlarında çalar. Bu sırada diğer uygulamaların sesi duyulmaz; duraklatınca aygıt "
                       L"serbest kalır. Ekolayzer, ses dengeleme, şarkılar arası geçiş, hız ve önizleme çalışmaya devam "
                       L"eder; Windows'un ses iyileştirmeleri uygulanmaz. Geçiş kapalıyken örnekleme hızı farklı iki şarkı "

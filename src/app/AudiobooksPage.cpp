@@ -1512,7 +1512,7 @@ std::unique_ptr<Page> makeAudiobooksPage(const std::string& id) { return std::ma
 
 void initAudiobooks() {
     auto& client = ab::Client::shared();
-    client.setUserAgent("ShadeTube/" + updater::currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)");
+    client.setUserAgent("AaryanTube/" + updater::currentVersion() + " (+https://github.com/shadesofdeath/ShadeTube)");
     client.setCacheDir(paths::cacheDir() / L"audiobooks");
     ab::store().load(paths::appData() / L"audiobooks.json");
     ctx().trackChangedHooks.push_back([](const catalog::Track&) { syncListening(); });

@@ -7,7 +7,7 @@
 //   Deezer / Apple Music / TIDAL link             -> imported / matched in the open catalog (app/PlaylistTransfer)
 //   YouTube video                                 -> plays as a single song pinned to exactly that video (never
 //                                                     re-matched), titled from the video ("Artist - Title")
-//   shadetube://jam/ invite                       -> joins the "Birlikte dinle" session (app/Together)
+//   aaryantube://jam/ invite                       -> joins the "Birlikte dinle" session (app/Together)
 //   Spotify link (any kind)                       -> a toast: Spotify's catalog is not asked, so none opens
 //   Unsupported                                   -> a toast; nothing is searched
 #include "app/Links.h"

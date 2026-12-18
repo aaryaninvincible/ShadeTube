@@ -134,7 +134,7 @@ bool askSaveFile(const std::string& name, fs::path& file, pio::Format& format) {
     static pio::Format last = pio::Format::M3U;
     static fs::path lastFolder;
     const std::wstring names[] = {tr(L"M3U8 çalma listesi (VLC, foobar2000, Winamp…)"), tr(L"CSV tablosu (Excel)"),
-                                  tr(L"XSPF çalma listesi"), tr(L"ShadeTube listesi (JSON)")};
+                                  tr(L"XSPF çalma listesi"), tr(L"AaryanTube listesi (JSON)")};
     ui::filedialog::Options o;
     o.title = tr(L"Çalma listesini dışa aktar");
     o.acceptLabel = tr(L"Dışa aktar");
@@ -159,7 +159,7 @@ bool askSaveFile(const std::string& name, fs::path& file, pio::Format& format) {
     ComPtr<IFileSaveDialog> dlg;
     if (FAILED(CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) return false;
     const std::wstring m3u = tr(L"M3U8 çalma listesi (VLC, foobar2000, Winamp…)"), csv = tr(L"CSV tablosu (Excel)"),
-                       xspf = tr(L"XSPF çalma listesi"), json = tr(L"ShadeTube listesi (JSON)");
+                       xspf = tr(L"XSPF çalma listesi"), json = tr(L"AaryanTube listesi (JSON)");
     const COMDLG_FILTERSPEC types[] = {{m3u.c_str(), L"*.m3u8"}, {csv.c_str(), L"*.csv"}, {xspf.c_str(), L"*.xspf"},
                                        {json.c_str(), L"*.json"}};
     dlg->SetFileTypes(4, types);

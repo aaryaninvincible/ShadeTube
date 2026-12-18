@@ -1,5 +1,5 @@
 #pragma once
-// "Windows ile başlat": the HKCU Run value that starts ShadeTube at sign-in (`"<exe>" --autostart`).
+// "Windows ile başlat": the HKCU Run value that starts AaryanTube at sign-in (`"<exe>" --autostart`).
 //
 // Windows' own switch for it (Task Manager › Startup apps, Settings › Apps › Startup) is a separate value under
 // Explorer\StartupApproved\Run: disabledByWindows() reads it, and turning the option on in Ayarlar clears it so the

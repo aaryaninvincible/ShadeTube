@@ -37,7 +37,7 @@ constexpr size_t kTokenBytes = 32;    // 256 bits
 std::string protect(const std::string& plain) {
     DATA_BLOB in{static_cast<DWORD>(plain.size()), reinterpret_cast<BYTE*>(const_cast<char*>(plain.data()))};
     DATA_BLOB out{};
-    if (!CryptProtectData(&in, L"ShadeTube remote", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) {
+    if (!CryptProtectData(&in, L"AaryanTube remote", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) {
         ST_LOG_WARN(kTag, "CryptProtectData failed: {}", GetLastError());
         return {};
     }
@@ -70,7 +70,7 @@ void sha256(std::string_view data, uint8_t (&digest)[32]) {
 #else
 // Linux: core/Secret (AES-GCM, the user's key in the Secret Service) does DPAPI's job; OpenSSL the rest.
 std::string protect(const std::string& plain) {
-    auto sealed = st::secret::protect(plain, L"ShadeTube remote");
+    auto sealed = st::secret::protect(plain, L"AaryanTube remote");
     if (!sealed) {
         ST_LOG_WARN(kTag, "{}", "protecting the device list failed (no Secret Service?)");
         return {};

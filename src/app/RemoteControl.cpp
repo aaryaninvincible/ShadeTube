@@ -133,7 +133,7 @@ std::wstring countText(int n) { return n > 0 ? i18n::plural(L"{} şarkı", n) : 
 std::string pageStrings() {
     const std::pair<const char*, std::wstring> texts[] = {
         {"title", tr(L"Telefondan kumanda")},
-        {"pairHint", tr(L"Bilgisayarındaki ShadeTube'da Ayarlar › Telefondan kumanda bölümünü aç ve QR kodu bu telefonun "
+        {"pairHint", tr(L"Bilgisayarındaki AaryanTube'da Ayarlar › Telefondan kumanda bölümünü aç ve QR kodu bu telefonun "
                         L"kamerasıyla tara.")},
         {"codeLabel", tr(L"Bağlantı kodu")},
         {"codeHint", tr(L"QR kodu tarayamıyorsan bilgisayarda görünen bağlantı kodunu buraya yaz.")},
@@ -142,7 +142,7 @@ std::string pageStrings() {
         {"pairFailed", tr(L"Bağlantı kodu geçersiz ya da yenilenmiş. QR kodu yeniden tara.")},
         {"revoked", tr(L"Bu telefonun bağlantısı kesildi. Yeniden bağlanmak için QR kodu tara.")},
         {"throttled", tr(L"Çok fazla hatalı deneme. Biraz bekleyip yeniden dene.")},
-        {"offline", tr(L"ShadeTube'a ulaşılamıyor. Yeniden bağlanılıyor…")},
+        {"offline", tr(L"AaryanTube'a ulaşılamıyor. Yeniden bağlanılıyor…")},
         {"disconnectPhone", tr(L"Bu telefonun bağlantısını kes")},
         {"tabNow", tr(L"Şimdi çalıyor")},
         {"tabQueue", tr(L"Sıradaki")},
@@ -1072,7 +1072,7 @@ void buildRemoteSection(ui::Column* c, const std::function<void()>& rebuild) {
             rc.portsInUse()
                 ? i18n::format(tr(L"{} ve sonraki bağlantı noktaları kullanımda. Aşağıdan başka bir port seç."),
                                {std::to_wstring(s.remotePort)})
-                : std::wstring(tr(L"Ağ dinlenemedi. Bir güvenlik yazılımının ShadeTube'u engellemediğinden emin ol.")));
+                : std::wstring(tr(L"Ağ dinlenemedi. Bir güvenlik yazılımının AaryanTube'u engellemediğinden emin ol.")));
         auto* again = row->control<ui::Button>(140.f, ui::ButtonKind::Secondary, tr(L"Tekrar dene"), "refresh");
         again->onClick = [rebuild] {
             RemoteControl::get().restart();
@@ -1166,7 +1166,7 @@ void buildRemoteSection(ui::Column* c, const std::function<void()>& rebuild) {
                        devices.empty() ? std::wstring(tr(L"Henüz eşleşen telefon yok. QR kodu tarayan her telefon burada "
                                                          L"görünür."))
                                        : std::wstring(tr(L"Bağlantısını kestiğin telefon, QR kodu yeniden taramadan "
-                                                         L"ShadeTube'u yönetemez.")));
+                                                         L"AaryanTube'u yönetemez.")));
     const auto online = rc.connectedDevices();
     for (const auto& d : devices) {
         const bool now = std::find(online.begin(), online.end(), d.id) != online.end();

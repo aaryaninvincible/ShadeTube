@@ -23,7 +23,7 @@ Device route(bool personal) { return personal ? Device{L"android:personal", true
 bool personalNow() {
     JNIEnv* env = android::env();
     if (!env) return false;
-    jclass cls = env->FindClass("io/github/shadesofdeath/shadetube/AudioRoute");
+    jclass cls = env->FindClass("com/aaryaninvincible/aaryantube/AudioRoute");
     if (!cls) {
         env->ExceptionClear();
         return false;
@@ -62,7 +62,7 @@ bool Watcher::running() const { return true; }
 } // namespace st::app::audiofocus
 
 // AudioRoute.java (Android's main thread): the route changed. The sink posts to the UI thread.
-extern "C" JNIEXPORT void JNICALL Java_io_github_shadesofdeath_shadetube_MainActivity_nativeAudioRoute(JNIEnv*, jclass,
+extern "C" JNIEXPORT void JNICALL Java_com_aaryaninvincible_aaryantube_MainActivity_nativeAudioRoute(JNIEnv*, jclass,
                                                                                                        jboolean personal) {
     using namespace st::app::audiofocus;
     ST_LOG_INFO("audiofocus", "sound moved to {}", personal ? "headphones" : "the speaker");

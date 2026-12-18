@@ -14,7 +14,7 @@
 //     icon as a PNG written to <data>\shell only when it changed).
 // A sandbox profile (SHADETUBE_DATA_DIR) keeps Windows' default identity and leaves the machine-wide parts (key,
 // shortcut, jump list) alone, unless SHADETUBE_AUMID gives a test id: dev runs never group with, or rewrite the shell
-// entries of, the ShadeTube the user runs. Even then the Start menu shortcut is only touched in a test folder
+// entries of, the AaryanTube the user runs. Even then the Start menu shortcut is only touched in a test folder
 // (SHADETUBE_SHORTCUT_DIR): the real one belongs to the real app (installer::leaveRealShortcut).
 //
 // Commands. A jump-list task runs `ShadeTube.exe --command <name>`. main.cpp forwards it to a running instance as the
@@ -63,10 +63,10 @@ std::filesystem::path currentExe();
 Command commandFromArgs(const wchar_t* commandLine);  // `--command <name>` on a command line (GetCommandLineW())
 
 // Registered window message a `--command` launch posts to the running instance: wParam = Command.
-inline constexpr wchar_t kCommandMessage[] = L"ShadeTube.Command";
-// A second launch: posts `c` to the running ShadeTube (its main window "ShadeTube" of `windowClass`, else any window of
+inline constexpr wchar_t kCommandMessage[] = L"AaryanTube.Command";
+// A second launch: posts `c` to the running AaryanTube (its main window "AaryanTube" of `windowClass`, else any window of
 // that class, hidden ones included). The mini player command hands over the foreground right. False: none found.
-bool forwardCommand(Command c, const wchar_t* windowClass = L"ShadeTube.Window");
+bool forwardCommand(Command c, const wchar_t* windowClass = L"AaryanTube.Window");
 
 // ---- Identity ----
 // All three do nothing unless registrationAllowed().

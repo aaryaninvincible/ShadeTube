@@ -7,7 +7,7 @@
 // sorted like the library (album artist, album, disc, track number, title, path). Ids are the local library's
 // ("local:<hash of the path>"), so a dropped file that is also in the library is the same track.
 //
-// Store remembers the files that were dropped (%LOCALAPPDATA%\ShadeTube\dropped-files.json, in the local library's
+// Store remembers the files that were dropped (%LOCALAPPDATA%\AaryanTube\dropped-files.json, in the local library's
 // index format, the newest kRemember), so a restored queue, the history and the stats keep playing them after a
 // restart. Their extracted covers live in cache\dropped-covers and are pruned with the list.
 //

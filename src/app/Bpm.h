@@ -7,8 +7,8 @@
 // for it. Akıllı sırala (app/SmartReorder) asks for songs on demand: analyseNow().
 //
 // Sources, in order: a BPM tag in the file (ID3 TBPM, MP4 tmpo, Vorbis BPM; read for local files and downloads), else
-// ShadeTube's own analysis of audio the app already has: local files, downloads and the song cache (player/AudioCache).
-// No catalog offers a tempo without an API key ShadeTube doesn't have, so nothing is asked on the network.
+// AaryanTube's own analysis of audio the app already has: local files, downloads and the song cache (player/AudioCache).
+// No catalog offers a tempo without an API key AaryanTube doesn't have, so nothing is asked on the network.
 //
 // The worker (UI-thread scheduling, one job at a time on a Low priority worker): tags are read in batches of up to 25
 // files every few seconds; an analysis decodes 70 s of one song (mono, 11 kHz) at below-normal thread priority and the

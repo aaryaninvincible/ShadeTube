@@ -138,7 +138,7 @@ void Smtc::setLoop(Loop) {}
 
 // ---- from MainActivity's MediaSession callback (Android's main thread) -----------------------------------------------
 
-extern "C" JNIEXPORT void JNICALL Java_io_github_shadesofdeath_shadetube_MainActivity_nativeMediaButton(JNIEnv*, jobject,
+extern "C" JNIEXPORT void JNICALL Java_com_aaryaninvincible_aaryantube_MainActivity_nativeMediaButton(JNIEnv*, jobject,
                                                                                                         jint button) {
     st::Dispatcher::post([button] {
         auto* s = st::app::g_live;
@@ -149,7 +149,7 @@ extern "C" JNIEXPORT void JNICALL Java_io_github_shadesofdeath_shadetube_MainAct
     });
 }
 
-extern "C" JNIEXPORT void JNICALL Java_io_github_shadesofdeath_shadetube_MainActivity_nativeMediaSeek(JNIEnv*, jobject,
+extern "C" JNIEXPORT void JNICALL Java_com_aaryaninvincible_aaryantube_MainActivity_nativeMediaSeek(JNIEnv*, jobject,
                                                                                                       jlong positionMs) {
     st::Dispatcher::post([positionMs] {
         if (auto* s = st::app::g_live; s && s->onSeek) s->onSeek(static_cast<int64_t>(positionMs));

@@ -303,7 +303,7 @@ POINT initialPosition(HWND anchor, int wDip, int hDip) {
 VideoWindow::VideoWindow(HWND anchor) {
     const auto& st = Settings::get();
     ui::WindowOptions wo;
-    wo.title = L"ShadeTube Video";   // the main window keeps the exact title "ShadeTube" (single-instance lookup)
+    wo.title = L"AaryanTube Video";   // the main window keeps the exact title "AaryanTube" (single-instance lookup)
     wo.width = std::max(kMinW, st.videoW);
     wo.height = std::max(kMinH, st.videoH);
     wo.minWidth = kMinW;
@@ -422,7 +422,7 @@ void VideoWindow::setFullscreen(bool on) {
 VideoWindow::VideoWindow() {
     const auto& st = Settings::get();
     ui::WindowOptions wo;
-    wo.title = L"ShadeTube Video";
+    wo.title = L"AaryanTube Video";
     wo.width = std::max(kMinW, st.videoW);
     wo.height = std::max(kMinH, st.videoH);
     wo.minWidth = kMinW;

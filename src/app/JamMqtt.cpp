@@ -463,7 +463,7 @@ std::string winError(DWORD e) {
 std::shared_ptr<Conn> openSocket(const BrokerUrl& b, const std::shared_ptr<Conn>& conn, std::string& err) {
     // The app-wide proxy: through the bridge (a CONNECT tunnel, so SOCKS5 too) or the way the setting says.
     conn->proxyGeneration = proxy::generation();
-    conn->session = static_cast<HINTERNET>(proxy::openSession(L"ShadeTube"));
+    conn->session = static_cast<HINTERNET>(proxy::openSession(L"AaryanTube"));
     if (!conn->session) {
         err = "WinHttpOpen: " + winError(GetLastError());
         return nullptr;

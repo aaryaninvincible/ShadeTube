@@ -1,5 +1,5 @@
 #pragma once
-// Basic controls, painted exactly per ShadeTube-Design/components/spec.md.
+// Basic controls, painted exactly per AaryanTube-Design/components/spec.md.
 #include "gfx/Text.h"
 #include "gfx/Theme.h"
 #include "ui/Anim.h"

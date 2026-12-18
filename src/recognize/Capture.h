@@ -3,8 +3,8 @@
 // Nothing is stored: the samples live in memory until the session takes them and are gone with it.
 //
 // System sound: first a process-loopback client (Windows 10 2004+ / 11) that captures everything played EXCEPT
-// ShadeTube's own process tree, so the app never recognizes its own playback; where Windows has no such client, the
-// default render endpoint's loopback (then ShadeTube's sound is in it: ownSoundIncluded()). Microphone: the default
+// AaryanTube's own process tree, so the app never recognizes its own playback; where Windows has no such client, the
+// default render endpoint's loopback (then AaryanTube's sound is in it: ownSoundIncluded()). Microphone: the default
 // capture endpoint (eConsole). Shared mode; the device's format is converted to mono and resampled to 16 kHz.
 //
 // Device changes: a new default device (output for the system sound, input for the microphone) or the device going
@@ -29,7 +29,7 @@ enum class Source { System, Microphone };
 enum class CaptureError {
     None,
     NoDevice,       // no output (system sound) / no microphone
-    DeviceBusy,     // used exclusively by another app (or by ShadeTube in exclusive mode)
+    DeviceBusy,     // used exclusively by another app (or by AaryanTube in exclusive mode)
     AccessDenied,   // the microphone is turned off for desktop apps (Windows' privacy settings)
     Failed,         // anything else (the log says what)
 };
@@ -52,7 +52,7 @@ public:
     float level() const { return level_.load(std::memory_order_relaxed); }
     // A failure while running (the device went away and none came back...). None while it captures.
     CaptureError error() const { return error_.load(); }
-    // The system sound includes ShadeTube's own playback (no process loopback on this Windows).
+    // The system sound includes AaryanTube's own playback (no process loopback on this Windows).
     bool ownSoundIncluded() const { return ownIncluded_.load(); }
     // How often the device was reopened (a default device change, a lost device).
     int reopened() const { return reopened_.load(); }

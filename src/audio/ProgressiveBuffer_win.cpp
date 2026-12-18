@@ -25,7 +25,7 @@ constexpr DWORD kPiece = 64 * 1024;                // bytes per WinHttpReadData 
 
 constexpr wchar_t kUserAgent[] =
     L"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 "
-    L"Safari/537.36 ShadeTube/0.1";
+    L"Safari/537.36 AaryanTube/0.1";
 
 // Per-request completion state shared with the WinHTTP status callback. `done` is signalled for
 // every completed asynchronous operation (send, receive, read) or error; `closed` when WinHTTP
@@ -127,7 +127,7 @@ std::wstring temporaryPath() {
     wchar_t dir[MAX_PATH + 1] = {};
     const DWORD n = GetTempPathW(MAX_PATH, dir);
     if (n == 0 || n > MAX_PATH) return {};
-    return std::format(L"{}ShadeTube-stream-{}-{}.tmp", dir, GetCurrentProcessId(), counter.fetch_add(1));
+    return std::format(L"{}AaryanTube-stream-{}-{}.tmp", dir, GetCurrentProcessId(), counter.fetch_add(1));
 }
 
 std::wstring queryHeader(HINTERNET req, DWORD info) {

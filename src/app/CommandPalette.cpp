@@ -261,7 +261,7 @@ std::vector<Item> staticItems() {
                                 privsession::active() ? tr(L"Gizli oturumu kapat") : tr(L"Gizli oturumu başlat"),
                                 tr(L"Gizli oturum"), "lock", [] { togglePrivateSession(); }));
     items.push_back(commandItem("cmd:customize-home", tr(L"Ana sayfayı düzenle"), tr(L"Ana Sayfa"), "edit", [] { home::openEditor(); }));
-    items.push_back(commandItem("cmd:support", tr(L"ShadeTube'a destek ol"), L"buymeacoffee.com", "coffee",
+    items.push_back(commandItem("cmd:support", tr(L"AaryanTube'a destek ol"), L"buymeacoffee.com", "coffee",
                                 [] { home::openSupportPage(); }));
     // Lyrics tools: time the playing song's lyrics (app/LyricsSync), find a song by a line of it (app/LyricSearch).
     if (const auto* t = ctx().player ? ctx().player->current() : nullptr; t && lyricsSyncAvailable(*t))
@@ -271,7 +271,7 @@ std::vector<Item> staticItems() {
     items.push_back(commandItem("cmd:lyrics-search", tr(L"Sözden şarkı bul"), tr(L"Arama"), "lyrics",
                                 [] { ctx().router->navigate({RouteKind::Search, lyricsearch::kRoutePrefix}); }));
     if (ctx().quitApp)
-        items.push_back(commandItem("cmd:quit", tr(L"ShadeTube'dan çık"), tr(L"Uygulama"), "logout", [] { ctx().quitApp(); }));
+        items.push_back(commandItem("cmd:quit", tr(L"AaryanTube'dan çık"), tr(L"Uygulama"), "logout", [] { ctx().quitApp(); }));
 
     // The library (Liked Songs first).
     auto& lib = ctx().library;

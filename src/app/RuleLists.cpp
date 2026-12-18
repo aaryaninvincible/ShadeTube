@@ -287,7 +287,7 @@ std::optional<Definition> fromJson(const json& j, std::string* error, int* dropp
     if (dropped) *dropped = 0;
     if (!j.is_object()) return fail("not an object");
     const auto ver = j.find("shadetube.rulelist");
-    if (ver == j.end() || !ver->is_number_integer()) return fail("not a ShadeTube rule list");
+    if (ver == j.end() || !ver->is_number_integer()) return fail("not a AaryanTube rule list");
     if (ver->get<int>() > 1) return fail("a newer rule list version");
     Definition d;
     if (const auto n = j.find("name"); n != j.end() && n->is_string()) d.name = trimmed(n->get<std::string>()).substr(0, 200);

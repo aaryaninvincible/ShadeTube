@@ -8,7 +8,7 @@
 //
 // Calls: a playback or recording stream with the "phone" role (media.role, what VoIP apps set; PulseAudio's own
 // module-role-cork reacts to the same) starts a call, the last one ending ends it. optOut has nothing to opt out of
-// here (ShadeTube's stream carries no role that a role-ducking module would match).
+// here (AaryanTube's stream carries no role that a role-ducking module would match).
 //
 // Everything runs on the pulse threaded main loop's thread, which is the "watcher thread" events are reported on. When
 // no pulse server answers (plain ALSA), the watcher reports Init with the default device unknown and stays quiet.
@@ -237,9 +237,9 @@ Watcher::Watcher(std::function<void(const Event&)> sink, std::wstring preferred,
     d.loop = pa_threaded_mainloop_new();
     if (!d.loop) return;
     pa_proplist* props = pa_proplist_new();
-    pa_proplist_sets(props, PA_PROP_APPLICATION_NAME, "ShadeTube");
+    pa_proplist_sets(props, PA_PROP_APPLICATION_NAME, "AaryanTube");
     pa_proplist_sets(props, PA_PROP_APPLICATION_ID, "shadetube");
-    d.context = pa_context_new_with_proplist(pa_threaded_mainloop_get_api(d.loop), "ShadeTube", props);
+    d.context = pa_context_new_with_proplist(pa_threaded_mainloop_get_api(d.loop), "AaryanTube", props);
     pa_proplist_free(props);
     if (!d.context) return;
     pa_context_set_state_callback(d.context, &Impl::onState, &d);

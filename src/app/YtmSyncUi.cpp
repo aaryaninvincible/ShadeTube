@@ -283,7 +283,7 @@ std::wstring stopReason(ytms::Stop why, const std::string& detail) {
         break;
     case ytms::Stop::Forbidden: s = tr(L"YouTube Music bu değişikliğe izin vermedi."); break;
     case ytms::Stop::RateLimited:
-        s = tr(L"YouTube Music şimdilik daha fazla değişiklik kabul etmiyor. ShadeTube'un bir sonraki açılışında ya da "
+        s = tr(L"YouTube Music şimdilik daha fazla değişiklik kabul etmiyor. AaryanTube'un bir sonraki açılışında ya da "
                L"Sürdür ile kaldığı yerden sürer.");
         break;
     case ytms::Stop::Network: s = tr(L"YouTube Music'e ulaşılamadı."); break;
@@ -309,7 +309,7 @@ std::wstring previewText(const ytms::Plan& p) {
     line(p.unmatched, i18n::plural(L"{} şarkının eşleşmesi yok: atlanır", p.unmatched));
     line(p.unsettled, i18n::plural(L"{} şarkı şimdilik aranamadı: sonra denenir", p.unsettled));
     t += L"\n";
-    t += tr(L"Geri alınan ve çıkarılan yalnızca ShadeTube'un daha önce eklediğidir; YouTube Music'te kendin yaptıklarına "
+    t += tr(L"Geri alınan ve çıkarılan yalnızca AaryanTube'un daha önce eklediğidir; YouTube Music'te kendin yaptıklarına "
             L"dokunulmaz. Değişiklikler saniyede bir gönderilir; Ayarlar'dan istediğin an durdurabilirsin.");
     return t;
 }
@@ -382,7 +382,7 @@ std::wstring statusText() {
         s += L" " + i18n::plural(L"{} şarkının eşleşmesi yok.", e->lastUnmatched());
     const auto& l = e->ledger();
     if (!l.likes.empty() || !l.lists.empty())
-        s += L"\n" + i18n::format(tr(L"ShadeTube'un ekledikleri: {}, {}."),
+        s += L"\n" + i18n::format(tr(L"AaryanTube'un ekledikleri: {}, {}."),
                                   {i18n::plural(L"{} beğeni", static_cast<long long>(l.likes.size())),
                                    i18n::plural(L"{} liste", static_cast<long long>(l.lists.size()))});
     return s;
@@ -512,8 +512,8 @@ void buildYtmSyncRows(ui::Column* c, const std::function<void()>& rebuild) {
     if (!e || !ctx().ytmHistory) return;
     settingsSubheading(c, tr(L"YouTube Music senkronu"));
     settingsToggle(c, tr(L"Beğenilen Şarkılar'ı senkronize et"),
-                   tr(L"Beğendiğin şarkılar YouTube Music'te de beğenilir, her biri ShadeTube'un eşleştirdiği video olarak. "
-                      L"Bir şarkının beğenisini kaldırırsan ShadeTube'un yaptığı beğeni de geri alınır."),
+                   tr(L"Beğendiğin şarkılar YouTube Music'te de beğenilir, her biri AaryanTube'un eşleştirdiği video olarak. "
+                      L"Bir şarkının beğenisini kaldırırsan AaryanTube'un yaptığı beğeni de geri alınır."),
                    e->likedOn(), [rebuild](bool v) {
                        auto* e2 = engine();
                        if (!e2) return;
@@ -530,8 +530,8 @@ void buildYtmSyncRows(ui::Column* c, const std::function<void()>& rebuild) {
     pick->onClick = [pick, rebuild] { openPicker(pick, rebuild); };
     if (e->active() || e->queued() > 0) c->add<SyncStatusRow>(rebuild);
     c->add<SettingRow>(tr(L"Nasıl çalışır"),
-                       tr(L"Tek yönlüdür: ShadeTube'dan YouTube Music'e. Eşleşmesi olmayan şarkılar atlanır; bir şarkının "
-                          L"eşleşmesini düzeltirsen (Yanlış eşleşme?) YouTube Music'te de değişir. ShadeTube yalnızca kendi "
+                       tr(L"Tek yönlüdür: AaryanTube'dan YouTube Music'e. Eşleşmesi olmayan şarkılar atlanır; bir şarkının "
+                          L"eşleşmesini düzeltirsen (Yanlış eşleşme?) YouTube Music'te de değişir. AaryanTube yalnızca kendi "
                           L"eklediği beğenileri ve şarkıları geri alır: kendi yaptıklarına dokunulmaz, senkronu kapatmak "
                           L"hiçbir şey silmez. Büyük değişikliklerden önce onayın istenir; gizli oturumda hiçbir şey "
                           L"gönderilmez."));

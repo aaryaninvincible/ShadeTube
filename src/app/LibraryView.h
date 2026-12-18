@@ -6,7 +6,7 @@
 // plays, the menu key / Shift+F10 open the menu), the cards' context menus (the page's) and drops of dragged songs onto
 // a playlist (dragdrop::tracksForRow / dropOnRow, as the sidebar does).
 //
-// Also the record of when each library collection was last played in ShadeTube (libview::Recents in
+// Also the record of when each library collection was last played in AaryanTube (libview::Recents in
 // library-recents.json, written by initLibraryViews()'s player hook) and the listening history's per album / artist
 // recency, both read by the page for "Son çalınanlar".
 #include "app/Components.h"

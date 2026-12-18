@@ -1,5 +1,5 @@
 // Song-change notification, the Linux app part (see app/SongNotification.h; the Windows one is SongNotifier.cpp): the
-// player hook, whether a ShadeTube window is in view, the cover file and a GNotification with "Sonraki" / "Beğen".
+// player hook, whether a AaryanTube window is in view, the cover file and a GNotification with "Sonraki" / "Beğen".
 //
 // The notification goes through the GtkApplication (GNOME's org.gtk.Notifications, the notification portal in a
 // Flatpak, org.freedesktop.Notifications elsewhere), id "song": a new song replaces it, and it is withdrawn when the
@@ -10,7 +10,7 @@
 // window covers it). Busy: left to the desktop (GNOME's Do Not Disturb holds the banner back itself).
 //
 // macOS: the same, shown through UserNotifications (app/MacNotify; GNotification needs the registered application,
-// never there): only from ShadeTube.app, after macOS's permission prompt. Focus is left to macOS too. A media key's
+// never there): only from AaryanTube.app, after macOS's permission prompt. Focus is left to macOS too. A media key's
 // change notifies too (no system overlay shows the song there).
 #include "app/SongNotification.h"
 
@@ -86,7 +86,7 @@ bool appInView() {
             GdkSurface* surf = gtk_native_get_surface(GTK_NATIVE(w));
             const bool minimized = surf && GDK_IS_TOPLEVEL(surf) &&
                                    (gdk_toplevel_get_state(GDK_TOPLEVEL(surf)) & GDK_TOPLEVEL_STATE_MINIMIZED);
-            if (title && std::string_view(title) == "ShadeTube Mini" && !minimized) inView = true;
+            if (title && std::string_view(title) == "AaryanTube Mini" && !minimized) inView = true;
         }
         g_object_unref(w);
     }
@@ -158,7 +158,7 @@ void present(const catalog::Track& t, const fs::path& image) {
     if (!cur || keyOf(*cur) != keyOf(t)) return;
 #ifdef __APPLE__
     if (!macnotify::available()) {
-        ST_LOG_INFO(kTag, "no app bundle to notify through (run ShadeTube.app)");
+        ST_LOG_INFO(kTag, "no app bundle to notify through (run AaryanTube.app)");
         return;
     }
 #else
@@ -281,7 +281,7 @@ void onTrackChanged(const catalog::Track& t) {
 
 #ifdef __APPLE__
 // macOS shows no overlay for a media key (F7-F9, the headphones' buttons): nothing else shows the new song, so a change
-// from them notifies, as ShadeTube's own hotkeys do on Windows.
+// from them notifies, as AaryanTube's own hotkeys do on Windows.
 void noteMediaControl() {}
 #else
 void noteMediaControl() { state().mediaControlAt = static_cast<double>(steadyMs()); }
@@ -302,7 +302,7 @@ void initSongNotifications() {
 
 void buildSongNotificationRow(ui::Column* c, const std::function<void()>&) {
     settingsToggle(c, tr(L"Şarkı değişince bildirim göster"),
-                   tr(L"ShadeTube penceresi görünmüyorken yeni bir şarkı başlayınca kapağı, adı ve sanatçısıyla bir "
+                   tr(L"AaryanTube penceresi görünmüyorken yeni bir şarkı başlayınca kapağı, adı ve sanatçısıyla bir "
                       L"masaüstü bildirimi çıkar; Sonraki ve Beğen düğmeleriyle. Mini oynatıcı ekrandayken ve medya "
                       L"tuşlarıyla geçişlerde çıkmaz."),
                    Settings::get().songNotifications, [](bool v) { Settings::get().songNotifications = v; });

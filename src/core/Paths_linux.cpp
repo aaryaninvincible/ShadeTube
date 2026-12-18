@@ -35,7 +35,7 @@ const fs::path* overrideDir() {
 }
 
 // GLib reads $XDG_*_HOME and falls back to the spec's defaults under $HOME.
-fs::path home(const char* (*xdg)()) { return fs::path(xdg()) / "ShadeTube"; }
+fs::path home(const char* (*xdg)()) { return fs::path(xdg()) / "AaryanTube"; }
 const char* dataHome() { return g_get_user_data_dir(); }
 const char* configHome() { return g_get_user_config_dir(); }
 const char* cacheHome() { return g_get_user_cache_dir(); }

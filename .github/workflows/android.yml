@@ -91,11 +91,11 @@ jobs:
           rm -f "$RUNNER_TEMP/release.jks"
           version="$(sed -n 's/^project(ShadeTube VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)"
           mkdir dist
-          mv build/android/ShadeTube-release.apk "dist/ShadeTube-$version-android.apk"
-          (cd dist && sha256sum "ShadeTube-$version-android.apk" > "ShadeTube-$version-android.apk.sha256")
+          mv build/android/AaryanTube-release.apk "dist/AaryanTube-$version-android.apk"
+          (cd dist && sha256sum "AaryanTube-$version-android.apk" > "AaryanTube-$version-android.apk.sha256")
       - uses: actions/upload-artifact@v4
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         with:
-          name: shadetube-android
+          name: aaryantube-android
           path: dist/*
           if-no-files-found: error

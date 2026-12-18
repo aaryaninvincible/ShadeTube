@@ -3,7 +3,7 @@
 // place of GNotification (which needs the GtkApplication registered on a session bus: never on macOS).
 //
 // UserNotifications needs an app bundle: a bare build-dir binary has no bundle identifier, and available() is false
-// there (make-app.sh wraps a build into ShadeTube.app). The first show() asks for permission (macOS's own prompt);
+// there (make-app.sh wraps a build into AaryanTube.app). The first show() asks for permission (macOS's own prompt);
 // once denied, show() only logs. Notifications are silent; the same id replaces the one on screen.
 #include <filesystem>
 #include <functional>

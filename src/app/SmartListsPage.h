@@ -6,7 +6,7 @@
 // at the first use of the day, when a new part of the day begins (Günün listesi, app/Daylist; also while the app just
 // stays open), after the history changed (at most every 20 minutes; the daylist of the part stays as it is, unless it
 // was built before the genres and the BPM store had loaded), and the blocklist is applied again whenever it changes
-// (the daylist also leaves snoozed songs out). The newest build is kept in %LOCALAPPDATA%\ShadeTube\smart-lists.json
+// (the daylist also leaves snoozed songs out). The newest build is kept in %LOCALAPPDATA%\AaryanTube\smart-lists.json
 // (with the day and the part of the day it was built for), so a restart shows the same lists at once.
 // Fresh songs for the daily mixes: YouTube Music's radio of the mix's lead song when it is a YouTube Music song, else
 // ListenBrainz's similar artists of the lead artist and their popular songs. Fetched once a day per lead artist and

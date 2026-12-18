@@ -99,7 +99,7 @@ Color accentFor(const ThemeSpec& t) {
     return gfx::Theme::adaptAccent(base, t.palette.bgBase, t.light);
 }
 
-// A tiny ShadeTube in a theme's colors: sidebar with a selected item, a title, a card with two text lines and the
+// A tiny AaryanTube in a theme's colors: sidebar with a selected item, a title, a card with two text lines and the
 // accent play button, the player bar with its progress line.
 void paintMiniMock(Canvas& c, const Rect& m, const ThemeSpec& t) {
     const auto& p = t.palette;
@@ -759,7 +759,7 @@ class FontRows : public ui::Widget {
 public:
     FontRows() {
         focusable = true;
-        all_.push_back({L"", tr(L"ShadeTube'un yazı tipi")});
+        all_.push_back({L"", tr(L"AaryanTube'un yazı tipi")});
 #ifdef _WIN32
         all_.push_back({gfx::Fonts::segoeFamily(), tr(L"Windows'un yazı tipi")});
 #else
@@ -1212,7 +1212,7 @@ void buildThemeStudioRows(ui::Column* c, const std::function<void()>& rebuild) {
     cornerRow->control<CornerRadiusControl>(240.f);
 
     auto* fontRow = c->add<SettingRow>(
-        tr(L"Yazı tipi"), tr(L"Arayüzün yazı tipi: ShadeTube'un kendi yazı tipi, Segoe UI Variable ya da bilgisayarında "
+        tr(L"Yazı tipi"), tr(L"Arayüzün yazı tipi: AaryanTube'un kendi yazı tipi, Segoe UI Variable ya da bilgisayarında "
                              L"kurulu başka bir yazı tipi."));
     auto* font = fontRow->control<Button>(220.f, ButtonKind::Secondary, themes::uiFontLabel(), "chevron-down");
     font->setDropdown(true);

@@ -706,10 +706,10 @@ void lost(const std::shared_ptr<CastOutput>& out, const std::string& why) {
     leaveDevice(false, unreachable);
     if (unreachable)
 #ifdef _WIN32
-        toast(i18n::format(tr(L"{} şarkıyı bu bilgisayardan alamadı: Windows Güvenlik Duvarı'nda ShadeTube'a izin ver"), {name}),
+        toast(i18n::format(tr(L"{} şarkıyı bu bilgisayardan alamadı: Windows Güvenlik Duvarı'nda AaryanTube'a izin ver"), {name}),
               true, true);
 #else
-        toast(i18n::format(tr(L"{} şarkıyı bu bilgisayardan alamadı: bir güvenlik duvarı açıksa ShadeTube'a izin ver"), {name}),
+        toast(i18n::format(tr(L"{} şarkıyı bu bilgisayardan alamadı: bir güvenlik duvarı açıksa AaryanTube'a izin ver"), {name}),
               true, true);
 #endif
     else

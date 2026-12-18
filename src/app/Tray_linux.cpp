@@ -26,7 +26,7 @@ struct Tray::Impl {
 };
 
 Tray::Tray(bool) : impl_(std::make_unique<Impl>()), accent_(0xDDFF47) {
-    tip_ = L"ShadeTube";
+    tip_ = L"AaryanTube";
     impl_->item = std::make_unique<sni::Item>();
     impl_->item->onActivate = [this] { run([this] {
         if (onActivate) onActivate();

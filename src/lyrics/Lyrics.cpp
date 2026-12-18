@@ -29,7 +29,7 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr const char* kUserAgent = "ShadeTube/0.1 (https://github.com/shadesofdeath)";
+constexpr const char* kUserAgent = "AaryanTube/0.1 (https://github.com/shadesofdeath)";
 constexpr int64_t kNegativeTtlSec = 7 * 24 * 3600;
 constexpr int kCacheVersion = 2;   // 2: junk records (plausible()) are no longer cached as lyrics
 constexpr int kDurationToleranceSec = 5;
@@ -643,7 +643,7 @@ std::string toLrc(const Lyrics& l, const std::string& title, const std::string& 
     tag("ti", title);
     tag("ar", artist);
     tag("al", album);
-    if (!out.empty()) out += "[by:ShadeTube]\n";
+    if (!out.empty()) out += "[by:AaryanTube]\n";
     for (const auto& line : l.lines) {
         if (!l.synced || line.timeMs < 0) {
             out += line.text + "\n";

@@ -1,5 +1,5 @@
 #pragma once
-// User settings persisted as JSON in %LOCALAPPDATA%\ShadeTube\settings.json.
+// User settings persisted as JSON in %LOCALAPPDATA%\AaryanTube\settings.json.
 // Access from the UI thread only. Call markDirty() after changes; App flushes with a debounce.
 #include <cstdint>
 #include <map>
@@ -106,7 +106,7 @@ struct Settings {
     // Backup audio source used when YouTube itself fails: "off" | "piped" | "invidious" (the kind asked first; the
     // other kind's built-in servers follow).
     // altSourceInstance: API base URL of the instance ("" = the built-in list, tried in order).
-    std::string altSource = "off";
+    std::string altSource = "piped";
     std::string altSourceInstance;
     // With the backup source on: when neither YouTube nor a backup server plays a song, look for it on SoundCloud
     // (full-length uploads whose duration matches; youtube/SoundCloud).
@@ -148,7 +148,7 @@ struct Settings {
     std::string castDeviceAddress;
     std::string castDeviceKind;          // "cast" / "dlna" / "sonos"
     // Updates (GitHub releases): check at startup at most once a day; a version the user dismissed stays quiet.
-    bool updateCheck = true;
+    bool updateCheck = false;
     int64_t lastUpdateCheck = 0;         // unix seconds
     std::string skippedVersion;
     bool closeToTray = false;
@@ -168,7 +168,7 @@ struct Settings {
     bool miniOnTop = true;
     std::map<std::string, std::vector<int>> miniPlaces;
     bool taskbarProgress = true;         // the playing song's position on the taskbar button
-    // A Windows notification (cover, title, artist, Sonraki / Beğen) when a song starts while no ShadeTube window is in
+    // A Windows notification (cover, title, artist, Sonraki / Beğen) when a song starts while no AaryanTube window is in
     // view (app/SongNotification). Off by default.
     bool songNotifications = false;
     // Song preview (app/Preview): "hold" (press and hold a row / cover, the menu item, the key), "menu" (menu + key

@@ -1,4 +1,4 @@
-// ShadeTube phone remote. Served by the app itself (app/RemoteControl); nothing to install.
+// AaryanTube phone remote. Served by the app itself (app/RemoteControl); nothing to install.
 //
 // Pairing: the QR code opens /#p=<code> (or the code is typed / pasted); the page trades the secret once for its own device token (POST /api/pair)
 // and keeps that in localStorage. Every API call carries it. State comes as Server-Sent Events over fetch (so the
@@ -1246,7 +1246,7 @@
       const j = await r.json();
       S = j.s || {};
       if (j.lang) document.documentElement.lang = j.lang;
-      document.title = 'ShadeTube · ' + t('title');
+      document.title = 'AaryanTube · ' + t('title');
     } catch (e) { /* the page still works with empty texts */ }
     const m = /[#&]p=([A-Za-z0-9_-]{8,64})/.exec(location.hash);
     if (m) {

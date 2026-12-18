@@ -46,7 +46,7 @@ constexpr const char* kSignInUrl =
     "https://accounts.google.com/ServiceLogin?service=youtube&passive=true&continue="
     "https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26next%3D"
     "https%253A%252F%252Fmusic.youtube.com%252F";
-// A desktop browser's: the session's requests look like the web player's (not ShadeTube's default agent).
+// A desktop browser's: the session's requests look like the web player's (not AaryanTube's default agent).
 constexpr const char* kUserAgent =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
@@ -534,7 +534,7 @@ void YtmHistory::save() const {
         const json j = {{"v", 1}, {"cookies", ytmh::joinCookies(jar_)}, {"name", account_.name},
                         {"handle", account_.handle}, {"refused", refused_}};
         std::string plain = j.dump(-1, ' ', false, json::error_handler_t::replace);
-        const std::optional<std::string> enc = secret::protect(plain, L"ShadeTube YouTube Music");
+        const std::optional<std::string> enc = secret::protect(plain, L"AaryanTube YouTube Music");
         wipe(plain);
         if (!enc) return ST_LOG_WARN(kTag, "could not encrypt the session; not saved");
         // Flushed + renamed (core/SafeFile); no .old copy of the session (a disconnect deletes the file).

@@ -2,7 +2,7 @@
 // Blend in the app (the pure part is app/Blend): the blends of this PC, their exchange over the listen-together
 // transport, the consent dialog, the cards in "Senin için listeler" and the blend page (app/BlendPage.cpp).
 //
-// A blend is an invite link (shadetube://blend/<blend id | key | broker>, app/JamInvite) and what its members shared.
+// A blend is an invite link (aaryantube://blend/<blend id | key | broker>, app/JamInvite) and what its members shared.
 // Its topics (shadetube/blend/v1/<hex SHA-256(blend id)>/...): "p/<member id>" holds each member's taste profile as a
 // retained message sealed with the blend key (AES-256-GCM, the topic as associated data: app/JamProtocol's envelope,
 // type "taste"; "left" once that member left), so a member who opens the link later still finds it — nobody has to
@@ -15,7 +15,7 @@
 // others'. Nothing is sent before the user saw it: creating, joining and refreshing open a dialog listing exactly the
 // songs and artists that will go.
 //
-// Stored in %LOCALAPPDATA%\ShadeTube\blends.dat (DPAPI: it holds the keys), written on a worker. UI thread only.
+// Stored in %LOCALAPPDATA%\AaryanTube\blends.dat (DPAPI: it holds the keys), written on a worker. UI thread only.
 #include "app/Blend.h"
 #include "core/Async.h"
 #include "gfx/Canvas.h"
@@ -60,7 +60,7 @@ void subscribe(Lifetime::Ref owner, std::function<void()> fn);
 
 void create();                                    // the consent dialog, then a new blend and its invite
 void promptJoin();                                // "Blend davetiyle katıl" dialog
-bool openInvite(const std::string& link);         // a pasted / clicked shadetube://blend/ link; false = not one
+bool openInvite(const std::string& link);         // a pasted / clicked aaryantube://blend/ link; false = not one
 void share(const std::string& id);                // pending: the consent dialog, then this PC's taste goes
 void refresh(const std::string& id);              // the consent dialog with today's taste, then it replaces the old one
 void showShared(const std::string& id);           // what this PC shares in it (read only)

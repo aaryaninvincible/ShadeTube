@@ -89,7 +89,7 @@ std::string connectRequest(const Target& t, std::string_view user, std::string_v
 std::string forwardRequest(const Head& h, bool toProxy, std::string_view user, std::string_view password);
 // The response head passed back: its connection headers replaced by "Connection: close" (an upgrade's 101 unchanged).
 std::string forwardResponse(const Head& h);
-// What the bridge answers when it cannot reach the target: status, a one-line reason in X-ShadeTube-Proxy and the body.
+// What the bridge answers when it cannot reach the target: status, a one-line reason in X-AaryanTube-Proxy and the body.
 std::string errorResponse(int status, std::string_view reason, std::string_view detail);
 
 } // namespace head

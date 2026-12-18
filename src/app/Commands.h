@@ -33,7 +33,7 @@ bool dispatchKey(const ui::KeyEvent& e, Scope scope, bool inTextField);
 #ifdef _WIN32
 void initGlobalHotkeys(HWND hwnd);   // App, once the main window exists (it lives for the whole run)
 #else
-// Linux: no system-wide hotkeys (Wayland gives apps none; the media keys reach ShadeTube through MPRIS). These are
+// Linux: no system-wide hotkeys (Wayland gives apps none; the media keys reach AaryanTube through MPRIS). These are
 // no-ops there and Ayarlar › KLAVYE hides the "Genel kısayollar" group.
 void initGlobalHotkeys(void* window);
 #endif

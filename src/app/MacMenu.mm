@@ -1,4 +1,4 @@
-// The macOS menu bar (see MacMenu.h). (About lives in Settings, as on the other platforms.) "Quit ShadeTube" (⌘Q) takes the app's own way out (AppContext::quitApp: the
+// The macOS menu bar (see MacMenu.h). (About lives in Settings, as on the other platforms.) "Quit AaryanTube" (⌘Q) takes the app's own way out (AppContext::quitApp: the
 // settings, the queue and the window placement saved), as the tray's and the title bar's quit do; "Settings…" (⌘,)
 // opens the Settings page. Hide / Hide Others / Show All, Minimize, Zoom and Bring All to Front are AppKit's.
 #include "app/MacMenu.h"
@@ -40,8 +40,8 @@ void installMenu() {
     g_target = [STMenuTarget new];
     NSMenu* bar = [[NSMenu alloc] initWithTitle:@""];
 
-    NSMenuItem* appItem = [[NSMenuItem alloc] initWithTitle:@"ShadeTube" action:nil keyEquivalent:@""];
-    NSMenu* app = [[NSMenu alloc] initWithTitle:@"ShadeTube"];
+    NSMenuItem* appItem = [[NSMenuItem alloc] initWithTitle:@"AaryanTube" action:nil keyEquivalent:@""];
+    NSMenu* app = [[NSMenu alloc] initWithTitle:@"AaryanTube"];
     auto item = [&](NSMenu* menu, NSString* title, SEL action, NSString* key, id target) {
         NSMenuItem* it = [[NSMenuItem alloc] initWithTitle:title action:action keyEquivalent:key];
         it.target = target;
@@ -50,12 +50,12 @@ void installMenu() {
     };
     item(app, [ns(tr(L"Ayarlar")) stringByAppendingString:@"…"], @selector(settings:), @",", g_target);
     [app addItem:[NSMenuItem separatorItem]];
-    item(app, ns(tr(L"ShadeTube'u gizle")), @selector(hide:), @"h", NSApp);
+    item(app, ns(tr(L"AaryanTube'u gizle")), @selector(hide:), @"h", NSApp);
     item(app, ns(tr(L"Diğerlerini gizle")), @selector(hideOtherApplications:), @"h", NSApp).keyEquivalentModifierMask =
         NSEventModifierFlagCommand | NSEventModifierFlagOption;
     item(app, ns(tr(L"Tümünü göster")), @selector(unhideAllApplications:), @"", NSApp);
     [app addItem:[NSMenuItem separatorItem]];
-    item(app, ns(tr(L"ShadeTube'dan çık")), @selector(quit:), @"q", g_target);   // "Quit", as macOS names it (not "Çıkış": "Exit")
+    item(app, ns(tr(L"AaryanTube'dan çık")), @selector(quit:), @"q", g_target);   // "Quit", as macOS names it (not "Çıkış": "Exit")
     appItem.submenu = app;
     [bar addItem:appItem];
 

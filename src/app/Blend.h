@@ -102,7 +102,7 @@ int tasteMatch(const std::vector<Profile>& profiles);
 
 // ---- The store's record of one blend (app/Blends keeps them in blends.dat, sealed with DPAPI) ------------------------
 struct Blend {
-    std::string link;                         // the invite (shadetube://blend/...): blend id, key, broker
+    std::string link;                         // the invite (aaryantube://blend/...): blend id, key, broker
     std::string me;                           // my member id in it
     std::optional<Profile> mine;              // what this PC shares (sent); nullopt = joined, the user hasn't agreed yet
     std::vector<Profile> others;              // the newest profile of every other member

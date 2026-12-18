@@ -148,8 +148,8 @@ Command commandFromArgs(const wchar_t* commandLine) {
 
 bool forwardCommand(Command c, const wchar_t* windowClass) {
     if (c == Command::None) return false;
-    // FindWindow also finds hidden windows (tray / mini player). The main window is titled exactly "ShadeTube".
-    HWND target = FindWindowW(windowClass, L"ShadeTube");
+    // FindWindow also finds hidden windows (tray / mini player). The main window is titled exactly "AaryanTube".
+    HWND target = FindWindowW(windowClass, L"AaryanTube");
     if (!target) target = FindWindowW(windowClass, nullptr);
     const UINT msg = RegisterWindowMessageW(kCommandMessage);
     if (!target || !msg) return false;
@@ -181,7 +181,7 @@ void setWindowIdentity(HWND hwnd) {
     // Pinning this window's button relaunches the exe with the app's name and icon (resource 1).
     hr = setString(store.Get(), PKEY_AppUserModel_ID, installer::appUserModelId());
     if (SUCCEEDED(hr)) hr = setString(store.Get(), PKEY_AppUserModel_RelaunchCommand, L"\"" + exe + L"\"");
-    if (SUCCEEDED(hr)) hr = setString(store.Get(), PKEY_AppUserModel_RelaunchDisplayNameResource, L"ShadeTube");
+    if (SUCCEEDED(hr)) hr = setString(store.Get(), PKEY_AppUserModel_RelaunchDisplayNameResource, L"AaryanTube");
     if (SUCCEEDED(hr)) hr = setString(store.Get(), PKEY_AppUserModel_RelaunchIconResource, exe + L",-1");
     if (FAILED(hr)) ST_LOG_WARN(kTag, "window identity not set ({})", hex(hr));
 }
@@ -264,7 +264,7 @@ bool writeIfChanged(const fs::path& path, const std::vector<uint8_t>& bytes) {
 
 void registerIdentity(const fs::path& exe) {
     ComScope com;
-    const fs::path png = installer::shellDir() / L"ShadeTube.png";
+    const fs::path png = installer::shellDir() / L"AaryanTube.png";
     const auto bytes = appIconPng();
     const bool iconWritten = !bytes.empty() && writeIfChanged(png, bytes);
     if (bytes.empty()) ST_LOG_WARN(kTag, "app icon not available as PNG");
@@ -355,7 +355,7 @@ std::vector<uint32_t> renderGlyph(std::string_view name, int px, uint32_t rgb) {
 
 std::vector<uint32_t> renderAppIcon(int px, uint32_t rgb) {
     if (px <= 0 || px > 256) return {};
-    // The mark's shapes, its accent swapped, on the app icon's tile (ShadeTube-Design/logo/app-icon: a 512 square with
+    // The mark's shapes, its accent swapped, on the app icon's tile (AaryanTube-Design/logo/app-icon: a 512 square with
     // radius 16 in #0F0D0B, the 64-unit mark at 64,64 scaled 6x).
     const std::string_view mark = res::load(L"logo/logo-mark.svg");
     const size_t open = mark.find("<svg");
@@ -617,7 +617,7 @@ std::array<ThumbBar::Button, 3> ThumbBar::describe(const State& s) {
 
 ThumbBar::ThumbBar(HWND hwnd) : hwnd_(hwnd) {
     buttonCreatedMsg_ = RegisterWindowMessageW(L"TaskbarButtonCreated");
-    // An elevated ShadeTube would not receive Explorer's messages otherwise (UIPI).
+    // An elevated AaryanTube would not receive Explorer's messages otherwise (UIPI).
     if (buttonCreatedMsg_) ChangeWindowMessageFilterEx(hwnd_, buttonCreatedMsg_, MSGFLT_ALLOW, nullptr);
     ChangeWindowMessageFilterEx(hwnd_, WM_COMMAND, MSGFLT_ALLOW, nullptr);
 }

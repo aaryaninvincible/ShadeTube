@@ -57,7 +57,7 @@ Palette paletteFor(CardContext& ctx, const std::string& url) {
 }
 
 float markWidth(CardContext& ctx, float h) {
-    return h + h * 0.45f + std::ceil(ctx.measure(L"ShadeTube", {h * 0.82f, 700, 1.0f, -0.02f}, 10000).w);
+    return h + h * 0.45f + std::ceil(ctx.measure(L"AaryanTube", {h * 0.82f, 700, 1.0f, -0.02f}, 10000).w);
 }
 
 } // namespace

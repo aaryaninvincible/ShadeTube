@@ -53,7 +53,7 @@ int cornerRadius();
 void setCornerRadius(int value);
 // "" = the bundled font. A family that cannot be used keeps the bundled one (false).
 bool setUiFont(const std::wstring& family);
-std::wstring uiFontLabel();   // "Bricolage Grotesque (ShadeTube)" / the family
+std::wstring uiFontLabel();   // "Bricolage Grotesque (AaryanTube)" / the family
 
 // Custom themes. save(): returns the id ("" = failed, toast shown); it becomes its mode's theme.
 std::string saveCustom(gfx::ThemeSpec spec);
