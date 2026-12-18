@@ -136,7 +136,7 @@ final class Media {
         NotificationChannel ch = new NotificationChannel(CHANNEL, "Playback", NotificationManager.IMPORTANCE_LOW);
         ch.setShowBadge(false);
         c.getSystemService(NotificationManager.class).createNotificationChannel(ch);
-        session = new MediaSession(c, "ShadeTube");
+        session = new MediaSession(c, "AaryanTube");
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { MainActivity.nativeMediaButton(PLAY); }
             @Override public void onPause() { MainActivity.nativeMediaButton(PAUSE); }
