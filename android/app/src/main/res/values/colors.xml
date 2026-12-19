@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the app's default dark theme background (assets/tokens/tokens.dark.json color.bg.base). -->
+    <color name="at_window_bg">#0F0D0B</color>
+    <color name="at_accent">#DDFF47</color>
+</resources>

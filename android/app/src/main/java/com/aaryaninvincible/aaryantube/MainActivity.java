@@ -12,6 +12,8 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
+import android.provider.OpenableColumns;
 import android.content.pm.PackageInstaller;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -49,8 +51,11 @@ import android.widget.TextView;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends Activity implements SurfaceHolder.Callback {
@@ -71,6 +76,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
     native void nativeBack();
     native void nativeOpenLink(String link);
     static native void nativeLoginResult(String cookieHeader);
+    static native void nativeFilesPicked(long id, String[] paths);   // the system file picker (pickFiles)
     static native void nativeMediaButton(int button);   // Smtc_android.cpp (Media.java's session and notification)
     static native void nativeMediaSeek(long positionMs);
     static native void nativeAudioRoute(boolean personal);   // AudioFocus_android.cpp (AudioRoute.java)
@@ -264,6 +270,96 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
                 android.util.Log.w("AaryanTube", "no app opens " + url);
             }
         });
+    }
+
+    // ---- the system file picker (src/ui/Platform_android.cpp: ui::filedialog::open)
+    // ACTION_OPEN_DOCUMENT returns content:// URIs whose read permission lasts only for this activity: each chosen
+    // file is copied into cache/picked/<id>/ under its display name and those ordinary paths go back to the native
+    // side (nativeFilesPicked), which is waiting for them.
+
+    private static final int REQUEST_PICK_FILES = 7101;
+    private long pickRequest;
+
+    public void pickFiles(long id, boolean multiple) {
+        ui.post(() -> {
+            pickRequest = id;
+            try {
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                if (multiple) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                startActivityForResult(i, REQUEST_PICK_FILES);
+            } catch (Exception e) {
+                android.util.Log.w("AaryanTube", "file picker", e);
+                nativeFilesPicked(id, new String[0]);
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_PICK_FILES) return;
+        final long id = pickRequest;
+        List<String> out = new ArrayList<>();
+        if (resultCode == RESULT_OK && data != null) {
+            File dir = new File(getCacheDir(), "picked/" + id);
+            deleteTree(dir);
+            dir.mkdirs();
+            List<Uri> uris = new ArrayList<>();
+            if (data.getData() != null) uris.add(data.getData());
+            if (data.getClipData() != null) {
+                ClipData clip = data.getClipData();
+                for (int i = 0; i < clip.getItemCount(); ++i) {
+                    Uri u = clip.getItemAt(i).getUri();
+                    if (u != null) uris.add(u);
+                }
+            }
+            int n = 0;
+            for (Uri u : uris) {
+                String name = displayName(u);
+                if (name == null || name.isEmpty()) name = "file" + n;
+                name = name.replace('/', '_').replace('\0', '_');
+                File dest = new File(dir, name);
+                for (int k = 2; dest.exists(); ++k) dest = new File(dir, name + "." + k);
+                try (InputStream in = getContentResolver().openInputStream(u);
+                     OutputStream os = new FileOutputStream(dest)) {
+                    if (in == null) continue;
+                    byte[] buf = new byte[1 << 16];
+                    for (int r; (r = in.read(buf)) > 0;) os.write(buf, 0, r);
+                } catch (Exception e) {
+                    android.util.Log.w("AaryanTube", "picked file copy", e);
+                    dest.delete();
+                    continue;
+                }
+                out.add(dest.getAbsolutePath());
+                ++n;
+            }
+        }
+        nativeFilesPicked(id, out.toArray(new String[0]));
+    }
+
+    private String displayName(Uri u) {
+        try (Cursor c = getContentResolver().query(u, new String[] {OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int col = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (col >= 0) return c.getString(col);
+            }
+        } catch (Exception ignored) {
+        }
+        String last = u.getLastPathSegment();
+        if (last == null) return null;
+        int slash = last.lastIndexOf('/');
+        return slash >= 0 ? last.substring(slash + 1) : last;
+    }
+
+    private static void deleteTree(File f) {
+        if (f == null) return;
+        if (f.isDirectory()) {
+            File[] kids = f.listFiles();
+            if (kids != null) for (File k : kids) deleteTree(k);
+        }
+        f.delete();
     }
 
     // ---- the in-app update (app/Updater.cpp): the release APK into a package-installer session. The system asks the

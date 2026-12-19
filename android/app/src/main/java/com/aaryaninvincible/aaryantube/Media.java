@@ -193,8 +193,10 @@ final class Media {
 
     @SuppressWarnings("deprecation")
     private static void notify(Context c) {
+        int smallIcon = c.getResources().getIdentifier("ic_notification", "drawable", c.getPackageName());
         Notification.Builder b = new Notification.Builder(c, CHANNEL)
-                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setSmallIcon(smallIcon != 0 ? smallIcon : android.R.drawable.ic_media_play)
+                .setColor(0xFFDDFF47)
                 .setContentTitle(title)
                 .setContentText(artist)
                 .setLargeIcon(cover)
