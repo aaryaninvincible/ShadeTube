@@ -23,3 +23,10 @@ __pycache__/
 # Test / dev leftovers
 *.dmp
 *.log
+
+# local build outputs
+/dist/
+/dist2/
+/dist3/
+*.apk
+*.aab
