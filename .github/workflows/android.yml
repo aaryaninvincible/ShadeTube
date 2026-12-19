@@ -75,6 +75,7 @@ jobs:
         env:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
           ST_ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+          ST_ANDROID_KEY_ALIAS: aaryantube
         run: |
           if [ -n "$ANDROID_KEYSTORE" ] && [ -n "$ST_ANDROID_KEY_PASS" ]; then
             export ST_ANDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
