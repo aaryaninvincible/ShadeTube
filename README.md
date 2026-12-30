@@ -36,6 +36,10 @@ keep your library on your own PC and bring your Spotify library along from Spoti
 from its matching YouTube recording. It is not a web page in a window: the whole UI is drawn with Direct2D, so it
 starts instantly and stays light.
 
+## Where to start
+
+Choose the download for your platform and review the privacy section before connecting a music account. The screenshots show how the local library and catalog fit together.
+
 ## ✨ Features
 
 - 🎵 **An open catalog** — YouTube Music by default: search, albums, artists with their whole discography,
